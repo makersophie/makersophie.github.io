@@ -130,7 +130,7 @@
    "title": "Ihope",
    "slug": "ihope",
    "order": 9,
-   "room": "Systems",
+   "room": "Company Works",
    "type": "Project",
    "status": "In Progress",
    "field": [
@@ -147,7 +147,7 @@
    "title": "JuboDC",
    "slug": "jubodc",
    "order": 10,
-   "room": "Systems",
+   "room": "Company Works",
    "type": "Project",
    "status": "In Progress",
    "year": 2024,

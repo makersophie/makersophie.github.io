@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WORKS = Path(os.environ.get("WORKS_DIR", ROOT.parent.parent / "作品"))
 CONTENT = json.loads((ROOT / "_build" / "content.json").read_text(encoding="utf-8"))
 PREVIEW = "--preview" in sys.argv
-ROOMS = ["Objects", "Spaces", "Systems", "Experiments"]
+ROOMS = ["Objects", "Spaces", "Systems", "Company Works", "Experiments"]
 FEED_TYPES = {"Workshop", "Volunteer", "Fellowship", "Hackathon"}
 IMG_EXT = {"jpg", "jpeg", "png", "webp", "heic", "tif", "tiff"}
 VID_EXT = {"mp4", "mov", "m4v", "webm"}
@@ -304,7 +304,7 @@ def build():
     for p in projects:
         if p.get("status") == "To Do" and not p.get("tag"):
             p["tag"] = "WIP"
-    projects.sort(key=lambda p: (p.get("order") or 999))
+    projects.sort(key=lambda p: (ROOMS.index(p["room"]) if p["room"] in ROOMS else 99, p.get("order") or 999))
     for p in projects:
         p["cover"], p["trailer"], p["items"] = collect_media(p)
 
