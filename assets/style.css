@@ -1,0 +1,115 @@
+:root {
+  --ink: #141414;
+  --muted: #8a8a8a;
+  --line: #e6e6e6;
+  --side: 250px;
+  --label: 280px;
+  --top: 56px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #fff;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--muted); }
+p { margin: 0 0 .8em; }
+img, video { display: block; width: 100%; height: auto; }
+
+/* top bar */
+.top {
+  position: sticky; top: 0; z-index: 5;
+  height: var(--top);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 16px;
+  background: #fff;
+  font-size: 17px;
+}
+
+/* three columns */
+.frame {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr) var(--label);
+  gap: 48px;
+  padding: 0 16px;
+}
+.index, .right {
+  position: sticky; top: var(--top);
+  align-self: start;
+  max-height: calc(100vh - var(--top));
+  overflow-y: auto;
+  padding: 40px 0 48px;
+  scrollbar-width: none;
+}
+.index::-webkit-scrollbar, .right::-webkit-scrollbar { display: none; }
+.center { padding: 40px 0 120px; min-width: 0; }
+
+/* left index */
+.index ul, .mobile-index ul { list-style: none; margin: 0 0 28px; padding: 0; }
+.index li, .mobile-index li { margin: 0 0 6px; }
+.viewall { display: block; color: var(--muted); margin-bottom: 28px; }
+.group { color: var(--muted); margin: 0 0 10px; }
+.tag { font-size: 11px; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+.index a[aria-current] { color: var(--muted); }
+.index a[aria-current]::before { content: "→ "; }
+
+/* right column */
+.right { text-align: left; }
+.label p { margin-bottom: 14px; }
+.label .oneliner { font-size: 17px; }
+.muted { color: var(--muted); }
+.feed { list-style: none; margin: 0; padding: 0; }
+.feed li { margin-bottom: 18px; }
+.feed li .muted { display: block; font-size: 14px; }
+
+/* project page */
+.project h1 {
+  font-weight: 400; font-size: 30px; line-height: 1.2;
+  text-align: center; margin: 0 0 40px;
+}
+.project h1 .sub { font-size: 22px; color: var(--muted); }
+.m { margin: 0 auto 24px; }
+.m.detail { width: 62%; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+.yt { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.doc { max-width: 640px; margin: 96px auto 0; font-size: 17px; line-height: 1.6; }
+.doc h2 { font-weight: 400; font-size: 14px; color: var(--muted); margin: 0 0 32px; text-transform: uppercase; letter-spacing: .06em; }
+.doc h3 { font-weight: 500; font-size: 17px; margin: 36px 0 8px; }
+.next { display: block; text-align: center; margin-top: 96px; font-size: 20px; }
+.label-mobile { display: none; }
+
+/* home */
+.intro { max-width: 720px; margin: 12vh auto 56px; text-align: center; font-size: 20px; line-height: 1.55; }
+.featured { display: block; max-width: 900px; margin: 0 auto; }
+.featured .cap { display: block; text-align: center; margin-top: 14px; }
+
+/* view all */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 24px; }
+.card img, .card .ph { aspect-ratio: 4 / 3; object-fit: cover; background: #f2f2f2; display: block; margin-bottom: 8px; }
+.card span { display: block; }
+
+/* about */
+.bio { max-width: 640px; margin: 0 auto; font-size: 18px; line-height: 1.6; }
+.bio h3 { font-weight: 500; font-size: 17px; margin: 32px 0 8px; }
+
+/* mobile */
+.mobile-index { display: none; }
+@media (max-width: 900px) {
+  .frame { display: block; }
+  .index, .right { display: none; }
+  .mobile-index { display: block; padding: 0 16px 8px; border-bottom: 1px solid var(--line); }
+  .mobile-index summary { cursor: pointer; color: var(--muted); padding: 6px 0; }
+  .label-mobile { display: block; margin-bottom: 32px; }
+  .project h1 { font-size: 26px; margin-bottom: 24px; }
+  .m.detail { width: 100%; }
+  .pair { gap: 12px; }
+  .intro { margin-top: 32px; font-size: 18px; }
+}
+.label h3 { font-weight: 400; font-size: 14px; color: var(--muted); margin: 18px 0 4px; }
+.label h3:first-child { margin-top: 0; }
