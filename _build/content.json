@@ -52,10 +52,17 @@
    "order": 3,
    "room": "Objects",
    "type": "Project",
-   "status": "To Do",
+   "status": "In Progress",
    "field": [
+    "Physical Computing",
     "Creative works"
-   ]
+   ],
+   "subtitle": "The Kitchen Mice",
+   "year": 2026,
+   "oneliner": "A sound-reactive stop-motion piece for an unused kitchen screen: tiny knitted mice come out when the room is quiet and run home when people get loud.",
+   "role": "Concept, Raspberry Pi programming, sound sensing, set building. Team of 2 with JuJu Kim.",
+   "context": "SVA IxD Summer Fellowship. Installed in the department kitchen.",
+   "doc": "## Documentation\n\n### An empty screen nobody used\n\nOur department gave us a brief: there's a screen in the shared kitchen, and nobody looks at it. What is a screen for, and what do people actually do in a kitchen? They wait for food, eat alone or together, and make awkward small talk.\n\n### Turning a mouse sighting into something joyful\n\nWhen people see a real mouse, they shout \"Ew!\" or \"Go away!\" We flipped that: a mouse that only comes out when the room is quiet, and stays inside the wall when it gets loud. Our first prototype used Cat TV videos on the kitchen screen to test how the mouse should run away, how people react, and whether it feels fun. It also showed we needed a more powerful Raspberry Pi.\n\n\\[02\\]\n\n\\[03, 04\\]\n\n### Less like a mouse, less like a screen\n\nHow could the mice feel less like real mice, and the screen less like a screen? We used cat toys from Target and built a tiny set with a vintage dollhouse look.\n\n\\[05\\]\n\n\\[06, 07\\]\n\n### Five sequences, three interactions\n\nBefore writing code, we wrote pseudocode: base, mouse appears, loop, mouse flees, plus an easter egg and a loading screen. It kept the two of us, and our AI coding tools, working from the same plan. We chose stop motion over video for its vintage feel, easy retouching, and smoother transitions between sequences. Python switches between frames based on how loud the room is.\n\n\\[08\\]\n\n\\[09, 10\\]\n\n\\[11\\]\n\n### Installing it for real\n\nA busy kitchen is nothing like a studio desk. We added a physical reset button, built a live sound dashboard to set the noise threshold on site, and printed an event log we could paste into AI for debugging. The microphone only measures volume; nothing is recorded.\n\n\\[12, 13\\]\n\n### What came next\n\nThe mice led to a sequel, Bat Altar, where bats are pulled out of sight by a motor whenever the microphone picks up noise. We shared the project in a talk on staying creative in the age of AI, and the mice will be at SVA Open Studios.\n\n\\[14\\]"
   },
   {
    "title": "Folk Computer",

@@ -223,7 +223,8 @@ def story(doc, items, up):
     If the text has marker lines like [03] or [03, 04], media goes exactly there and
     anything unreferenced goes after the text. Otherwise media is spread evenly
     after each ### section."""
-    lines = (doc or "").splitlines()
+    doc = re.sub(r"\\([\[\]*_#>()])", r"\1", doc or "")  # Notion escapes [ ] in exported text
+    lines = doc.splitlines()
     parts = []
     if any(MARK_RE.match(l.strip()) for l in lines):
         by_num = {it["num"]: it for it in items}
