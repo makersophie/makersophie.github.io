@@ -83,12 +83,12 @@ def collect_media(p):
             if tag == "trailer":
                 trailer = yid
             else:
-                items.append({"kind": "youtube", "id": yid, "layout": layout})
+                items.append({"kind": "youtube", "id": yid, "layout": layout, "num": int(num)})
         elif ext == "gif" or ext in VID_EXT:
             dst = out / f"{num}.mp4"
             try:
                 vid_out(f, dst, 1000 if layout != "full" else 1600)
-                items.append({"kind": "video", "src": f"media/{p['slug']}/{num}.mp4", "layout": layout})
+                items.append({"kind": "video", "src": f"media/{p['slug']}/{num}.mp4", "layout": layout, "num": int(num)})
             except subprocess.CalledProcessError:
                 # e.g. an animated WebP saved as .gif: keep it animated as WebP instead
                 dst = out / f"{num}.webp"
@@ -96,12 +96,12 @@ def collect_media(p):
                     im = Image.open(f)
                     dst.parent.mkdir(parents=True, exist_ok=True)
                     im.save(dst, "WEBP", save_all=True, quality=80, loop=0)
-                items.append({"kind": "image", "src": f"media/{p['slug']}/{num}.webp", "layout": layout})
+                items.append({"kind": "image", "src": f"media/{p['slug']}/{num}.webp", "layout": layout, "num": int(num)})
                 print(f"  note: {f.name} is not a real GIF/video, kept as animated WebP")
         elif ext in IMG_EXT:
             dst = out / f"{num}.webp"
             img_out(f, dst, 1200 if layout != "full" else 2000)
-            items.append({"kind": "image", "src": f"media/{p['slug']}/{num}.webp", "layout": layout})
+            items.append({"kind": "image", "src": f"media/{p['slug']}/{num}.webp", "layout": layout, "num": int(num)})
     return cover, trailer, items
 
 
@@ -126,7 +126,7 @@ def md(text):
 
     for line in (text or "").splitlines():
         s = line.strip()
-        if not s or s.startswith("<"):
+        if not s or s.startswith("<") or MARK_RE.match(s):
             flush()
             continue
         if s.startswith("## "):
@@ -195,6 +195,77 @@ def media_html(items, up):
     return "\n".join(out)
 
 
+MARK_RE = re.compile(r"^\[\s*(\d+(?:\s*[,，、]\s*\d+)*)\s*\]$")
+
+
+def units(items):
+    """Group items so two consecutive -half images stay together."""
+    out, i = [], 0
+    while i < len(items):
+        if items[i]["layout"] == "half" and i + 1 < len(items) and items[i + 1]["layout"] == "half":
+            out.append(items[i:i + 2])
+            i += 2
+        else:
+            out.append([items[i]])
+            i += 1
+    return out
+
+
+def story(doc, items, up):
+    """Interleave Documentation text with media.
+
+    If the text has marker lines like [03] or [03, 04], media goes exactly there and
+    anything unreferenced goes after the text. Otherwise media is spread evenly
+    after each ### section."""
+    lines = (doc or "").splitlines()
+    parts = []
+    if any(MARK_RE.match(l.strip()) for l in lines):
+        by_num = {it["num"]: it for it in items}
+        used, buf = set(), []
+
+        def flush_text():
+            body = md("\n".join(buf))
+            if body.strip():
+                parts.append('<div class="doc">%s</div>' % body)
+            buf.clear()
+
+        for l in lines:
+            m = MARK_RE.match(l.strip())
+            if not m:
+                buf.append(l)
+                continue
+            flush_text()
+            sel = [by_num[int(n)] for n in re.split(r"\s*[,，、]\s*", m.group(1)) if int(n) in by_num]
+            used.update(it["num"] for it in sel)
+            if sel:
+                parts.append(media_html(sel, up))
+        flush_text()
+        rest = [it for it in items if it["num"] not in used]
+        if rest:
+            parts.append(media_html(rest, up))
+        return "\n".join(parts)
+
+    sections = [[]]
+    for l in lines:
+        if l.strip().startswith("### ") and any(x.strip() for x in sections[-1]):
+            sections.append([])
+        sections[-1].append(l)
+    sections = [md("\n".join(sec)) for sec in sections]
+    sections = [sec for sec in sections if sec.strip()]
+    groups = units(items)
+    if not sections:
+        return media_html(items, up)
+    base, extra = divmod(len(groups), len(sections))
+    k = 0
+    for i, sec in enumerate(sections):
+        parts.append('<div class="doc">%s</div>' % sec)
+        take = base + (1 if i < extra else 0)
+        for g in groups[k:k + take]:
+            parts.append(media_html(g, up))
+        k += take
+    return "\n".join(parts)
+
+
 def one(it, up):
     if it["kind"] == "image":
         return f'<img src="{up}{it["src"]}" alt="" loading="lazy">'
@@ -232,11 +303,14 @@ def build():
         sub = '<br><span class="sub">%s</span>' % E(p["subtitle"]) if p.get("subtitle") else ""
         center = ['<h1>%s%s</h1>' % (E(p["title"]), sub),
                   '<div class="label-mobile">%s</div>' % label(p, up)]
+        rest = p["items"]
         if p["trailer"]:
-            center.append(f'<div class="m full">{yt(p["trailer"])}</div>')
-        center.append(media_html(p["items"], up))
-        if p.get("doc"):
-            center.append(f'<section id="documentation" class="doc"><h2>Documentation</h2>{md(p["doc"])}</section>')
+            center.append('<div class="m full hero">%s</div>' % yt(p["trailer"]))
+        elif rest:
+            first = units(rest)[0]
+            center.append(media_html(first, up).replace('class="m ', 'class="m hero ', 1))
+            rest = rest[len(first):]
+        center.append('<section id="documentation" class="story">%s</section>' % story(p.get("doc"), rest, up))
         center.append(f'<a class="next" href="{up}work/{nxt["slug"]}/">Next: {E(nxt["title"])} →</a>')
         d = ROOT / "work" / p["slug"]
         d.mkdir(parents=True, exist_ok=True)
