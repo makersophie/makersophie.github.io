@@ -161,7 +161,7 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
 
 /* ---------- tailored pages (/for/...) ---------- */
 .features { margin-top: var(--s6); display: grid; gap: var(--s6); }
-.feature { display: block; }
+.feature { display: block; width: 100%; max-width: 520px; margin: 0 auto; } /* covers are 1000px wide: stays sharp on retina */
 .feature img { margin-bottom: var(--s3); }
 .feature .t { display: block; font-size: var(--fs-l); line-height: var(--lh-tight); }
 .feature .muted { display: block; margin-top: var(--s1); }
