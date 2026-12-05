@@ -336,6 +336,33 @@ def label(p, up, lang="en"):
     return '<div class="label">' + "".join(rows) + "</div>"
 
 
+CV_SECTIONS = ["Currently", "Experience", "Education", "Awards", "Community", "Exhibitions & Talks"]
+CV_ZH = {"Currently": "現在", "Experience": "經歷", "Education": "學歷", "Awards": "獎項",
+         "Community": "社群", "Exhibitions & Talks": "展覽與演講"}
+
+
+def cv_html(lang):
+    """Homepage right column: CV rows from the Notion CV database, grouped by Section."""
+    rows = [r for r in CONTENT.get("cv", []) if r.get("show")]
+    out = []
+    for sec in CV_SECTIONS:
+        items = sorted((r for r in rows if r.get("section") == sec), key=lambda r: r.get("order") or 999)
+        if not items:
+            continue
+        lis = []
+        for r in items:
+            years = r.get("start") or ""
+            if r.get("end") and r.get("end") != r.get("start"):
+                years = (years + "–" if years else "") + r["end"]
+            meta = ", ".join(x for x in [T(r, "org", lang), r.get("location") or ""] if x)
+            lis.append('<li>%s<span class="muted">%s</span>%s</li>' % (
+                E(T(r, "role", lang)),
+                E(meta + (" · " + years if years else "")),
+                '<span class="muted">%s</span>' % E(r["note"]) if r.get("note") else ""))
+        out.append('<p class="group">( %s )</p><ul class="feed cv">%s</ul>' % (E(CV_ZH[sec] if lang == "zh" else sec), "".join(lis)))
+    return "".join(out)
+
+
 def write_pages(projects, lang):
     u = UI[lang]
     out = ROOT / "zh" if lang == "zh" else ROOT
@@ -375,7 +402,7 @@ def write_pages(projects, lang):
                 parts.append('<span class="muted">%s</span>' % E(v))
         lis.append("<li>%s</li>" % "".join(parts))
     items = "".join(lis)
-    right = f'<p class="group">( {u["recently"]} )</p><ul class="feed">{items}</ul>' if feed else ""
+    right = cv_html(lang) + (f'<p class="group">( {u["recently"]} )</p><ul class="feed">{items}</ul>' if feed else "")
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(page("Sophie Lee", "home", center, right, "", lang, None, projects), encoding="utf-8")
 

@@ -159,6 +159,9 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
 .sg .sw { display: inline-block; width: var(--s5); height: var(--s5); border: 1px solid var(--line); vertical-align: middle; }
 .sg .bar { height: var(--s3); background: var(--ink); }
 
+.feed.cv { margin-bottom: var(--s5); }
+.feed.cv li .muted + .muted { margin-top: 0; }
+
 /* ---------- tailored pages (/for/...) ---------- */
 .features { margin-top: var(--s6); display: grid; gap: var(--s6); }
 .feature { display: block; width: 100%; max-width: 520px; margin: 0 auto; } /* covers are 1000px wide: stays sharp on retina */
