@@ -265,8 +265,7 @@
    "features": [
     "joogie",
     "voice-lamp",
-    "mouse",
-    "tms-app"
+    "mouse"
    ]
   },
   {
@@ -274,7 +273,6 @@
    "slug": "ai-product",
    "status": "Active",
    "features": [
-    "tms-app",
     "ihope",
     "jubodc",
     "joogie"
