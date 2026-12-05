@@ -329,12 +329,7 @@ def build():
         (d / "index.html").write_text(page(f'{p["title"]} — Sophie Lee', "project", "\n".join(center), label(p, up), 2, p["slug"], projects), encoding="utf-8")
 
     # home
-    feat = next((p for p in projects if p.get("featured")), projects[0] if projects else None)
     center = f'<p class="intro">{E(CONTENT["site"]["intro"])}</p>'
-    if feat:
-        img = f'<img src="{feat["cover"]}" alt="">' if feat.get("cover") else ""
-        center += (f'<a class="featured" href="work/{feat["slug"]}/">{img}'
-                   f'<span class="cap">{E(feat["title"])}<br><span class="muted">{E(feat.get("subtitle", ""))}</span></span></a>')
     feed = [f for f in CONTENT["projects"] if f.get("type") in FEED_TYPES]
     feed.sort(key=lambda f: f.get("date") or "", reverse=True)
     lis = []
