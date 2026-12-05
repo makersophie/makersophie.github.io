@@ -130,7 +130,7 @@
    "title": "Ihope",
    "slug": "ihope",
    "order": 9,
-   "room": "Company Works",
+   "room": "Client / Company Works",
    "type": "Project",
    "status": "In Progress",
    "field": [
@@ -147,7 +147,7 @@
    "title": "JuboDC",
    "slug": "jubodc",
    "order": 10,
-   "room": "Company Works",
+   "room": "Client / Company Works",
    "type": "Project",
    "status": "In Progress",
    "year": 2024,
@@ -165,7 +165,7 @@
    "title": "TMS App",
    "slug": "tms-app",
    "order": 11,
-   "room": "Systems",
+   "room": "Client / Company Works",
    "type": "Project",
    "status": "In Progress",
    "year": 2023,
@@ -246,6 +246,15 @@
    "title": "Summer Fellowship",
    "type": "Fellowship",
    "status": "To Do"
+  },
+  {
+   "title": "Artistic Noise",
+   "slug": "artistic-noise",
+   "order": 15,
+   "room": "Client / Company Works",
+   "type": "Project",
+   "status": "To Do",
+   "doc": ""
   }
  ]
 }
