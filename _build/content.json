@@ -182,7 +182,7 @@
    "title": "Social Impact Hackathon",
    "slug": "social-impact-hackathon",
    "order": 12,
-   "room": "Systems",
+   "room": "Hackathon",
    "type": "Hackathon",
    "status": "To Do",
    "field": [
@@ -194,7 +194,7 @@
    "title": "Music Hackathon",
    "slug": "music-hackathon",
    "order": 13,
-   "room": "Systems",
+   "room": "Hackathon",
    "type": "Hackathon",
    "status": "To Do",
    "field": [
@@ -205,7 +205,7 @@
    "title": "Forest",
    "slug": "forest",
    "order": 14,
-   "room": "Experiments",
+   "room": "Spaces",
    "type": "Project",
    "status": "To Do",
    "field": [

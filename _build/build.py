@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WORKS = Path(os.environ.get("WORKS_DIR", ROOT.parent.parent / "作品"))
 CONTENT = json.loads((ROOT / "_build" / "content.json").read_text(encoding="utf-8"))
 PREVIEW = "--preview" in sys.argv
-ROOMS = ["Objects", "Spaces", "Systems", "Client / Company Works", "Experiments"]
+ROOMS = ["Objects", "Spaces", "Hackathon", "Client / Company Works", "Experiments"]
 FEED_TYPES = {"Workshop", "Volunteer", "Fellowship", "Hackathon"}
 IMG_EXT = {"jpg", "jpeg", "png", "webp", "heic", "tif", "tiff"}
 VID_EXT = {"mp4", "mov", "m4v", "webm"}
