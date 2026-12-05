@@ -18,6 +18,7 @@ IMG_EXT = {"jpg", "jpeg", "png", "webp", "heic", "tif", "tiff"}
 VID_EXT = {"mp4", "mov", "m4v", "webm"}
 NAME_RE = re.compile(r"^(\d+)(?:-([a-z]+))?\.([A-Za-z0-9]+)$")
 E = html.escape
+CSS_VER = ""
 
 
 # ---------- media ----------
@@ -58,6 +59,11 @@ def youtube_id(webloc):
     return m.group(1) if m else None
 
 
+def ver(dst):
+    """Cache-busting suffix so browsers fetch a replaced image right away."""
+    return "?v=%d" % int(dst.stat().st_mtime)
+
+
 def collect_media(p):
     """Return (cover, trailer_id, items) for a project. items: dicts with kind/src/layout."""
     folder = next(iter(sorted(WORKS.glob(f"*-{p['slug']}"))), None)
@@ -73,7 +79,7 @@ def collect_media(p):
         if tag == "cover" and ext in IMG_EXT | {"gif"}:
             dst = out / "cover.webp"
             img_out(f, dst, 1000)
-            cover = f"media/{p['slug']}/cover.webp"
+            cover = f"media/{p['slug']}/cover.webp" + ver(dst)
             continue
         layout = tag if tag in ("half", "detail") else "full"
         if ext == "webloc":
@@ -88,7 +94,7 @@ def collect_media(p):
             dst = out / f"{num}.mp4"
             try:
                 vid_out(f, dst, 1000 if layout != "full" else 1600)
-                items.append({"kind": "video", "src": f"media/{p['slug']}/{num}.mp4", "layout": layout, "num": int(num)})
+                items.append({"kind": "video", "src": f"media/{p['slug']}/{num}.mp4" + ver(dst), "layout": layout, "num": int(num)})
             except subprocess.CalledProcessError:
                 # e.g. an animated WebP saved as .gif: keep it animated as WebP instead
                 dst = out / f"{num}.webp"
@@ -96,12 +102,12 @@ def collect_media(p):
                     im = Image.open(f)
                     dst.parent.mkdir(parents=True, exist_ok=True)
                     im.save(dst, "WEBP", save_all=True, quality=80, loop=0)
-                items.append({"kind": "image", "src": f"media/{p['slug']}/{num}.webp", "layout": layout, "num": int(num)})
+                items.append({"kind": "image", "src": f"media/{p['slug']}/{num}.webp" + ver(dst), "layout": layout, "num": int(num)})
                 print(f"  note: {f.name} is not a real GIF/video, kept as animated WebP")
         elif ext in IMG_EXT:
             dst = out / f"{num}.webp"
             img_out(f, dst, 1200 if layout != "full" else 2000)
-            items.append({"kind": "image", "src": f"media/{p['slug']}/{num}.webp", "layout": layout, "num": int(num)})
+            items.append({"kind": "image", "src": f"media/{p['slug']}/{num}.webp" + ver(dst), "layout": layout, "num": int(num)})
     return cover, trailer, items
 
 
@@ -169,7 +175,7 @@ def page(title, body_class, center, right, depth, current=None, projects=()):
 <meta name="description" content="{E(CONTENT['site']['intro'])}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/style.css{CSS_VER}">
 </head><body class="{body_class}">
 <header class="top"><a href="{up}">Index</a><a href="{up}about/">About</a><a href="mailto:{E(CONTENT['site']['email'])}">Email</a></header>
 <details class="mobile-index"><summary>Works</summary>{index}</details>
@@ -290,6 +296,8 @@ def label(p, up):
 
 
 def build():
+    global CSS_VER
+    CSS_VER = ver(ROOT / "assets" / "style.css")
     projects = [p for p in CONTENT["projects"]
                 if p.get("room") and p.get("slug") and (p["status"] == "Published" or (PREVIEW and p["status"] == "In Progress"))]
     projects.sort(key=lambda p: (p.get("order") or 999))
