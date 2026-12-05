@@ -23,10 +23,10 @@ LANGS = ("en", "zh")
 UI = {
     "en": {"index": "Index", "about": "About", "email": "Email", "switch": "中文", "viewall": "View all",
            "works": "Works", "next": "Next", "doc": "Documentation ↓", "recently": "Recently",
-           "allworks": "All works", "html": "en"},
+           "allworks": "All works", "seeall": "See all works →", "html": "en"},
     "zh": {"index": "首頁", "about": "關於", "email": "Email", "switch": "EN", "viewall": "全部作品",
            "works": "作品", "next": "下一件", "doc": "內文 ↓", "recently": "近期",
-           "allworks": "全部作品", "html": "zh-Hant"},
+           "allworks": "全部作品", "seeall": "看全部作品 →", "html": "zh-Hant"},
 }
 ROOM_ZH = {"Objects": "物件", "Spaces": "空間", "Hackathon": "黑客松",
            "Client / Company Works": "業主／公司專案", "Experiments": "實驗"}
@@ -209,6 +209,7 @@ def page(title, body_class, center, right, path, lang="en", current=None, projec
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(T(CONTENT['site'], 'intro', lang))}">
+{'<meta name="robots" content="noindex">' if path.startswith("for/") else ""}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400{'&family=Noto+Serif+TC:wght@400;500' if lang == 'zh' else ''}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}assets/style.css{CSS_VER}">
@@ -325,7 +326,9 @@ def yt(i):
 def label(p, up, lang="en"):
     meta = " · ".join(x for x in [str(p["year"]) if p.get("year") else "", ", ".join(p.get("field", []))] if x)
     one_, role, ctx = T(p, "oneliner", lang), T(p, "role", lang), T(p, "context", lang)
+    outcome = T(p, "outcome", lang)
     rows = [f'<p class="oneliner">{E(one_)}</p>' if one_ else "",
+            f'<p class="outcome">{E(outcome)}</p>' if outcome else "",
             f'<p>{E(role)}</p>' if role else "",
             f'<p class="muted">{E(meta)}</p>' if meta else "",
             f'<p class="muted">{E(ctx)}</p>' if ctx else "",
@@ -394,6 +397,29 @@ def write_pages(projects, lang):
     right = f'<div class="label">{md(T(a, "side", lang))}<p><a href="mailto:{E(CONTENT["site"]["email"])}">{E(CONTENT["site"]["email"])}</a></p></div>'
     (out / "about").mkdir(exist_ok=True)
     (out / "about" / "index.html").write_text(page(f'{u["about"]} — Sophie Lee', "about", center, right, "about/", lang, None, projects), encoding="utf-8")
+
+    # tailored versions per company type: private links, not linked from the site
+    by_slug = {p["slug"]: p for p in projects}
+    for a in CONTENT.get("audiences", []):
+        if a.get("status") != "Active" or not a.get("slug"):
+            continue
+        path = "for/%s/" % a["slug"]
+        up = "../" * (path.count("/") + (1 if lang == "zh" else 0))
+        intro = T(a, "intro", lang) or T(CONTENT["site"], "intro", lang)
+        feats = []
+        for s in a.get("features", []):
+            p = by_slug.get(s)
+            if not p:
+                continue
+            img = '<img src="%s%s" alt="" loading="lazy">' % (up, p["cover"]) if p.get("cover") else ""
+            line = T(p, "oneliner", lang)
+            feats.append('<a class="feature" href="../../work/%s/">%s<span class="t">%s</span>%s</a>'
+                         % (s, img, E(T(p, "title", lang)), '<span class="muted">%s</span>' % E(line) if line else ""))
+        center = (f'<p class="intro">{E(intro)}</p><div class="features">{"".join(feats)}</div>'
+                  f'<a class="next" href="../../all/">{u["seeall"]}</a>')
+        d = out / "for" / a["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(page("Sophie Lee", "home", center, "", path, lang, None, projects), encoding="utf-8")
 
 
 def build():

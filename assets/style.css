@@ -159,6 +159,14 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
 .sg .sw { display: inline-block; width: var(--s5); height: var(--s5); border: 1px solid var(--line); vertical-align: middle; }
 .sg .bar { height: var(--s3); background: var(--ink); }
 
+/* ---------- tailored pages (/for/...) ---------- */
+.features { margin-top: var(--s6); display: grid; gap: var(--s6); }
+.feature { display: block; }
+.feature img { margin-bottom: var(--s3); }
+.feature .t { display: block; font-size: var(--fs-l); line-height: var(--lh-tight); }
+.feature .muted { display: block; margin-top: var(--s1); }
+.label .outcome { margin-top: var(--s2); }
+
 /* ---------- mobile ---------- */
 .mobile-index { display: none; }
 @media (max-width: 900px) {

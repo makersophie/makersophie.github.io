@@ -256,5 +256,51 @@
    "status": "To Do",
    "doc": ""
   }
+ ],
+ "audiences": [
+  {
+   "name": "Hardware / robotics",
+   "slug": "hardware",
+   "status": "Active",
+   "features": [
+    "joogie",
+    "voice-lamp",
+    "mouse",
+    "tms-app"
+   ]
+  },
+  {
+   "name": "AI product / SaaS",
+   "slug": "ai-product",
+   "status": "Active",
+   "features": [
+    "tms-app",
+    "ihope",
+    "jubodc",
+    "joogie"
+   ]
+  },
+  {
+   "name": "Spatial / XR / experience",
+   "slug": "spatial",
+   "status": "Active",
+   "features": [
+    "folk-computer",
+    "spatial-pixel-lab",
+    "mouse",
+    "forest"
+   ]
+  },
+  {
+   "name": "Creative tech studio",
+   "slug": "creative-tech",
+   "status": "Active",
+   "features": [
+    "mouse",
+    "voice-lamp",
+    "miss-you",
+    "forest"
+   ]
+  }
  ]
 }
