@@ -366,6 +366,28 @@ def build():
     (ROOT / "about").mkdir(exist_ok=True)
     (ROOT / "about" / "index.html").write_text(page("About — Sophie Lee", "about", center, right, 1, None, projects), encoding="utf-8")
 
+    # style guide: rendered straight from the tokens in style.css so it can never drift
+    css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+    tok = dict(re.findall(r"--([\w-]+):\s*([^;]+);", css.split("}")[0]))
+    rows = ['<section><h2>Typography</h2>']
+    for k, use in (("fs-l", "Titles, subtitles, intro, next"), ("fs-m", "Body, index, wall label, documentation"), ("fs-s", "Tags, meta, captions")):
+        rows.append('<div class="row"><span class="muted">%s · %s</span><span style="font-size:var(--%s)">%s</span></div>' % (k, E(tok.get(k, "")), k, use))
+    rows.append('<div class="row"><span class="muted">w-medium</span><span style="font-weight:var(--w-medium)">Documentation section heading</span></div>')
+    rows.append('<div class="row"><span class="muted">lh-tight · %s</span><span>Titles, lists</span></div>' % E(tok.get("lh-tight", "")))
+    rows.append('<div class="row"><span class="muted">lh-body · %s</span><span>Reading text</span></div></section>' % E(tok.get("lh-body", "")))
+    rows.append('<section><h2>Color</h2>')
+    for k in ("ink", "muted", "line", "bg"):
+        rows.append('<div class="row"><span class="muted">%s · %s</span><span><span class="sw" style="background:var(--%s)"></span></span></div>' % (k, E(tok.get(k, "")), k))
+    rows.append('</section><section><h2>Spacing</h2>')
+    for k in ("s1", "s2", "s3", "s4", "s5", "s6"):
+        rows.append('<div class="row"><span class="muted">%s · %s</span><div class="bar" style="width:var(--%s)"></div></div>' % (k, E(tok.get(k, "")), k))
+    rows.append('</section><section><h2>Grid</h2>')
+    for k in ("top", "margin", "gap", "col-index", "col-label", "measure"):
+        rows.append('<div class="row"><span class="muted">%s</span><span>%s</span></div>' % (k, E(tok.get(k, ""))))
+    rows.append('</section>')
+    (ROOT / "styleguide").mkdir(exist_ok=True)
+    (ROOT / "styleguide" / "index.html").write_text(page("Style guide — Sophie Lee", "sg", "".join(rows), "", 1, None, projects), encoding="utf-8")
+
     (ROOT / ".nojekyll").write_text("")
     print(f"built {len(projects)} projects:", ", ".join(p["slug"] for p in projects))
     for p in projects:
