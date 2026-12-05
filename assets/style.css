@@ -62,10 +62,16 @@ img, video { display: block; width: 100%; height: auto; }
   position: sticky; top: 0; z-index: 5;
   height: var(--top);
   padding: 0 var(--margin);
-  display: flex; justify-content: space-between; align-items: center;
+  display: grid;
+  grid-template-columns: var(--col-index) minmax(0, 1fr) var(--col-label); /* same grid as .frame */
+  gap: var(--gap);
+  align-items: center;
   background: var(--bg);
   line-height: var(--lh-tight);
 }
+.top a:nth-child(1) { justify-self: start; }
+.top a:nth-child(2) { justify-self: center; }  /* centred over the centre column, like the titles */
+.top a:nth-child(3) { justify-self: end; }
 
 /* ---------- three-column grid ---------- */
 .frame {
@@ -153,6 +159,7 @@ img, video { display: block; width: 100%; height: auto; }
 .mobile-index { display: none; }
 @media (max-width: 900px) {
   .frame { display: block; }
+  .top { grid-template-columns: 1fr auto 1fr; gap: var(--s3); }
   .index, .right { display: none; }
   .mobile-index { display: block; padding: 0 var(--margin) var(--s2); border-bottom: 1px solid var(--line); }
   .mobile-index summary { cursor: pointer; color: var(--muted); padding: var(--s1) 0; }
