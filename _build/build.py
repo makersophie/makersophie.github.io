@@ -22,7 +22,7 @@ E = html.escape
 
 # ---------- media ----------
 def fresh(src, dst):
-    return dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime
+    return dst.exists() and dst.stat().st_size > 0 and dst.stat().st_mtime >= src.stat().st_mtime
 
 
 def img_out(src, dst, width):
