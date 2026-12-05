@@ -19,6 +19,37 @@ VID_EXT = {"mp4", "mov", "m4v", "webm"}
 NAME_RE = re.compile(r"^(\d+)(?:-([a-z]+))?\.([A-Za-z0-9]+)$")
 E = html.escape
 CSS_VER = ""
+LANGS = ("en", "zh")
+UI = {
+    "en": {"index": "Index", "about": "About", "email": "Email", "switch": "中文", "viewall": "View all",
+           "works": "Works", "next": "Next", "doc": "Documentation ↓", "recently": "Recently",
+           "allworks": "All works", "html": "en"},
+    "zh": {"index": "首頁", "about": "關於", "email": "Email", "switch": "EN", "viewall": "全部作品",
+           "works": "作品", "next": "下一件", "doc": "內文 ↓", "recently": "近期",
+           "allworks": "全部作品", "html": "zh-Hant"},
+}
+ROOM_ZH = {"Objects": "物件", "Spaces": "空間", "Hackathon": "黑客松",
+           "Client / Company Works": "業主／公司專案", "Experiments": "實驗"}
+ZH_SPLIT = re.compile(r"^\s*#\s*中文\s*$", re.M)
+
+
+def T(obj, key, lang):
+    """Field in the page language; Chinese falls back to English when empty."""
+    if lang == "zh" and (obj.get(key + "_zh") or "").strip():
+        return obj[key + "_zh"]
+    return obj.get(key) or ""
+
+
+def doc_for(p, lang):
+    """Notion page body: English above a '# 中文' heading, Chinese below it."""
+    parts = ZH_SPLIT.split(p.get("doc") or "", maxsplit=1)
+    if lang == "zh" and len(parts) == 2 and parts[1].strip():
+        return parts[1]
+    return parts[0]
+
+
+def room_name(room, lang):
+    return ROOM_ZH.get(room, room) if lang == "zh" else room
 
 
 # ---------- media ----------
@@ -154,8 +185,13 @@ def md(text):
 
 
 # ---------- layout ----------
-def page(title, body_class, center, right, depth, current=None, projects=()):
-    up = "../" * depth
+def page(title, body_class, center, right, path, lang="en", current=None, projects=()):
+    """path: page path inside a language tree, e.g. "work/joogie/" or ""."""
+    depth = path.count("/") + (1 if lang == "zh" else 0)
+    up = "../" * depth                       # to site root (assets, media)
+    home = up + ("zh/" if lang == "zh" else "")  # to this language's root
+    other = up + ("" if lang == "zh" else "zh/") + ("" if body_class == "sg" else path)
+    u = UI[lang]
     nav_groups = []
     for room in ROOMS:
         rows = [p for p in projects if p["room"] == room]
@@ -165,20 +201,20 @@ def page(title, body_class, center, right, depth, current=None, projects=()):
         for p in rows:
             cur = ' aria-current="page"' if p["slug"] == current else ""
             tag = ' <span class="tag">(%s)</span>' % E(p["tag"].lower()) if p.get("tag") else ""
-            links.append('<li><a href="%swork/%s/"%s>%s%s</a></li>' % (up, p["slug"], cur, E(p["title"]), tag))
-        nav_groups.append('<p class="group">( %s )</p><ul>%s</ul>' % (room, "".join(links)))
-    index = f'<a class="viewall" href="{up}all/">View all</a>' + "".join(nav_groups)
+            links.append('<li><a href="%swork/%s/"%s>%s%s</a></li>' % (home, p["slug"], cur, E(T(p, "title", lang)), tag))
+        nav_groups.append('<p class="group">( %s )</p><ul>%s</ul>' % (E(room_name(room, lang)), "".join(links)))
+    index = f'<a class="viewall" href="{home}all/">{u["viewall"]}</a>' + "".join(nav_groups)
     return f"""<!doctype html>
-<html lang="en"><head>
+<html lang="{u['html']}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
-<meta name="description" content="{E(CONTENT['site']['intro'])}">
+<meta name="description" content="{E(T(CONTENT['site'], 'intro', lang))}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400{'&family=Noto+Serif+TC:wght@400;500' if lang == 'zh' else ''}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}assets/style.css{CSS_VER}">
 </head><body class="{body_class}">
-<header class="top"><a href="{up}">Index</a><a href="{up}about/">About</a><a href="mailto:{E(CONTENT['site']['email'])}">Email</a></header>
-<details class="mobile-index"><summary>Works</summary>{index}</details>
+<header class="top"><a href="{home}">{u['index']}</a><a href="{home}about/">{u['about']}</a><span><a class="lang" href="{other}" hreflang="{UI['zh' if lang == 'en' else 'en']['html']}">{u['switch']}</a><a href="mailto:{E(CONTENT['site']['email'])}">{u['email']}</a></span></header>
+<details class="mobile-index"><summary>{u['works']}</summary>{index}</details>
 <div class="frame">
 <nav class="index" aria-label="Works">{index}</nav>
 <main class="center">{center}</main>
@@ -286,14 +322,78 @@ def yt(i):
             f'title="Video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>')
 
 
-def label(p, up):
+def label(p, up, lang="en"):
     meta = " · ".join(x for x in [str(p["year"]) if p.get("year") else "", ", ".join(p.get("field", []))] if x)
-    rows = [f'<p class="oneliner">{E(p["oneliner"])}</p>' if p.get("oneliner") else "",
-            f'<p>{E(p["role"])}</p>' if p.get("role") else "",
+    one_, role, ctx = T(p, "oneliner", lang), T(p, "role", lang), T(p, "context", lang)
+    rows = [f'<p class="oneliner">{E(one_)}</p>' if one_ else "",
+            f'<p>{E(role)}</p>' if role else "",
             f'<p class="muted">{E(meta)}</p>' if meta else "",
-            f'<p class="muted">{E(p["context"])}</p>' if p.get("context") else "",
-            '<p><a href="#documentation">Documentation ↓</a></p>' if p.get("doc") else ""]
+            f'<p class="muted">{E(ctx)}</p>' if ctx else "",
+            '<p><a href="#documentation">%s</a></p>' % UI[lang]["doc"] if doc_for(p, lang).strip() else ""]
     return '<div class="label">' + "".join(rows) + "</div>"
+
+
+def write_pages(projects, lang):
+    u = UI[lang]
+    out = ROOT / "zh" if lang == "zh" else ROOT
+
+    # project pages
+    for n, p in enumerate(projects):
+        path = "work/%s/" % p["slug"]
+        up = "../" * (path.count("/") + (1 if lang == "zh" else 0))
+        nxt = projects[(n + 1) % len(projects)]
+        title, subtitle = T(p, "title", lang), T(p, "subtitle", lang)
+        sub = '<br><span class="sub">%s</span>' % E(subtitle) if subtitle else ""
+        center = ['<h1>%s%s</h1>' % (E(title), sub),
+                  '<div class="label-mobile">%s</div>' % label(p, up, lang)]
+        rest = p["items"]
+        if p["trailer"]:
+            center.append('<div class="m full hero">%s</div>' % yt(p["trailer"]))
+        elif rest:
+            first = units(rest)[0]
+            center.append(media_html(first, up).replace('class="m ', 'class="m hero ', 1))
+            rest = rest[len(first):]
+        center.append('<section id="documentation" class="story">%s</section>' % story(doc_for(p, lang), rest, up))
+        center.append('<a class="next" href="../%s/">%s%s%s →</a>' % (nxt["slug"], u["next"], "：" if lang == "zh" else ": ", E(T(nxt, "title", lang))))
+        d = out / "work" / p["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(page(f'{title} — Sophie Lee', "project", "\n".join(center), label(p, up, lang), path, lang, p["slug"], projects), encoding="utf-8")
+
+    # home
+    center = f'<p class="intro">{E(T(CONTENT["site"], "intro", lang))}</p>'
+    feed = [f for f in CONTENT["projects"] if f.get("type") in FEED_TYPES]
+    feed.sort(key=lambda f: f.get("date") or "", reverse=True)
+    lis = []
+    for f in feed:
+        parts = [E(T(f, "title", lang).strip())]
+        for key in ("context", "date", "type"):
+            v = T(f, key, lang)
+            if v:
+                parts.append('<span class="muted">%s</span>' % E(v))
+        lis.append("<li>%s</li>" % "".join(parts))
+    items = "".join(lis)
+    right = f'<p class="group">( {u["recently"]} )</p><ul class="feed">{items}</ul>' if feed else ""
+    out.mkdir(exist_ok=True)
+    (out / "index.html").write_text(page("Sophie Lee", "home", center, right, "", lang, None, projects), encoding="utf-8")
+
+    # view all
+    up = "../" * (2 if lang == "zh" else 1)
+    cards = []
+    for p in projects:
+        img = '<img src="%s%s" alt="" loading="lazy">' % (up, p["cover"]) if p.get("cover") else '<span class="ph"></span>'
+        meta = room_name(p.get("room", ""), lang) + (", %s" % p["year"] if p.get("year") else "")
+        cards.append('<a class="card" href="../work/%s/">%s<span>%s</span><span class="muted">%s</span></a>'
+                     % (p["slug"], img, E(T(p, "title", lang)), E(meta)))
+    cards = "".join(cards)
+    (out / "all").mkdir(exist_ok=True)
+    (out / "all" / "index.html").write_text(page(f'{u["allworks"]} — Sophie Lee', "all", f'<div class="grid">{cards}</div>', "", "all/", lang, None, projects), encoding="utf-8")
+
+    # about
+    a = CONTENT["about"]
+    center = f'<div class="bio">{md(T(a, "bio", lang))}</div>'
+    right = f'<div class="label">{md(T(a, "side", lang))}<p><a href="mailto:{E(CONTENT["site"]["email"])}">{E(CONTENT["site"]["email"])}</a></p></div>'
+    (out / "about").mkdir(exist_ok=True)
+    (out / "about" / "index.html").write_text(page(f'{u["about"]} — Sophie Lee', "about", center, right, "about/", lang, None, projects), encoding="utf-8")
 
 
 def build():
@@ -308,58 +408,8 @@ def build():
     for p in projects:
         p["cover"], p["trailer"], p["items"] = collect_media(p)
 
-    # project pages
-    for n, p in enumerate(projects):
-        up = "../../"
-        nxt = projects[(n + 1) % len(projects)]
-        sub = '<br><span class="sub">%s</span>' % E(p["subtitle"]) if p.get("subtitle") else ""
-        center = ['<h1>%s%s</h1>' % (E(p["title"]), sub),
-                  '<div class="label-mobile">%s</div>' % label(p, up)]
-        rest = p["items"]
-        if p["trailer"]:
-            center.append('<div class="m full hero">%s</div>' % yt(p["trailer"]))
-        elif rest:
-            first = units(rest)[0]
-            center.append(media_html(first, up).replace('class="m ', 'class="m hero ', 1))
-            rest = rest[len(first):]
-        center.append('<section id="documentation" class="story">%s</section>' % story(p.get("doc"), rest, up))
-        center.append(f'<a class="next" href="{up}work/{nxt["slug"]}/">Next: {E(nxt["title"])} →</a>')
-        d = ROOT / "work" / p["slug"]
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(f'{p["title"]} — Sophie Lee', "project", "\n".join(center), label(p, up), 2, p["slug"], projects), encoding="utf-8")
-
-    # home
-    center = f'<p class="intro">{E(CONTENT["site"]["intro"])}</p>'
-    feed = [f for f in CONTENT["projects"] if f.get("type") in FEED_TYPES]
-    feed.sort(key=lambda f: f.get("date") or "", reverse=True)
-    lis = []
-    for f in feed:
-        parts = [E(f["title"].strip())]
-        for key in ("context", "date", "type"):
-            if f.get(key):
-                parts.append('<span class="muted">%s</span>' % E(f[key]))
-        lis.append("<li>%s</li>" % "".join(parts))
-    items = "".join(lis)
-    right = f'<p class="group">( Recently )</p><ul class="feed">{items}</ul>' if feed else ""
-    (ROOT / "index.html").write_text(page("Sophie Lee", "home", center, right, 0, None, projects), encoding="utf-8")
-
-    # view all
-    cards = []
-    for p in projects:
-        img = '<img src="../%s" alt="" loading="lazy">' % p["cover"] if p.get("cover") else '<span class="ph"></span>'
-        meta = p.get("room", "") + (", %s" % p["year"] if p.get("year") else "")
-        cards.append('<a class="card" href="../work/%s/">%s<span>%s</span><span class="muted">%s</span></a>'
-                     % (p["slug"], img, E(p["title"]), E(meta)))
-    cards = "".join(cards)
-    (ROOT / "all").mkdir(exist_ok=True)
-    (ROOT / "all" / "index.html").write_text(page("All works — Sophie Lee", "all", f'<div class="grid">{cards}</div>', "", 1, None, projects), encoding="utf-8")
-
-    # about
-    a = CONTENT["about"]
-    center = f'<div class="bio">{md(a["bio"])}</div>'
-    right = f'<div class="label">{md(a["side"])}<p><a href="mailto:{E(CONTENT["site"]["email"])}">{E(CONTENT["site"]["email"])}</a></p></div>'
-    (ROOT / "about").mkdir(exist_ok=True)
-    (ROOT / "about" / "index.html").write_text(page("About — Sophie Lee", "about", center, right, 1, None, projects), encoding="utf-8")
+    for lang in LANGS:
+        write_pages(projects, lang)
 
     # style guide: rendered straight from the tokens in style.css so it can never drift
     css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
@@ -381,7 +431,7 @@ def build():
         rows.append('<div class="row"><span class="muted">%s</span><span>%s</span></div>' % (k, E(tok.get(k, ""))))
     rows.append('</section>')
     (ROOT / "styleguide").mkdir(exist_ok=True)
-    (ROOT / "styleguide" / "index.html").write_text(page("Style guide — Sophie Lee", "sg", "".join(rows), "", 1, None, projects), encoding="utf-8")
+    (ROOT / "styleguide" / "index.html").write_text(page("Style guide — Sophie Lee", "sg", "".join(rows), "", "styleguide/", "en", None, projects), encoding="utf-8")
 
     (ROOT / ".nojekyll").write_text("")
     print(f"built {len(projects)} projects:", ", ".join(p["slug"] for p in projects))
