@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build makersophie.github.io from Notion content + Documents/作品/*/網站.
 
-Usage: python3 _build/build.py [--preview]
-  --preview  also include projects whose Status is "In Progress"
+Usage: python3 _build/build.py
+  Every project with a Room is listed; Status "To Do" shows a (wip) tag.
 """
 import html, json, os, re, subprocess, sys, plistlib, shutil
 from pathlib import Path
@@ -299,8 +299,11 @@ def label(p, up):
 def build():
     global CSS_VER
     CSS_VER = ver(ROOT / "assets" / "style.css")
-    projects = [p for p in CONTENT["projects"]
-                if p.get("room") and p.get("slug") and (p["status"] == "Published" or (PREVIEW and p["status"] == "In Progress"))]
+    # every project with a Room is listed and has a page; unfinished ones get a (wip) tag
+    projects = [p for p in CONTENT["projects"] if p.get("room") and p.get("slug")]
+    for p in projects:
+        if p.get("status") == "To Do" and not p.get("tag"):
+            p["tag"] = "WIP"
     projects.sort(key=lambda p: (p.get("order") or 999))
     for p in projects:
         p["cover"], p["trailer"], p["items"] = collect_media(p)
