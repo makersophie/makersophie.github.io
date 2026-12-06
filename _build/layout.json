@@ -176,5 +176,52 @@
     "0.0% 76.8%"
    ]
   }
+ },
+ "jubodc": {
+  "sections": [
+   {
+    "i": 0,
+    "heading": "The most-used feature was the most painful"
+   },
+   {
+    "i": 1,
+    "heading": "Four pain points"
+   },
+   {
+    "i": 2,
+    "heading": "Research changed the scope"
+   },
+   {
+    "i": 3,
+    "heading": "From recording to planning"
+   },
+   {
+    "i": 4,
+    "heading": "What I learned"
+   }
+  ],
+  "images": [
+   {
+    "after": 2,
+    "heading": "Four pain points",
+    "nums": [
+     2
+    ]
+   },
+   {
+    "after": 3,
+    "heading": "Research changed the scope",
+    "nums": [
+     3
+    ]
+   },
+   {
+    "after": 4,
+    "heading": "From recording to planning",
+    "nums": [
+     4
+    ]
+   }
+  ]
  }
 }
