@@ -340,7 +340,9 @@ def label(p, up, lang="en"):
             f'<p>{E(role)}</p>' if role else "",
             f'<p class="muted">{E(meta)}</p>' if meta else "",
             f'<p class="muted">{E(ctx)}</p>' if ctx else "",
-            '<p><a href="#documentation">%s</a></p>' % UI[lang]["doc"] if doc_for(p, lang).strip() else ""]
+            '<p><a href="#documentation">%s</a></p>' % UI[lang]["doc"] if doc_for(p, lang).strip() else "",
+            '<p><a href="%swork/%s/play/">%s</a></p>' % (up, p["slug"], "線上玩玩看 →" if lang == "zh" else "Play it online →")
+            if (ROOT / "work" / p["slug"] / "play" / "index.html").exists() else ""]
     return '<div class="label">' + "".join(rows) + "</div>"
 
 

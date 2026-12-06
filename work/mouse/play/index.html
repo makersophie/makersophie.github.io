@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sophie Lee</title>
+<meta name="description" content="The Kitchen Mice, online: tiny knitted mice come out when your room is quiet and run home when it gets loud.">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../../../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/style.css">
+<style>
+  .play { max-width: 960px; margin: 0 auto; padding: var(--s4) var(--margin) var(--s6); text-align: center; }
+  .play h1 { font-size: var(--fs-l); line-height: var(--lh-tight); margin-bottom: var(--s1); }
+  .play .lede { color: var(--muted); margin-bottom: var(--s4); }
+  .stage { position: relative; width: 100%; aspect-ratio: 3 / 2; background: #2e2f1f; overflow: hidden; }
+  .stage canvas { display: block; width: 100%; height: 100%; }
+  .gate { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+          gap: var(--s3); background: rgba(20,20,20,.55); color: #fff; transition: opacity var(--dur-m) var(--ease); }
+  .gate[hidden] { display: none; }
+  .gate button, .controls button { font: inherit; border: 1px solid currentColor; background: none; color: inherit;
+          padding: var(--s2) var(--s4); cursor: pointer; }
+  .gate .small { font-size: var(--fs-s); opacity: .8; max-width: 28em; }
+  .controls { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; justify-content: space-between;
+              margin-top: var(--s3); font-size: var(--fs-s); color: var(--muted); }
+  .meter { flex: 1 1 160px; height: 4px; background: var(--line); position: relative; max-width: 240px; }
+  .meter i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); width: 0; }
+  .meter b { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--muted); left: 0; }
+  .controls button { color: var(--ink); user-select: none; -webkit-user-select: none; touch-action: none; }
+  .back { display: inline-block; margin-top: var(--s5); }
+</style>
+</head><body class="playpage">
+<header class="top"><a href="../../../">Index</a><a href="../../../about/">About</a><span><a class="lang" href="../../../zh/work/mouse/">中文</a><a href="mailto:ylee32@sva.edu">Email</a></span></header>
+<main class="play">
+  <h1>The Kitchen Mice, online</h1>
+  <p class="lede">Stay quiet and the mice come out. Make a sound and they run home.</p>
+  <div class="stage">
+    <canvas id="c" width="960" height="640" aria-label="Stop-motion scene: a mouse hole in a green wall"></canvas>
+    <div class="gate" id="gate">
+      <button id="micBtn" type="button">Start with microphone</button>
+      <button id="noMicBtn" type="button">Play without microphone</button>
+      <p class="small">The microphone only measures how loud your room is. Nothing is recorded or sent anywhere.</p>
+    </div>
+  </div>
+  <div class="controls">
+    <span id="status">Loading photos…</span>
+    <span class="meter" aria-hidden="true"><i id="lvl"></i><b id="thr"></b></span>
+    <button id="noise" type="button">Hold to make noise</button>
+  </div>
+  <a class="back" href="../">← Kitchen Mice</a>
+</main>
+<script>
+(function () {
+  // Same numbers as v3/scenes.json on the Raspberry Pi
+  var CFG = { quiet: 4, cooldown: 2, loopExit: 2, rewind: 1.5, eggEvery: [4, 8], eggSpeed: 0.5,
+              outFps: 10, loopFps: 8, inFps: 10, loadFps: 10, eggFps: 10, margin: 3, minThr: 0.015 };
+  var ROOT = '../../../media/mouse/play/';
+  var CHARS = ['taro', 'tequila', 'jerry', 'sam_and_ham', 'shrek', 'gusgus', 'marshmallow'];
+  var cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  var statusEl = document.getElementById('status'), lvlEl = document.getElementById('lvl'), thrEl = document.getElementById('thr');
+  var manifest, seqs = {}, ready = {};
+
+  function load(name, n) {
+    var arr = []; var done = 0;
+    return new Promise(function (res) {
+      for (var i = 0; i < n; i++) {
+        var im = new Image(); im.decoding = 'async';
+        im.onload = im.onerror = function () { if (++done === n) res(); };
+        im.src = ROOT + name + '/' + String(i).padStart(3, '0') + '.webp'; arr.push(im);
+      }
+      seqs[name] = arr;
+    }).then(function () { ready[name] = true; });
+  }
+  function draw(im) { if (im && im.complete && im.naturalWidth) ctx.drawImage(im, 0, 0, cv.width, cv.height); }
+
+  // ---------- sound ----------
+  var level = 0, floor = 0.005, thr = CFG.minThr, loud = false, manual = false, analyser, buf;
+  function startMic() {
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+      .then(function (stream) {
+        var ac = new (window.AudioContext || window.webkitAudioContext)();
+        var src = ac.createMediaStreamSource(stream);
+        var bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 950; bp.Q.value = 0.7; // ~300–3000 Hz
+        analyser = ac.createAnalyser(); analyser.fftSize = 2048; buf = new Float32Array(analyser.fftSize);
+        src.connect(bp); bp.connect(analyser);
+      });
+  }
+  function hear() {
+    if (analyser) {
+      analyser.getFloatTimeDomainData(buf);
+      var s = 0; for (var i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+      level = Math.sqrt(s / buf.length);
+      if (level < thr) floor = floor * 0.98 + level * 0.02;      // track the room's own hum
+      thr = Math.max(CFG.minThr, floor * CFG.margin);
+    }
+    loud = manual || (analyser ? level > thr : false);
+    var scale = Math.max(thr * 3, 0.05);
+    lvlEl.style.width = Math.min(100, (manual ? 1 : level / scale) * 100) + '%';
+    thrEl.style.left = Math.min(100, thr / scale * 100) + '%';
+  }
+
+  // ---------- state machine (0 base, 1 out, 1R rewind, 2 loop, 3 in, 4 egg, 5 loading) ----------
+  var state = 'boot', seq = null, frame = 0, speed = 1, fps = 10, acc = 0, quietFor = 0, coolFor = 0;
+  var who = null, last = null, cycles = 0, nextEgg = rnd(CFG.eggEvery), eggIdx = 0, loopEnding = false;
+  function rnd(r) { return r[0] + Math.floor(Math.random() * (r[1] - r[0] + 1)); }
+  function play(name, f, sp, st) { seq = seqs[name]; fps = f; speed = sp || 1; frame = 0; acc = 0; state = st; draw(seq[0]); }
+  function toBase() { state = 'base'; seq = null; coolFor = CFG.cooldown; quietFor = 0; draw(seqs.base[0]); }
+  function pick() {
+    var ok = CHARS.filter(function (c) { return ready[c + '/1_out'] && ready[c + '/2_loop'] && ready[c + '/3_in'] && c !== last; });
+    if (!ok.length) return null;
+    return ok[Math.floor(Math.random() * ok.length)];
+  }
+  function label() {
+    var t = { boot: 'Loading photos…', loading: 'Waking the mice up…', base: coolFor > 0 ? 'Shh…' : 'Listening. Stay quiet…',
+              out: 'Someone is coming out', rewind: 'Startled!', loop: 'A mouse is out. Make a sound to send it home',
+              'in': 'Running home', egg: 'Oh no, the dog' }[state];
+    statusEl.textContent = t || '';
+  }
+  function step(dt) {
+    hear();
+    if (state === 'base') {
+      if (coolFor > 0) { coolFor -= dt; quietFor = 0; }
+      else if (loud) quietFor = 0;
+      else if ((quietFor += dt) >= CFG.quiet) {
+        cycles++;
+        var eggs = ['easter/dog2', 'easter/dog1'];
+        if (cycles >= nextEgg && ready[eggs[eggIdx % 2]]) { cycles = 0; nextEgg = rnd(CFG.eggEvery); play(eggs[eggIdx++ % 2], CFG.eggFps, CFG.eggSpeed, 'egg'); }
+        else { who = pick(); if (who) { last = who; play(who + '/1_out', CFG.outFps, 1, 'out'); } else quietFor = 0; }
+      }
+      label(); return;
+    }
+    if (!seq) return;
+    if (state === 'out' && loud) { state = 'rewind'; speed = CFG.rewind; }          // turn around where it stands
+    if (state === 'loop' && loud && !loopEnding) { loopEnding = true; speed = CFG.loopExit; } // finish this cycle fast
+    acc += dt * fps * speed;
+    while (acc >= 1) {
+      acc -= 1;
+      if (state === 'rewind') { if (--frame < 0) return toBase(); }
+      else if (++frame >= seq.length) {
+        if (state === 'out') { play(who + '/2_loop', CFG.loopFps, 1, 'loop'); loopEnding = false; }
+        else if (state === 'loop') { if (loopEnding) { play(who + '/3_in', CFG.inFps, 1, 'in'); } else frame = 0; }
+        else if (state === 'loading') return toBase();
+        else return toBase(); // 'in' and 'egg'
+        break;
+      }
+    }
+    draw(seq[Math.max(0, Math.min(seq.length - 1, frame))]);
+    label();
+  }
+  var prev = 0;
+  function tick(t) { var dt = prev ? Math.min(0.1, (t - prev) / 1000) : 0; prev = t; if (state !== 'boot') step(dt); requestAnimationFrame(tick); }
+
+  // ---------- controls ----------
+  var noise = document.getElementById('noise');
+  function hold(v) { return function (e) { e.preventDefault(); manual = v; }; }
+  noise.addEventListener('pointerdown', hold(true)); noise.addEventListener('pointerup', hold(false));
+  noise.addEventListener('pointerleave', hold(false)); noise.addEventListener('pointercancel', hold(false));
+  document.addEventListener('keydown', function (e) { if (e.code === 'Space') { e.preventDefault(); manual = true; } });
+  document.addEventListener('keyup', function (e) { if (e.code === 'Space') manual = false; });
+
+  var started = false;
+  function begin(withMic) {
+    if (started) return; started = true;
+    document.getElementById('gate').hidden = true;
+    var go = function () { ready.loading ? play('loading', CFG.loadFps, 1, 'loading') : toBase(); };
+    if (withMic && navigator.mediaDevices) startMic().then(go, function () { statusEl.textContent = 'No microphone, so use the button or the space bar'; go(); });
+    else go();
+  }
+  document.getElementById('micBtn').addEventListener('click', function () { begin(true); });
+  document.getElementById('noMicBtn').addEventListener('click', function () { begin(false); });
+
+  fetch(ROOT + 'manifest.json').then(function (r) { return r.json(); }).then(function (m) {
+    manifest = m;
+    return Promise.all([load('base', m.base), load('loading', m.loading)]);
+  }).then(function () {
+    draw(seqs.base[0]); statusEl.textContent = 'Ready';
+    // the rest loads in the background; a mouse is only picked once its photos are in
+    var rest = Object.keys(manifest).filter(function (k) { return k !== 'base' && k !== 'loading'; });
+    rest.reduce(function (p, k) { return p.then(function () { return load(k, manifest[k]); }); }, Promise.resolve());
+  });
+  requestAnimationFrame(tick);
+})();
+</script>
+</body></html>
