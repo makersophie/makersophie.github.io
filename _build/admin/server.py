@@ -96,6 +96,10 @@ def build():
 
 # ---------- media ----------
 def folder_of(slug):
+    if slug == "_home":  # home page media (skill tiles) live in 作品/_首頁/
+        d = WORKS / "_首頁"
+        (d / "網站" / UNUSED).mkdir(parents=True, exist_ok=True)
+        return d
     return next(iter(sorted(WORKS.glob(f"*-{slug}"))), None)
 
 
@@ -348,6 +352,49 @@ def look_of(b):
     return out
 
 
+def home_state():
+    """Home page as the admin edits it: the intro (read-only, from Notion) and the Selected Projects list."""
+    c, lay = load(), load_layout()
+    live = sorted((p for p in c["projects"] if p.get("slug") and p.get("site") == "Live"), key=lambda p: p.get("order") or 999)
+    slugs = {p["slug"] for p in live}
+    sel = (lay.get("_home") or {}).get("selected")
+    if not isinstance(sel, list):  # never arranged in the admin yet: start from Tier = Feature
+        sel = [p["slug"] for p in live if p.get("tier") == "Feature"]
+    def media(s, name):
+        f = ROOT / "media" / s / name
+        return f"/media/{s}/{name}?v={int(f.stat().st_mtime)}" if f.exists() else None
+    by = {p["slug"]: p for p in live}
+    chosen = (lay.get("_home") or {}).get("skills") or {}
+    skills = []
+    for s in c.get("skills") or []:
+        p = by.get(s.get("slug")) or {}
+        skills.append(dict(s, media=chosen.get(s["key"]), project=p.get("title"),
+                           fallback=media(s.get("slug") or "", "cover-l.webp") or media(s.get("slug") or "", "cover.webp"),
+                           fallback_hover=media(s.get("slug") or "", "hover.mp4")))
+    return {"intro": c["site"].get("intro"), "intro_zh": c["site"].get("intro_zh"), "skills": skills,
+            "selected": [s for s in sel if s in slugs],
+            "projects": [{"slug": p["slug"], "title": p.get("title"), "title_zh": p.get("title_zh"), "year": p.get("year"),
+                          "oneliner": p.get("oneliner"), "oneliner_zh": p.get("oneliner_zh"),
+                          "cover": media(p["slug"], "cover-l.webp") or media(p["slug"], "cover.webp"),
+                          "hover": bool(media(p["slug"], "hover.mp4"))} for p in live]}
+
+
+def save_home(data):
+    live = {p["slug"] for p in load()["projects"] if p.get("site") == "Live"}
+    sel = [s for s in data.get("selected") or [] if isinstance(s, str) and s in live]
+    keys = {s["key"] for s in load().get("skills") or []}
+    folder, skills = folder_of("_home"), {}
+    for k, m in (data.get("skills") or {}).items():
+        if k in keys and isinstance(m, dict) and m.get("ref") and safe_path(folder, m["ref"]).exists():
+            e = {"ref": m["ref"], "kind": m.get("kind"), "name": m.get("name")}
+            if m.get("kind") in ("video", "gif"):
+                e["start"] = max(0.0, float(m.get("start") or 0))
+                e["end"] = float(m["end"]) if m.get("end") is not None else None
+            skills[k] = e
+    save_layout("_home", {"selected": list(dict.fromkeys(sel)), "skills": skills})
+    return build()
+
+
 def save_hover(folder, hv):
     """Write 網站/00-hover.mp4 from any video or GIF, trimmed to [start, end] seconds, no sound."""
     site = folder / "網站"
@@ -594,6 +641,8 @@ class H(BaseHTTPRequestHandler):
                 c = load()
                 return self.send(200, [{k: p.get(k) for k in ("slug", "title", "interaction", "site", "order", "status")}
                                        for p in c["projects"] if p.get("slug")])
+            if path == "/api/home":
+                return self.send(200, home_state())
             if path.startswith("/api/project/"):
                 return self.send(200, parse(path.split("/")[3]))
             if path == "/preview":
@@ -659,6 +708,9 @@ class H(BaseHTTPRequestHandler):
                     slug = path.split("/")[3]
                     log = save_project(slug, json.loads(self.body()))
                     return self.send(200, {"ok": True, "log": log, "project": parse(slug)})
+                if path == "/api/home":
+                    log = save_home(json.loads(self.body()))
+                    return self.send(200, {"ok": True, "log": log, "home": home_state()})
                 if path.startswith("/api/upload/"):
                     folder = folder_of(path.split("/")[3])
                     if not folder:

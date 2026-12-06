@@ -511,11 +511,76 @@ document.querySelectorAll('.filters button').forEach(function (b) {
   });
 });
 </script>"""
+def skill_media(key, m):
+    """Home skill tile picked in the admin: an image, or a video/GIF trimmed to [start, end]. Returns (poster, video)."""
+    src = WORKS / "_首頁" / m["ref"]
+    out = ROOT / "media" / "home"
+    pic, vid = out / f"{key}.webp", out / f"{key}.mp4"
+    if not src.exists():
+        return None, None
+    ext = src.suffix.lower()[1:]
+    if ext in IMG_EXT:
+        vid.unlink(missing_ok=True)
+        img_out(src, pic, 1000)
+        return "media/home/%s.webp%s" % (key, ver(pic)), None
+    start, end = float(m.get("start") or 0), m.get("end")
+    sig_f = out / f".{key}.sig"
+    sig = f"{src.name}|{src.stat().st_size}|{int(src.stat().st_mtime)}|{start}|{end}"
+    if not (vid.exists() and pic.exists() and sig_f.exists() and sig_f.read_text() == sig):
+        out.mkdir(parents=True, exist_ok=True)
+        tmp = Path("/tmp") / f"skill_{os.getpid()}.mp4"
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}"]
+        if end is not None and float(end) > start:
+            cmd += ["-t", f"{float(end) - start:.2f}"]
+        subprocess.run(cmd + ["-i", str(src), "-an", "-vf", "scale='min(1000,iw)':-2,format=yuv420p", "-c:v", "libx264",
+                              "-preset", "veryfast", "-crf", "26", "-movflags", "+faststart", str(tmp)], check=True)
+        shutil.copyfile(tmp, vid)
+        frame = Path("/tmp") / f"skill_{os.getpid()}.png"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp), "-frames:v", "1", str(frame)], check=True)
+        pic.unlink(missing_ok=True)
+        img_out(frame, pic, 1000)
+        sig_f.write_text(sig)
+    return "media/home/%s.webp%s" % (key, ver(pic)), "media/home/%s.mp4%s" % (key, ver(vid))
+
+
+def skills_html(projects, lang):
+    """( What I do ): one tile per skill. Text from Notion; picture/video chosen in the admin, else the linked project's cover."""
+    skills = CONTENT.get("skills") or []
+    if not skills:
+        return ""
+    by = {p["slug"]: p for p in projects}
+    chosen = (LAYOUT.get("_home") or {}).get("skills") or {} if isinstance(LAYOUT.get("_home"), dict) else {}
+    r = "../" if lang == "zh" else ""
+    tiles = []
+    for s in skills:
+        p = by.get(s.get("slug"))
+        pic = vid = None
+        if chosen.get(s["key"]):
+            pic, vid = skill_media(s["key"], chosen[s["key"]])
+        else:  # back to the default: drop this tile's old files
+            for f in (ROOT / "media" / "home").glob(f"{s['key']}.*"):
+                f.unlink()
+        if not pic and p:
+            pic, vid = p.get("cover_l") or p.get("cover"), p.get("hover")
+        media = ('<img src="%s%s" alt="" loading="lazy">' % (r, pic) if pic else "") + \
+                ('<video src="%s%s" muted loop playsinline preload="none"></video>' % (r, vid) if vid else "")
+        body = '<span class="pic">%s</span><h3>%s</h3><p class="muted">%s</p>' % (media, E(T(s, "title", lang)), E(T(s, "line", lang)))
+        tiles.append('<a class="sk" href="work/%s/">%s</a>' % (p["slug"], body) if p else '<div class="sk">%s</div>' % body)
+    return ('<section class="skills"><p class="group">( %s )</p><div class="sk-grid">%s</div></section>'
+            % ("我會做的事" if lang == "zh" else "What I do", "".join(tiles)))
+
+
 HOVER_JS = """<script>
-document.querySelectorAll('.sel .pic video').forEach(function (v) {
-  var a = v.closest('.sel');
+document.querySelectorAll('.sel .pic video, .sk .pic video').forEach(function (v) {
+  var a = v.closest('.sel, .sk');
   a.addEventListener('mouseenter', function () { v.play().then(function () { a.classList.add('moving'); }).catch(function () {}); });
   a.addEventListener('mouseleave', function () { a.classList.remove('moving'); setTimeout(function () { if (!a.classList.contains('moving')) { v.pause(); v.currentTime = 0; } }, 250); });
+  if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {  // phones: play while on screen
+    new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (e.isIntersecting) v.play().then(function () { a.classList.add('moving'); }).catch(function () {});
+      else { a.classList.remove('moving'); v.pause(); }
+    }); }, { threshold: 0.6 }).observe(a);
+  }
 });
 </script>"""
 CV_SECTIONS = ["Currently", "Experience", "Education", "Awards", "Community", "Exhibitions & Talks"]
@@ -594,8 +659,15 @@ def write_pages(projects, lang):
                    f'title="The Kitchen Mice" loading="lazy"></iframe></figure>'
                    '<script>addEventListener("message",function(e){var h=e.data&&e.data.kitchenMiceHeight;'
                    'if(h)document.querySelector(".mice iframe").style.height=h+"px";});</script>')
-    # selected projects: Tier = Feature in Notion, in Notion's Order
-    sel = sorted((p for p in projects if p.get("tier") == "Feature"), key=lambda p: p.get("order") or 999)
+    center += skills_html(projects, lang)
+    # selected projects: chosen and ordered in the admin's home view (layout.json "_home");
+    # until that exists, Tier = Feature in Notion, in Notion's Order
+    home = LAYOUT.get("_home") if isinstance(LAYOUT.get("_home"), dict) else {}
+    if isinstance(home.get("selected"), list):
+        by_slug = {p["slug"]: p for p in projects}
+        sel = [by_slug[s] for s in home["selected"] if s in by_slug]
+    else:
+        sel = sorted((p for p in projects if p.get("tier") == "Feature"), key=lambda p: p.get("order") or 999)
     if sel:
         r = "../" if lang == "zh" else ""
         rows = []

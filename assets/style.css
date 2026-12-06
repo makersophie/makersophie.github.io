@@ -192,6 +192,19 @@ figcaption { font-family: var(--font-sans); font-size: var(--fs-meta); letter-sp
 /* home: intro starts level with the index and CV columns, so the mice are visible without scrolling */
 .home .intro { margin-top: 0; margin-bottom: var(--s4); }
 .home .mice { margin-top: 0; }
+/* home: ( What I do ) skill tiles, same width as the mice scene */
+.skills { margin: var(--s6) calc(-1 * var(--gap)) 0; padding: 0 clamp(96px, calc(14% + 13.44px), 220px); }
+@container (max-width: 603px) { .skills { padding: 0 12px; } }
+.skills > .group { text-align: left; margin-bottom: var(--s5); }
+.sk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5) var(--s3); }
+.sk { display: block; text-align: left; }
+.sk:hover { color: var(--ink); }
+.sk .pic { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--line); }
+.sk .pic img, .sk .pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sk .pic video { opacity: 0; transition: opacity var(--dur-m) var(--ease); }
+.sk.moving .pic video { opacity: 1; }
+.sk h3 { font-size: var(--fs-h5); font-weight: var(--w-medium); line-height: 1.4; margin: var(--s2) 0 0; }
+.sk .muted { margin: 2px 0 0; }
 /* home: selected projects (Tier = Feature in Notion) */
 .selected { margin: var(--s6) calc(-1 * var(--gap)) 0; padding: 0 clamp(96px, calc(14% + 13.44px), 220px); } /* same width as the mice scene above (its frame pads 14% of itself, clamped) */
 .home .center { container-type: inline-size; }
@@ -263,7 +276,8 @@ figcaption { font-family: var(--font-sans); font-size: var(--fs-meta); letter-sp
   .label-mobile { display: block; margin-bottom: var(--s5); }
   .project .center { padding-left: 0; padding-right: 0; }
   .mice { margin-left: calc(-1 * var(--margin)); margin-right: calc(-1 * var(--margin)); } /* edge to edge on phones */
-  .selected { margin-left: calc(-1 * var(--margin)); margin-right: calc(-1 * var(--margin)); padding: 0 12px; }
+  .selected, .skills { margin-left: calc(-1 * var(--margin)); margin-right: calc(-1 * var(--margin)); padding: 0 12px; }
+  .sk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .m.detail { width: 100%; }
   .pair { gap: var(--s3); }
   .intro { margin-top: var(--s5); }
@@ -273,7 +287,7 @@ figcaption { font-family: var(--font-sans); font-size: var(--fs-meta); letter-sp
 .project h1 { font-size: var(--fs-h1); line-height: 1.15; }
 .project h1 .sub { font-size: var(--fs-h3); line-height: 1.35; color: var(--ink); display: inline-block; margin-top: var(--s2); }
 .doc h3 { font-size: var(--fs-h4); line-height: 1.4; font-weight: var(--w-medium); }
-.selected > .group { font-size: var(--fs-h2); line-height: 1.2; color: var(--ink); }
+.selected > .group, .skills > .group { font-size: var(--fs-h2); line-height: 1.2; color: var(--ink); }
 .sel h2 { font-size: var(--fs-h5); line-height: 1.5; font-weight: var(--w-medium); }
 /* H6: the only sans-serif level. Serif carries the content, sans carries the labels, like a museum wall label */
 .group, .viewall, .muted, .tag, .filters button, .feed li .muted, .card .muted {
