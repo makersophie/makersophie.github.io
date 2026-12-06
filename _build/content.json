@@ -26,7 +26,8 @@
    "context": "SVA MFA Interaction Design. Exhibited at SVA Open Studio.",
    "date": "2025-11-01",
    "doc": "### It started with my mom\n\nEvery morning she faced a row of medicine bottles printed in tiny type. She was never quite sure she had the right pill. What she needed wasn't a new device to learn. She needed to read the label in front of her, the way she always had, under the lamp already on her table.\n\n### Put the technology inside something familiar\n\nReading already needs light, and a lamp already belongs on the table. Before committing, I tested a paper concept with 10 people about their own vision difficulties. Research showed vision was only part of the problem: memory, cognition, and hearing all shaped the design. The pattern: anything unfamiliar gets abandoned.\n\n### It worked technically. It didn't work for people.\n\nMy first prototype used a laptop camera with local OCR and text-to-speech. It worked, but testers didn't know when it would trigger, and the voice felt mechanical. The barrier wasn't vision. It was familiarity.\n\n### Three changes\n\nA more natural voice, so the response sounds like a person. A glowing button, so users know the lamp heard them. A louder speaker, so no one wonders whether it worked. Testing also surfaced a new problem: English drug names were hard to understand even when read aloud.\n\n### Final prototype\n\nRaspberry Pi Zero 2 W, camera module, high-volume speaker, one physical button, 3D-printed base. Place a label or letter under the light, press the button, and the lamp reads it aloud. Shown at SVA Open Studio for live demos.\n\n### What I learned\n\nPragmatic hardware choices: I started on ESP32 and switched to Raspberry Pi when the connection proved unreliable. One person, two months, from research to manufacturing. And design problems expand as you build: it began with vision and ended with familiarity, language, and autonomy.",
-   "interaction": "Physical"
+   "interaction": "Physical",
+   "site": "Live"
   },
   {
    "title": "Joogie - Robot",
@@ -47,7 +48,8 @@
    "context": "Stanford Center on Longevity Design Challenge",
    "date": "2026-09-22",
    "doc": "### Caring for everyone but themselves\n\nAdults in their 40s to 60s often care for aging parents and support children while still working full time. It's also when health starts to slip: 53% of adults aged 35 to 64 live with two or more chronic conditions. One mother told us caregiving leaves her \"no room left for myself.\"\n\n### The moment that matters most\n\nAfter dinner, people sink into the sofa, and sitting still after a meal keeps blood sugar high. Yet the fix is small: even 2 to 5 minutes of light walking after a meal helps. Our users know exercise matters. What they lack is time and energy, not motivation.\n\n### What we heard\n\nWe interviewed eight people in Taiwan and South Korea and ran a co-design workshop with four of them. Advice felt like pressure, but a gentle invitation felt easier. And moving with others helped most: \"Feeling belonged and doing it together boosts execution power.\"\n\n### From floor mats to a robot that comes to you\n\nEarlier ideas, a light-up floor mat and a small exercise machine, felt like too much setup. \"It should be simpler.\" So Joogie comes to the user instead of waiting to be started.\n\n### How Joogie works\n\nWhen someone has been on the sofa for 30 minutes after dinner, Joogie rolls over and wakes them with soft light and music. It projects a short session on the floor, from a warm-up to a slow jog in place, with nothing to hold or wear. Family can join from their own homes, their steps projected beside yours.\n\n### Next: building it\n\nA Wizard-of-Oz test with a robot car, projector, and speaker at home, then a functional prototype on a mobile base with on-device pose detection, so video never leaves the device. A robotics professor reviewed feasibility, and an occupational therapist is helping us design safe sessions.",
-   "interaction": "Physical"
+   "interaction": "Physical",
+   "site": "Live"
   },
   {
    "title": "Kitchen Mice",
@@ -66,7 +68,8 @@
    "role": "Concept, Raspberry Pi programming, sound sensing, set building. Team of 2 with JuJu Kim.",
    "context": "SVA IxD Summer Fellowship. Installed in the department kitchen.",
    "doc": "## Documentation\n\n### An empty screen nobody used\n\nOur department gave us a brief: there's a screen in the shared kitchen, and nobody looks at it. What is a screen for, and what do people actually do in a kitchen? They wait for food, eat alone or together, and make awkward small talk.\n\n### Turning a mouse sighting into something joyful\n\nWhen people see a real mouse, they shout \"Ew!\" or \"Go away!\" We flipped that: a mouse that only comes out when the room is quiet, and stays inside the wall when it gets loud. Our first prototype used Cat TV videos on the kitchen screen to test how the mouse should run away, how people react, and whether it feels fun. It also showed we needed a more powerful Raspberry Pi.\n\n\\[02\\]\n\n\\[03, 04\\]\n\n### Less like a mouse, less like a screen\n\nHow could the mice feel less like real mice, and the screen less like a screen? We used cat toys from Target and built a tiny set with a vintage dollhouse look.\n\n\\[05\\]\n\n\\[06, 07\\]\n\n### Five sequences, three interactions\n\nBefore writing code, we wrote pseudocode: base, mouse appears, loop, mouse flees, plus an easter egg and a loading screen. It kept the two of us, and our AI coding tools, working from the same plan. We chose stop motion over video for its vintage feel, easy retouching, and smoother transitions between sequences. Python switches between frames based on how loud the room is.\n\n\\[08\\]\n\n\\[09, 10\\]\n\n\\[11\\]\n\n### Installing it for real\n\nA busy kitchen is nothing like a studio desk. We added a physical reset button, built a live sound dashboard to set the noise threshold on site, and printed an event log we could paste into AI for debugging. The microphone only measures volume; nothing is recorded.\n\n\\[12, 13\\]\n\n### What came next\n\nThe mice led to a sequel, Bat Altar, where bats are pulled out of sight by a motor whenever the microphone picks up noise. We shared the project in a talk on staying creative in the age of AI, and the mice will be at SVA Open Studios.\n\n\\[14\\]",
-   "interaction": "Screen"
+   "interaction": "Screen",
+   "site": "Live"
   },
   {
    "title": "Folk Computer",
@@ -82,7 +85,8 @@
    "subtitle": "Redesigning a station, in paper and code",
    "oneliner": "A full redesign of a Folk Computer station: using its program to make printed paper and craft objects interactive, so people can play with a computer that lives on the table.",
    "subtitle_zh": "用紙與程式重新設計一個工作站",
-   "oneliner_zh": "用 Folk Computer 的程式重新設計整個 station，並以紙與手作材料做互動設計，讓人在桌面上直接和電腦玩。"
+   "oneliner_zh": "用 Folk Computer 的程式重新設計整個 station，並以紙與手作材料做互動設計，讓人在桌面上直接和電腦玩。",
+   "site": "Live"
   },
   {
    "title": "Spatial Pixel Lab Redesign",
@@ -94,7 +98,8 @@
    "field": [
     "Space Design"
    ],
-   "interaction": "Spatial"
+   "interaction": "Spatial",
+   "site": "Live"
   },
   {
    "title": "Miss You<3",
@@ -106,7 +111,8 @@
    "field": [
     "Spatial Interaction"
    ],
-   "interaction": "Spatial"
+   "interaction": "Spatial",
+   "site": "Live"
   },
   {
    "title": "Procession Redesign",
@@ -118,7 +124,8 @@
    "field": [
     "UX design"
    ],
-   "interaction": "Screen"
+   "interaction": "Screen",
+   "site": "Live"
   },
   {
    "title": "Industrious",
@@ -137,7 +144,8 @@
    "role": "UX researcher. Team of 3 with Feifey and Seren.",
    "context": "SVA IxD Research Methods, with Industrious",
    "doc": "### Great spaces, no connection\n\nIndustrious runs premium coworking spaces with strong offices, events, and a member app. Yet events were sparsely attended and members described working next to each other as transactional. Our brief: why aren't people connecting, and what would change that?\n\n### Nine conversations\n\nWe interviewed 3 members, 5 workers, and 1 expert about their routines and how shared spaces felt, then clustered their quotes through affinity mapping.\n\n### Three findings\n\nConnection happens in the in-between: the coffee queue, the hallway, the end of a call. Members feel watched, so starting a conversation feels like a professional risk; the glass walls that signal quality also create a fishbowl. And events fail on relevance, not execution: wine nights don't match why people chose a coworking space.\n\n### Three directions\n\nLow-stakes conversation starters that lower the effort of a first word. Peer-driven events that only happen once enough members signal interest. Spatial zones that are neither fully private nor fully open, made for the in-between.\n\n### What I learned\n\nInfrastructure alone doesn't create community. The spaces, events, and app all existed; the problem was the social conditions they created.",
-   "interaction": "Service"
+   "interaction": "Service",
+   "site": "Live"
   },
   {
    "title": "Ihope",
@@ -155,7 +163,8 @@
    "role": "Service design, research and synthesis. Team of 3 with JuJu and Yuxuan. 15 weeks.",
    "context": "SVA IxD Service Design, with iHOPE",
    "doc": "### A broken bin that never empties\n\niHOPE is a NYC school for students ages 5 to 21 with brain injuries. Its assistive technology team gives students voice, movement, and independence. But broken devices pile up at 4 to 5 a week, up to 10 at peak, and only the AT team can fix them. A device that misses the weekly repair round can sit in the cabinet forever.\n\n### The wrong people were doing the soldering\n\nShadowing the team showed that of their eight responsibilities, fixing was the one that helped students least. Past volunteer programs had failed on structure, not willingness. And the AT director already knew her dream hire: a retired engineer. Engineering undergraduates fit that profile.\n\n### AT Hacker Group\n\nA repair service in four stages. Partnering: recruit students through university programs with paid, portfolio-worthy work. Onboarding: a guidebook and a tester kit of common devices with video guides. Workshops: regular repair sessions with devices sorted by type, each with a QR code to a tutorial. Evaluating: a tracker for every device, with the AT team signing off each fix.\n\n### What I learned\n\nThe stated problem was broken devices. The real problem was how the team's time was spent, and shadowing revealed it where a survey never would have. What iHOPE needed wasn't technology, but better human infrastructure.",
-   "interaction": "Service"
+   "interaction": "Service",
+   "site": "Live"
   },
   {
    "title": "JuboDC",
@@ -174,7 +183,8 @@
    "role": "UX designer, with a PM and two engineers. 5 months.",
    "context": "Jubo, B2B healthcare platform, Taipei",
    "doc": "### The most-used feature was the most painful\n\nThe Daily Record Table serves 30+ daycare institutions in Taiwan. Staff use it every day to log care and prepare for government reimbursement audits. As audits got stricter, scheduling and manual entry ate the time meant for patients. Verification week was the most stressful week of the month.\n\n### Four pain points\n\nNo monthly view. Every record built from scratch, even when it matched the plan. The 1:8 care ratio invisible until audit week. A single leave meant rework across several screens.\n\n### Research changed the scope\n\nI mapped the full service flow, analyzed customer service records, interviewed managers and caregivers, and benchmarked three competitors. Paper prototype testing showed our priorities were wrong: managers most wanted a monthly schedule view and a staffing ratio checker. We changed the release scope.\n\n### From recording to planning\n\nThe core shift: plan the month, let records default to the plan, and have staff confirm or adjust by exception. Four features followed: a monthly master table that surfaces anomalies, one-click schedule copy, records linked to the pre-schedule, and a live 1:8 headcount check.\n\n### What I learned\n\nRethinking the workflow mattered more than redesigning the screen. And prototype testing will challenge your assumptions. Let it.",
-   "interaction": "Screen"
+   "interaction": "Screen",
+   "site": "Live"
   },
   {
    "title": "TMS App",
@@ -192,7 +202,8 @@
    "role": "UI/UX design intern, with a PM and two engineers. 2 months.",
    "context": "3drens Inc., logistics SaaS, Taipei",
    "doc": "### From paper to real time\n\nSmall logistics companies in Taiwan tracked deliveries on paper, collected at the end of each shift. Managers couldn't see status, exceptions, or failed deliveries until hours later. The goal: design and ship an MVP in one month.\n\n### Designing for the moment of use\n\nDrivers rarely have a free hand. Screens wash out in sunlight and blind them at night. And if the app took more effort than paper in the first week, drivers would drop it.\n\n### Structure before screens\n\nLow-fidelity wireframes kept early debate on concepts. With nearly 50 states and edge cases, I built the full information architecture before any screen, so naming and flows stayed consistent. Medium-fidelity sketches let engineers start in parallel.\n\n### Three core flows\n\nVehicle check-in before pickup. Routes as a map or a list, with a direct call button. Confirming each delivery, photographing proof, and flagging exceptions from one screen.\n\n### What I learned\n\nSimplicity comes from iteration, not the first draft. Shipping in a month took discipline: IA first, paper before Figma, parallel work.",
-   "interaction": "Screen"
+   "interaction": "Screen",
+   "site": "Live"
   },
   {
    "title": "Social Impact Hackathon",
@@ -205,7 +216,8 @@
     "Research",
     "UX design"
    ],
-   "interaction": "Screen"
+   "interaction": "Screen",
+   "site": "Live"
   },
   {
    "title": "Music Hackathon",
@@ -217,7 +229,8 @@
    "field": [
     "UX design"
    ],
-   "interaction": "Screen"
+   "interaction": "Screen",
+   "site": "Live"
   },
   {
    "title": "Forest",
@@ -233,7 +246,8 @@
    "oneliner": "An interactive installation where the pitch of your voice grows a projected forest: hum, sing, or speak, and plants rise to meet you.",
    "interaction": "Spatial",
    "subtitle_zh": "用聲音長出的森林",
-   "oneliner_zh": "一個用聲音音調產生森林的互動裝置：哼、唱或說話，投影裡的植物就會隨之生長。"
+   "oneliner_zh": "一個用聲音音調產生森林的互動裝置：哼、唱或說話，投影裡的植物就會隨之生長。",
+   "site": "Live"
   },
   {
    "title": "Workshop with Kelin",
@@ -277,7 +291,8 @@
    "room": "Client / Company Works",
    "type": "Project",
    "status": "To Do",
-   "doc": ""
+   "doc": "",
+   "site": "Live"
   }
  ],
  "audiences": [

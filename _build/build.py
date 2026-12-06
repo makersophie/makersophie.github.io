@@ -428,7 +428,7 @@ def write_pages(projects, lang):
 
     # home
     center = f'<p class="intro">{E(T(CONTENT["site"], "intro", lang))}</p>'
-    if (ROOT / "work" / "mouse" / "play" / "index.html").exists():
+    if any(p["slug"] == "mouse" for p in projects) and (ROOT / "work" / "mouse" / "play" / "index.html").exists():
         r = "../" if lang == "zh" else ""
         v = int((ROOT / "work" / "mouse" / "play" / "index.html").stat().st_mtime)
         center += (f'<figure class="mice"><iframe src="{r}work/mouse/play/?embed{"&amp;lang=zh" if lang == "zh" else ""}&amp;v={v}" '
@@ -503,7 +503,16 @@ def build():
     global CSS_VER
     CSS_VER = ver(ROOT / "assets" / "style.css")
     # every project with a Room is listed and has a page; unfinished ones get a (wip) tag
-    projects = [p for p in CONTENT["projects"] if p.get("room") and p.get("slug")]
+    # Notion "Site" decides what is on the website: Live = shown, Hidden (or empty) = taken down
+    projects = [p for p in CONTENT["projects"] if p.get("slug") and p.get("site") == "Live"]
+    live = {p["slug"] for p in projects}
+    for p in CONTENT["projects"]:
+        if p.get("slug") and p["slug"] not in live:
+            for base in (ROOT, ROOT / "zh"):
+                page_file = base / "work" / p["slug"] / "index.html"
+                if page_file.exists():
+                    page_file.unlink()
+                    print("  taken down:", p["slug"], "(" + base.name + ")")
     for p in projects:
         if p.get("status") == "To Do" and not p.get("tag"):
             p["tag"] = "WIP"
