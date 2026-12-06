@@ -24,10 +24,14 @@ UI = {
     "en": {"index": "Index", "about": "About", "email": "Email", "switch": "中文", "viewall": "View all",
            "works": "Works", "next": "Next", "doc": "Documentation ↓", "recently": "Recently",
            "allworks": "All works", "seeall": "See all works →", "html": "en"},
-    "zh": {"index": "首頁", "about": "關於", "email": "Email", "switch": "EN", "viewall": "全部作品",
+    "zh": {"index": "首頁", "about": "關於", "email": "信箱", "switch": "EN", "viewall": "全部作品",
            "works": "作品", "next": "下一件", "doc": "內文 ↓", "recently": "近期",
            "allworks": "全部作品", "seeall": "看全部作品 →", "html": "zh-Hant"},
 }
+TAG_ZH = {"WIP": "進行中", "New": "新作"}
+FIELD_ZH = {"Space Design": "空間設計", "Research": "研究", "Physical Computing": "物理運算",
+            "Creative works": "創作", "UX design": "使用者經驗設計", "Spatial Interaction": "空間互動",
+            "Service Design": "服務設計"}
 ROOM_ZH = {"Objects": "物件", "Spaces": "空間", "Hackathon": "黑客松",
            "Client / Company Works": "業主／公司專案", "Experiments": "實驗"}
 ZH_SPLIT = re.compile(r"^\s*#\s*中文\s*$", re.M)
@@ -200,7 +204,7 @@ def page(title, body_class, center, right, path, lang="en", current=None, projec
         links = []
         for p in rows:
             cur = ' aria-current="page"' if p["slug"] == current else ""
-            tag = ' <span class="tag">(%s)</span>' % E(p["tag"].lower()) if p.get("tag") else ""
+            tag = ' <span class="tag">(%s)</span>' % E(TAG_ZH.get(p["tag"], p["tag"]) if lang == "zh" else p["tag"].lower()) if p.get("tag") else ""
             links.append('<li><a href="%swork/%s/"%s>%s%s</a></li>' % (home, p["slug"], cur, E(T(p, "title", lang)), tag))
         nav_groups.append('<p class="group">( %s )</p><ul>%s</ul>' % (E(room_name(room, lang)), "".join(links)))
     index = f'<a class="viewall" href="{home}all/">{u["viewall"]}</a>' + "".join(nav_groups)
@@ -327,7 +331,8 @@ def yt(i):
 
 
 def label(p, up, lang="en"):
-    meta = " · ".join(x for x in [str(p["year"]) if p.get("year") else "", ", ".join(p.get("field", []))] if x)
+    fields = [FIELD_ZH.get(f, f) for f in p.get("field") or []] if lang == "zh" else (p.get("field") or [])
+    meta = (" · " if lang != "zh" else " · ").join(x for x in [str(p["year"]) if p.get("year") else "", ("、" if lang == "zh" else ", ").join(fields)] if x)
     one_, role, ctx = T(p, "oneliner", lang), T(p, "role", lang), T(p, "context", lang)
     outcome = T(p, "outcome", lang)
     rows = [f'<p class="oneliner">{E(one_)}</p>' if one_ else "",
