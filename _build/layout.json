@@ -381,7 +381,10 @@
      9
     ]
    }
-  ]
+  ],
+  "hero": {
+   "crop": "16/9"
+  }
  },
  "artistic-noise": {
   "sections": [
