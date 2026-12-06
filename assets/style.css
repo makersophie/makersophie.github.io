@@ -142,6 +142,8 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
 .feed li .muted { display: block; font-size: var(--fs-s); margin-top: var(--s1); }
 
 /* ---------- project page ---------- */
+/* project pages: content uses 80% of the centre column (10% inset each side) */
+.project .center { padding-left: 10%; padding-right: 10%; }
 .project h1 {
   font-size: var(--fs-l); line-height: var(--lh-tight);
   text-align: center; margin-bottom: var(--s5);
@@ -214,6 +216,7 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
   .mobile-index { display: block; padding: 0 var(--margin) var(--s2); border-bottom: 1px solid var(--line); }
   .mobile-index summary { cursor: pointer; color: var(--muted); padding: var(--s1) 0; }
   .label-mobile { display: block; margin-bottom: var(--s5); }
+  .project .center { padding-left: 0; padding-right: 0; }
   .m.detail { width: 100%; }
   .pair { gap: var(--s3); }
   .intro { margin-top: var(--s5); }
