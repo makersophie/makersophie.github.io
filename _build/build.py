@@ -299,7 +299,8 @@ POS_RE = re.compile(r"^\d{1,3}(?:\.\d+)?% \d{1,3}(?:\.\d+)?%$")
 def crop_attr(it):
     """Fill mode chosen in the admin: crop to a ratio (e.g. 4/3) instead of the photo's own shape."""
     c = it.get("crop") or ""
-    return (" crop", f' style="--ar:{c}"') if CROP_RE.match(c) else ("", "")
+    fit = " fit" if it.get("fit") == "text" else ""  # width follows the reading column
+    return (" crop" + fit, f' style="--ar:{c}"') if CROP_RE.match(c) else (fit, "")
 
 
 def media_html(items, up):
@@ -321,6 +322,7 @@ def apply_look(sel, e):
     pos = e.get("pos") or []
     for k, it in enumerate(sel):
         it["crop"] = e.get("crop")
+        it["fit"] = "text" if e.get("fit") == "text" else None
         it["pos"] = pos[k] if k < len(pos) and POS_RE.match(pos[k] or "") else None
     caps = e.get("captions") or []
     for k, it in enumerate(sel):

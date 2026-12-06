@@ -62,6 +62,8 @@ textarea.big { min-height: 120px; }
 .tools .sep { width: 8px; }
 .items.half { grid-template-columns: 1fr 1fr; }
 .items.detail { width: 62%; margin: 0 auto; }
+.items.fit { max-width: var(--measure, 640px); margin-left: auto; margin-right: auto; }
+.items.fit .it img { width: 100%; max-height: none; }
 .it { position: relative; margin: 0; min-height: 60px; }
 .it img { display: block; width: 100%; height: auto; max-height: 85vh; object-fit: contain; }
 .it .badge { position: absolute; left: 8px; bottom: 40px; background: rgba(0,0,0,.6); color: #fff; border-radius: 4px; padding: 2px 6px; }
@@ -277,6 +279,7 @@ function mediaBlock(b, i) {
   const RATIOS = [['3/2', '3:2'], ['4/3', '4:3'], ['1/1', '1:1'], ['4/5', '4:5'], ['16/9', '16:9']];
   const fill = `<span class="sep"></span><button class="tool ${b.crop ? 'on' : ''}" data-act="crop" data-b="${i}" title="裁切成同一個比例，填滿框">填滿</button>` +
     (b.crop ? RATIOS.map(([r, n]) => `<button class="tool ${b.crop === r ? 'on' : ''}" data-act="ratio" data-r="${r}" data-b="${i}">${n}</button>`).join('') : '');
+  const fit = `<span class="sep"></span><button class="tool ${b.fit ? 'on' : ''}" data-act="fit" data-b="${i}" title="圖片寬度跟文字欄對齊">對齊文字</button>`;
   const move = i === 'hero' ? '' : `<span class="sep"></span><span class="tool grip" draggable="true" data-blockdrag="${i}" title="拖動整個區塊">⠿ 拖動</span><button class="tool" data-act="up" data-b="${i}" title="往上移">↑</button><button class="tool" data-act="down" data-b="${i}" title="往下移">↓</button><button class="tool" data-act="del" data-b="${i}">刪除</button>`;
   const items = b.items.map((it, j) => {
     const pan = S.pan && String(S.pan.b) === String(i) && S.pan.j === j;
@@ -290,7 +293,7 @@ function mediaBlock(b, i) {
   }).join('');
   const slotN = L === 'half' ? Math.max(0, 2 - b.items.length) : (b.items.length ? 0 : 1);
   const slots = Array.from({ length: slotN }, () => `<div class="slot ui">把圖片拖到這裡</div>`).join('');
-  return `<div class="blk" data-b="${i}" data-drop="block"><span class="tag-label ui">${i === 'hero' ? '主圖' : '圖片'}</span><div class="tools ui">${lay}${fill}${move}</div><div class="items ${L}${b.crop ? ' cropped' : ''}" style="${b.crop ? '--ar:' + b.crop : ''}">${items}${slots}</div></div>`;
+  return `<div class="blk" data-b="${i}" data-drop="block"><span class="tag-label ui">${i === 'hero' ? '主圖' : '圖片'}</span><div class="tools ui">${lay}${fill}${fit}${move}</div><div class="items ${L}${b.crop ? ' cropped' : ''}${b.fit ? ' fit' : ''}" style="${b.crop ? '--ar:' + b.crop : ''}">${items}${slots}</div></div>`;
 }
 function renderTray() {
   const groups = S.data.tray || [];
@@ -321,6 +324,7 @@ document.addEventListener('click', e => {
   else if (act === 'setcover') S.data.cover = blockAt(i).items[+b.dataset.j];
   else if (act === 'crop') { const blk = blockAt(i); if (blk.crop) delete blk.crop; else blk.crop = blk.layout === 'half' ? '4/5' : '3/2'; S.pan = null; }
   else if (act === 'ratio') blockAt(i).crop = b.dataset.r;
+  else if (act === 'fit') { const blk = blockAt(i); if (blk.fit) delete blk.fit; else blk.fit = 'text'; }
   else if (act === 'pan') S.pan = { b: i, j: +b.dataset.j };
   else if (act === 'pandone') { S.pan = null; render(); return; }
   else if (act === 'hvrm') S.data.hover = null;

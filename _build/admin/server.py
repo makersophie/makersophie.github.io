@@ -128,9 +128,11 @@ def units(items):
 
 
 def mblock(unit):
-    b = {"type": "media", "layout": unit[0]["layout"], "items": [{k: v for k, v in it.items() if k not in ("layout", "num", "crop")} for it in unit]}
+    b = {"type": "media", "layout": unit[0]["layout"], "items": [{k: v for k, v in it.items() if k not in ("layout", "num", "crop", "fit")} for it in unit]}
     if unit[0].get("crop"):
         b["crop"] = unit[0]["crop"]
+    if unit[0].get("fit"):
+        b["fit"] = "text"
     return b
 
 
@@ -139,6 +141,8 @@ def look(sel, e):
     for k, it in enumerate(sel):
         if e.get("crop"):
             it["crop"] = e["crop"]
+        if e.get("fit") == "text":
+            it["fit"] = "text"
         if k < len(pos) and pos[k]:
             it["pos"] = pos[k]
     caps = e.get("captions") or []
@@ -200,6 +204,8 @@ def parse(slug):
         h = lay["hero"]
         if h.get("crop"):
             hero["crop"] = h["crop"]
+        if h.get("fit") == "text":
+            hero["fit"] = "text"
         for k, it in enumerate(hero["items"]):
             if k < len(h.get("pos") or []) and h["pos"][k]:
                 it["pos"] = h["pos"][k]
@@ -324,6 +330,8 @@ POS_RE = re.compile(r"^\d{1,3}(?:\.\d+)?% \d{1,3}(?:\.\d+)?%$")
 def look_of(b):
     """Crop ratio and per-image focus point of a block, as stored in layout.json."""
     out = {}
+    if b.get("fit") == "text":  # image width follows the reading column instead of the full page
+        out["fit"] = "text"
     if CROP_RE.match(b.get("crop") or ""):
         out["crop"] = b["crop"]
         pos = [it.get("pos") if POS_RE.match(it.get("pos") or "") else None for it in b.get("items", [])]

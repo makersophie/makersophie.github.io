@@ -170,6 +170,9 @@ figcaption { font-family: var(--font-sans); font-size: var(--fs-meta); letter-sp
 .m figure figcaption { display: table-caption; caption-side: bottom; }
 .m.crop figure, .m figure:has(.yt), .m.crop figure figcaption, .m figure:has(.yt) figcaption { display: block; } /* full-width media: caption is a plain line */
 /* fill mode (set in the image admin): crop to one ratio, focus point per image */
+.m.fit, .pair.fit { max-width: var(--measure); margin-left: auto; margin-right: auto; } /* image aligned to the reading column */
+.m.fit img, .m.fit video { width: 100%; max-height: none; }
+.m.fit figure, .m.fit figure figcaption { display: block; }
 .crop img, .crop video { width: 100%; max-height: none; aspect-ratio: var(--ar); object-fit: cover; object-position: var(--pos, 50% 50%); }
 .yt { position: relative; aspect-ratio: 16 / 9; background: #000; }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

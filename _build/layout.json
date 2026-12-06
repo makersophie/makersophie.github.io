@@ -1,22 +1,58 @@
 {
- "voice-lamp": [
-  {
-   "after": 6,
-   "heading": "What I learned",
-   "nums": [
-    2,
-    3
-   ]
-  },
-  {
-   "after": 6,
-   "heading": "What I learned",
-   "nums": [
-    4,
-    5
+ "voice-lamp": {
+  "sections": [
+   {
+    "i": 0,
+    "heading": "It started with my mom"
+   },
+   {
+    "i": 1,
+    "heading": "Put the technology inside something familiar"
+   },
+   {
+    "i": 2,
+    "heading": "It worked technically. It didn't work for people."
+   },
+   {
+    "i": 3,
+    "heading": "Three changes"
+   },
+   {
+    "i": 4,
+    "heading": "Final prototype"
+   },
+   {
+    "i": 5,
+    "heading": "What I learned"
+   }
+  ],
+  "images": [
+   {
+    "after": 6,
+    "heading": "What I learned",
+    "nums": [
+     2,
+     3
+    ],
+    "fit": "text"
+   },
+   {
+    "after": 6,
+    "heading": "What I learned",
+    "nums": [
+     4,
+     5
+    ],
+    "fit": "text"
+   }
+  ],
+  "hero": {
+   "crop": "16/9",
+   "pos": [
+    "100.0% 77.4%"
    ]
   }
- ],
+ },
  "joogie": {
   "sections": [
    {
