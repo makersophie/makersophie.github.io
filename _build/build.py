@@ -278,7 +278,7 @@ def page(title, body_class, center, right, path, lang="en", current=None, projec
 <meta name="description" content="{E(T(CONTENT['site'], 'intro', lang))}">
 {'<meta name="robots" content="noindex">' if path.startswith("for/") else ""}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500{'&family=Noto+Serif+TC:wght@400;500' if lang == 'zh' else ''}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600{'&family=Noto+Serif+TC:wght@400;500' if lang == 'zh' else ''}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}assets/style.css{CSS_VER}">
 </head><body class="{body_class}">
 <header class="top"><a href="{home}">{u['index']}</a><a href="{home}about/">{u['about']}</a><span><a class="lang" href="{other}" hreflang="{UI['zh' if lang == 'en' else 'en']['html']}">{u['switch']}</a><a href="mailto:{E(CONTENT['site']['email'])}">{u['email']}</a></span></header>
@@ -564,7 +564,9 @@ def skills_html(projects, lang):
             pic, vid = p.get("cover_l") or p.get("cover"), p.get("hover")
         media = ('<img src="%s%s" alt="" loading="lazy">' % (r, pic) if pic else "") + \
                 ('<video src="%s%s" muted loop playsinline preload="none"></video>' % (r, vid) if vid else "")
-        body = '<span class="pic">%s</span><h3>%s</h3><p class="muted">%s</p>' % (media, E(T(s, "title", lang)), E(T(s, "line", lang)))
+        to = '<span class="to">→ %s</span>' % E(T(p, "title", lang)) if p else ""
+        body = '<span class="pic">%s</span><span class="cap"><h3>%s</h3><p>%s</p>%s</span>' % (
+            media, E(T(s, "title", lang)), E(T(s, "line", lang)), to)
         tiles.append('<a class="sk" href="work/%s/">%s</a>' % (p["slug"], body) if p else '<div class="sk">%s</div>' % body)
     return ('<section class="skills"><p class="group">( %s )</p><div class="sk-grid">%s</div></section>'
             % ("我會做的事" if lang == "zh" else "What I do", "".join(tiles)))

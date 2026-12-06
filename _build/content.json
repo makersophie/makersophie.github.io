@@ -681,48 +681,48 @@
    "key": "research",
    "title": "Research",
    "title_zh": "研究",
-   "line": "Interviews and field observation, turned into design strategy.",
-   "line_zh": "訪談與現場觀察，轉化成設計策略。",
+   "line": "Led interviews and studio observation for Art & Care; six insights became the publication's design strategy.",
+   "line_zh": "為 Art & Care 主導訪談與工作室觀察，得出 6 條洞察，成為出版品的設計策略。",
    "slug": "artistic-noise"
   },
   {
    "key": "cocreation",
    "title": "Co-creation",
    "title_zh": "共創",
-   "line": "Workshops where the people we design for shape the idea.",
-   "line_zh": "讓使用者一起塑造想法的共創工作坊。",
+   "line": "Interviewed 8 people and co-designed with 4 for Joogie, turning two rejected concepts into a robot direction.",
+   "line_zh": "為 Joogie 訪談 8 人、與 4 人共創，從兩個被否決的概念找到機器人的方向。",
    "slug": "joogie"
   },
   {
    "key": "product",
    "title": "Product & UI",
    "title_zh": "產品與介面",
-   "line": "Shipped software, from a one-month MVP to a module used by 30+ institutions.",
-   "line_zh": "上線的軟體，從一個月的 MVP 到 30 多家機構使用的模組。",
+   "line": "Redesigned Jubo's most-used module so daycare staff plan first and confirm by exception, rolled out to 30+ institutions.",
+   "line_zh": "為 Jubo 重新設計最常用的模組，讓日照員工先排好、例外才確認，導入 30 多家機構。",
    "slug": "jubodc"
   },
   {
    "key": "3d",
    "title": "3D modeling",
    "title_zh": "3D 建模",
-   "line": "Forms for devices, modeled to be built.",
-   "line_zh": "為裝置建模，做得出來的造型。",
+   "line": "Self-taught Fusion 360 to design the bodies of Voice Lamp and the Joogie robot, from sketch to print.",
+   "line_zh": "自學 Fusion 360，為 Voice Lamp 和 Joogie 機器人設計外型，從草圖一路做到列印。",
    "slug": "voice-lamp"
   },
   {
    "key": "hardware",
    "title": "Hardware",
    "title_zh": "硬體",
-   "line": "Working devices you can hold and use.",
-   "line_zh": "拿得起、用得了的實體裝置。",
+   "line": "Built Voice Lamp solo: a one-button lamp that reads medication labels aloud for older adults with low vision, shown at SVA Open Studio.",
+   "line_zh": "獨立打造 Voice Lamp：一顆按鈕的檯燈，為低視力長輩把藥袋標籤唸出來，在 SVA Open Studio 展出。",
    "slug": "voice-lamp"
   },
   {
    "key": "software",
    "title": "Software",
    "title_zh": "軟體",
-   "line": "Code that makes things react, like sound sensing on a Raspberry Pi.",
-   "line_zh": "讓東西會反應的程式，例如 Raspberry Pi 上的聲音感測。",
+   "line": "Programmed sound sensing on a Raspberry Pi for the Kitchen Mice: they come out when it's quiet and run home when it's loud, installed in the SVA IxD kitchen.",
+   "line_zh": "為 Kitchen Mice 寫 Raspberry Pi 聲音感測程式，房間安靜時老鼠出來、吵了就跑回家，裝在 SVA 系上廚房。",
    "slug": "mouse"
   }
  ]
