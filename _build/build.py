@@ -343,7 +343,14 @@ document.querySelectorAll('.filters button').forEach(function (b) {
   b.addEventListener('click', function () {
     var f = b.dataset.f;
     document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-    document.querySelectorAll('.grid .card').forEach(function (c) { c.hidden = !!f && c.dataset.type !== f; });
+    var grid = document.querySelector('.grid');
+    var swap = function () {
+      document.querySelectorAll('.grid .card').forEach(function (c) { c.hidden = !!f && c.dataset.type !== f; });
+      grid.classList.remove('is-switching');
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { swap(); return; }
+    grid.classList.add('is-switching');
+    setTimeout(swap, 150);
   });
 });
 </script>"""
@@ -496,6 +503,9 @@ def build():
     rows.append('</section><section><h2>Spacing</h2>')
     for k in ("s1", "s2", "s3", "s4", "s5", "s6"):
         rows.append('<div class="row"><span class="muted">%s · %s</span><div class="bar" style="width:var(--%s)"></div></div>' % (k, E(tok.get(k, "")), k))
+    rows.append('</section><section><h2>Motion</h2>')
+    for k, use in (("dur-s", "Hover, filter switching"), ("dur-m", "Page to page cross-fade"), ("ease", "All motion")):
+        rows.append('<div class="row"><span class="muted">%s · %s</span><span>%s</span></div>' % (k, E(tok.get(k, "")), use))
     rows.append('</section><section><h2>Grid</h2>')
     for k in ("top", "margin", "gap", "col-index", "col-label", "measure"):
         rows.append('<div class="row"><span class="muted">%s</span><span>%s</span></div>' % (k, E(tok.get(k, ""))))
