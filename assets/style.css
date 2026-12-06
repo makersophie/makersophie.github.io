@@ -221,7 +221,7 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
   .mobile-index summary { cursor: pointer; color: var(--muted); padding: var(--s1) 0; }
   .label-mobile { display: block; margin-bottom: var(--s5); }
   .project .center { padding-left: 0; padding-right: 0; }
-  .mice { margin-left: 0; margin-right: 0; }
+  .mice { margin-left: calc(-1 * var(--margin)); margin-right: calc(-1 * var(--margin)); } /* edge to edge on phones */
   .m.detail { width: 100%; }
   .pair { gap: var(--s3); }
   .intro { margin-top: var(--s5); }
