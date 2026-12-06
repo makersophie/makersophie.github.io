@@ -42,15 +42,15 @@
   .controls .project { display: none; }
   .embed .controls .project { display: inline; flex: none; color: var(--ink); font-size: var(--fs-m); }
   /* the margin around the scene is the clapping zone: wider sides on big screens, room below too */
-  .embed .play { padding: 96px clamp(96px, 14vw, 220px) 24px; }
-  .embed .controls { margin-top: 72px; }
+  .embed .play { padding: 96px clamp(96px, 14vw, 220px) 72px; }
+  .embed .controls { margin-top: var(--s3); }
   @media (max-width: 700px) { .embed .play { padding: 32px 32px 8px; } .embed .controls { margin-top: 24px; } }
   /* the hand follows you: on the wall it knocks (white fist), around the scene it claps (black hands) */
   .play { position: relative; }
   .play.on, .play.on .stage { cursor: none; }
   .play.on a, .play.on button { cursor: pointer; }
   /* the row under the scene is plain page: normal arrow, no drawn hand */
-  .play.on .controls, .play.on .controls a { cursor: default; }
+  .play.on .controls, .play.on .controls a, .play.on.plain, .play.on.plain .stage { cursor: default; }
   .play.on.plain .hand { display: none; }
   .hand { position: absolute; left: 0; top: 0; width: 88px; height: 88px; pointer-events: none; z-index: 3;
           transform: translate(-50%, -50%); transition: transform 80ms var(--ease); display: none; }
@@ -185,14 +185,17 @@
   function tick(t) { var dt = prev ? Math.min(0.1, (t - prev) / 1000) : 0; prev = t; if (state !== 'boot') step(dt); requestAnimationFrame(tick); }
 
   // ---------- the hand: knock on the wall, clap around it ----------
-  var play_ = document.querySelector('.play'), stage = document.querySelector('.stage'), hand = document.getElementById('hand'), tool = 'knock', ac2;
+  var controlsEl = document.querySelector('.controls'), play_ = document.querySelector('.play'), stage = document.querySelector('.stage'), hand = document.getElementById('hand'), tool = 'knock', ac2;
   var H = '../../../media/mouse/play/hands/', handImg = document.getElementById('handImg');
   var ICON = { knock: H + 'knock-ready.webp', clap: H + 'clap-open-black.webp' };
   var HIT = { knock: H + 'knock-hit.webp', clap: H + 'clap-hit-black.webp' };
   [ICON.knock, ICON.clap, HIT.knock, HIT.clap].forEach(function (u) { new Image().src = u; });
   function onWall(e) { var r = stage.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
   function follow(e) {
-    var plain = !!(e.target.closest && e.target.closest('.controls, a, button'));
+    // near the caption row the drawn hand (88px) would cover the text and link, so show the plain arrow there
+    var cr = controlsEl.getBoundingClientRect();
+    var plain = !!(e.target.closest && e.target.closest('.controls, a, button')) ||
+                (e.clientY > cr.top - 48 && e.clientY < cr.bottom + 48);
     play_.classList.toggle('plain', plain);
     var r = play_.getBoundingClientRect();
     hand.style.left = (e.clientX - r.left) + 'px'; hand.style.top = (e.clientY - r.top) + 'px';
@@ -225,7 +228,7 @@
   }
   play_.addEventListener('click', function (e) {
     if (!started || e.target.closest('button, a, .controls')) return;
-    follow(e); act();
+    follow(e); if (play_.classList.contains('plain')) return; act();
   });
   document.addEventListener('keydown', function (e) {
     if (e.code === 'Space' && started) { e.preventDefault(); var t = tool; tool = 'clap'; sfx('clap'); manual = true; setTimeout(function () { manual = false; }, 250); tool = t; }
