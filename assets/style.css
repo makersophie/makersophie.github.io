@@ -144,7 +144,14 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
 
 /* ---------- view all ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s5) var(--s4); }
-.card img, .card .ph { aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); display: block; margin-bottom: var(--s2); }
+.card .thumb { position: relative; display: block; margin-bottom: var(--s2); }
+.card img, .card .ph { aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); display: block; width: 100%; }
+.card .type { position: absolute; top: var(--s2); left: var(--s2); padding: 0 var(--s2); background: var(--bg); font-size: var(--fs-s); line-height: 1.6; }
+.card[hidden] { display: none; }
+.filters { display: flex; flex-wrap: wrap; gap: var(--s3); margin-bottom: var(--s5); justify-content: center; }
+.filters button { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
+.filters button[aria-pressed="true"] { color: var(--ink); }
+.filters button:hover { color: var(--ink); }
 .card span { display: block; line-height: var(--lh-tight); }
 .card .muted { font-size: var(--fs-s); margin-top: var(--s1); }
 

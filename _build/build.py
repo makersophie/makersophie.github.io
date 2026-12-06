@@ -336,6 +336,17 @@ def label(p, up, lang="en"):
     return '<div class="label">' + "".join(rows) + "</div>"
 
 
+INTERACTIONS = ["Physical", "Spatial", "Screen", "Service"]
+INTERACTION_ZH = {"Physical": "實體", "Spatial": "空間", "Screen": "螢幕", "Service": "服務"}
+FILTER_JS = """<script>
+document.querySelectorAll('.filters button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var f = b.dataset.f;
+    document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    document.querySelectorAll('.grid .card').forEach(function (c) { c.hidden = !!f && c.dataset.type !== f; });
+  });
+});
+</script>"""
 CV_SECTIONS = ["Currently", "Experience", "Education", "Awards", "Community", "Exhibitions & Talks"]
 CV_ZH = {"Currently": "現在", "Experience": "經歷", "Education": "學歷", "Awards": "獎項",
          "Community": "社群", "Exhibitions & Talks": "展覽與演講"}
@@ -411,12 +422,18 @@ def write_pages(projects, lang):
     cards = []
     for p in projects:
         img = '<img src="%s%s" alt="" loading="lazy">' % (up, p["cover"]) if p.get("cover") else '<span class="ph"></span>'
+        kind = p.get("interaction") or ""
+        tag = '<span class="type">%s</span>' % E(INTERACTION_ZH.get(kind, kind) if lang == "zh" else kind) if kind else ""
         meta = room_name(p.get("room", ""), lang) + (", %s" % p["year"] if p.get("year") else "")
-        cards.append('<a class="card" href="../work/%s/">%s<span>%s</span><span class="muted">%s</span></a>'
-                     % (p["slug"], img, E(T(p, "title", lang)), E(meta)))
+        cards.append('<a class="card" data-type="%s" href="../work/%s/"><span class="thumb">%s%s</span><span>%s</span><span class="muted">%s</span></a>'
+                     % (E(kind), p["slug"], img, tag, E(T(p, "title", lang)), E(meta)))
     cards = "".join(cards)
+    present = [k for k in INTERACTIONS if any(p.get("interaction") == k for p in projects)]
+    btns = ['<button type="button" data-f="" aria-pressed="true">%s</button>' % ("全部" if lang == "zh" else "All")]
+    btns += ['<button type="button" data-f="%s" aria-pressed="false">%s</button>' % (k, E(INTERACTION_ZH[k] if lang == "zh" else k)) for k in present]
+    cards = ('<div class="filters">%s</div>' % "".join(btns)) + cards + FILTER_JS
     (out / "all").mkdir(exist_ok=True)
-    (out / "all" / "index.html").write_text(page(f'{u["allworks"]} — Sophie Lee', "all", f'<div class="grid">{cards}</div>', "", "all/", lang, None, projects), encoding="utf-8")
+    (out / "all" / "index.html").write_text(page(f'{u["allworks"]} — Sophie Lee', "all", cards.replace('</div><a class="card"', '</div><div class="grid"><a class="card"', 1).replace(FILTER_JS, '</div>' + FILTER_JS), "", "all/", lang, None, projects), encoding="utf-8")
 
     # about
     a = CONTENT["about"]
