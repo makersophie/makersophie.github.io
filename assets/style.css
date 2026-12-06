@@ -148,7 +148,7 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
   font-size: var(--fs-l); line-height: var(--lh-tight);
   text-align: center; margin-bottom: var(--s5);
 }
-.project h1 .sub { color: var(--muted); }
+.project h1 .sub { color: var(--muted); font-size: var(--fs-m); }
 .story { margin-top: var(--s5); }
 .m, .pair { margin: 0 auto var(--s5); }
 .m.detail { width: 62%; }
