@@ -33,6 +33,11 @@
   html.embed body { background: transparent; }
   .embed .top, .embed .play h1, .embed .play .lede, .embed .back { display: none; }
   .embed .play { max-width: none; padding: 0; }
+  /* on the homepage there is no microphone: no gate, no level meter, one tidy row */
+  .embed .gate, .embed .meter { display: none !important; }
+  .embed .controls { flex-wrap: nowrap; }
+  .embed .controls #status { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  .embed .controls .tools { flex: none; }
   /* hover tools: knock the wall / clap your hands */
   .stage.on { cursor: none; }
   .stage:not(.on) .hand { display: none; }
@@ -255,6 +260,8 @@
   if (document.documentElement.classList.contains('embed') && window.parent !== window) {
     var tell = function () { window.parent.postMessage({ kitchenMiceHeight: document.querySelector('.play').offsetHeight }, '*'); };
     window.addEventListener('resize', tell); window.addEventListener('load', tell); tell();
+    if (window.ResizeObserver) new ResizeObserver(tell).observe(document.querySelector('.play'));
+    begin(false);   // homepage: start straight away, knock and clap only
   }
 })();
 </script>
