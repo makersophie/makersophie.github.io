@@ -208,6 +208,9 @@ def page(title, body_class, center, right, path, lang="en", current=None, projec
 <html lang="{u['html']}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sophie Lee</title>
+<link rel="icon" href="{up}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="{up}assets/favicon-32.png">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <meta name="description" content="{E(T(CONTENT['site'], 'intro', lang))}">
 {'<meta name="robots" content="noindex">' if path.startswith("for/") else ""}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
