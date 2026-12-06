@@ -70,5 +70,18 @@
     ]
    }
   ]
+ },
+ "folk-computer": {
+  "sections": [],
+  "images": [
+   {
+    "after": 0,
+    "heading": null,
+    "nums": [
+     2
+    ],
+    "crop": "3/2"
+   }
+  ]
  }
 }
