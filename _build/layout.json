@@ -302,21 +302,24 @@
     "heading": "What I learned",
     "nums": [
      2
-    ]
+    ],
+    "fit": "text"
    },
    {
     "after": 5,
     "heading": "What I learned",
     "nums": [
      3
-    ]
+    ],
+    "fit": "text"
    },
    {
     "after": 5,
     "heading": "What I learned",
     "nums": [
      4
-    ]
+    ],
+    "fit": "text"
    }
   ]
  },
