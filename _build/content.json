@@ -77,7 +77,11 @@
    "field": [
     "Space Design"
    ],
-   "interaction": "Spatial"
+   "interaction": "Spatial",
+   "subtitle": "Redesigning a station, in paper and code",
+   "oneliner": "A full redesign of a Folk Computer station: using its program to make printed paper and craft objects interactive, so people can play with a computer that lives on the table.",
+   "subtitle_zh": "用紙與程式重新設計一個工作站",
+   "oneliner_zh": "用 Folk Computer 的程式重新設計整個 station，並以紙與手作材料做互動設計，讓人在桌面上直接和電腦玩。"
   },
   {
    "title": "Spatial Pixel Lab Redesign",
