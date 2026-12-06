@@ -11,6 +11,9 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 WORKS = Path(os.environ.get("WORKS_DIR", ROOT.parent.parent / "作品"))
 CONTENT = json.loads((ROOT / "_build" / "content.json").read_text(encoding="utf-8"))
+# where images sit between the text sections, arranged in the local admin (_build/admin)
+LAYOUT_F = ROOT / "_build" / "layout.json"
+LAYOUT = json.loads(LAYOUT_F.read_text(encoding="utf-8")) if LAYOUT_F.exists() else {}
 PREVIEW = "--preview" in sys.argv
 ROOMS = ["Objects", "Spaces", "Client / Company Works", "Hackathon", "Experiments"]
 FEED_TYPES = {"Workshop", "Volunteer", "Fellowship", "Hackathon"}
@@ -52,6 +55,11 @@ def doc_for(p, lang):
     return parts[0]
 
 
+def has_text(doc):
+    """True when the documentation has words, not only [NN] image markers."""
+    return any(l.strip() and not MARK_RE.match(l.strip().replace("\\", "")) for l in (doc or "").splitlines())
+
+
 def kind_of(p):
     """Left index and View all share one grouping: the interaction type."""
     return p.get("interaction") if p.get("interaction") in INTERACTIONS else "Other"
@@ -70,8 +78,8 @@ def fresh(src, dst):
     return dst.exists() and dst.stat().st_size > 0 and dst.stat().st_mtime >= src.stat().st_mtime
 
 
-def img_out(src, dst, width):
-    if fresh(src, dst):
+def img_out(src, dst, width, done=None):
+    if (fresh(src, dst) if done is None else done):
         return
     im = ImageOps.exif_transpose(Image.open(src))
     if im.mode not in ("RGB", "RGBA"):
@@ -82,8 +90,8 @@ def img_out(src, dst, width):
     im.save(dst, "WEBP", quality=80, method=5)
 
 
-def vid_out(src, dst, width=1600):
-    if fresh(src, dst):
+def vid_out(src, dst, width=1600, done=None):
+    if (fresh(src, dst) if done is None else done):
         return
     dst.parent.mkdir(parents=True, exist_ok=True)
     vf = f"scale='min({width},iw)':-2,format=yuv420p"
@@ -114,6 +122,26 @@ def collect_media(p):
     if not folder or not (folder / "網站").is_dir():
         return None, None, []
     out = ROOT / "media" / p["slug"]
+    # .sources.json remembers which source file made each output, so renaming files in
+    # 網站/ (as the admin does when you reorder) always regenerates the right image
+    man_f = out / ".sources.json"
+    try:
+        man = json.loads(man_f.read_text())
+        boot = False
+    except Exception:
+        man, boot = {}, True
+    made = set()
+
+    def done(src, dst):
+        st = src.stat()
+        sig = f"{src.name}|{st.st_size}|{int(st.st_mtime)}|{st.st_ino}"
+        made.add(dst.name)
+        if (boot and fresh(src, dst)) or (man.get(dst.name) == sig and dst.exists() and dst.stat().st_size > 0):
+            man[dst.name] = sig
+            return True
+        man[dst.name] = sig
+        return False
+
     cover, trailer, items = None, None, []
     for f in sorted((folder / "網站").iterdir()):
         m = NAME_RE.match(f.name)
@@ -122,7 +150,7 @@ def collect_media(p):
         num, tag, ext = m.group(1), (m.group(2) or ""), m.group(3).lower()
         if tag == "cover" and ext in IMG_EXT | {"gif"}:
             dst = out / "cover.webp"
-            img_out(f, dst, 1000)
+            img_out(f, dst, 1000, done(f, dst))
             cover = f"media/{p['slug']}/cover.webp" + ver(dst)
             continue
         layout = tag if tag in ("half", "detail") else "full"
@@ -137,12 +165,14 @@ def collect_media(p):
         elif ext == "gif" or ext in VID_EXT:
             dst = out / f"{num}.mp4"
             try:
-                vid_out(f, dst, 1000 if layout != "full" else 1600)
+                vid_out(f, dst, 1000 if layout != "full" else 1600, done(f, dst))
                 items.append({"kind": "video", "src": f"media/{p['slug']}/{num}.mp4" + ver(dst), "layout": layout, "num": int(num)})
             except subprocess.CalledProcessError:
                 # e.g. an animated WebP saved as .gif: keep it animated as WebP instead
+                made.discard(f"{num}.mp4")
+                man.pop(f"{num}.mp4", None)
                 dst = out / f"{num}.webp"
-                if not fresh(f, dst):
+                if not done(f, dst):
                     im = Image.open(f)
                     dst.parent.mkdir(parents=True, exist_ok=True)
                     im.save(dst, "WEBP", save_all=True, quality=80, loop=0)
@@ -150,8 +180,14 @@ def collect_media(p):
                 print(f"  note: {f.name} is not a real GIF/video, kept as animated WebP")
         elif ext in IMG_EXT:
             dst = out / f"{num}.webp"
-            img_out(f, dst, 1200 if layout != "full" else 2000)
+            img_out(f, dst, 1200 if layout != "full" else 2000, done(f, dst))
             items.append({"kind": "image", "src": f"media/{p['slug']}/{num}.webp" + ver(dst), "layout": layout, "num": int(num)})
+    if out.is_dir():
+        for f in out.iterdir():  # outputs whose source was removed or renamed
+            if f.is_file() and not f.name.startswith(".") and f.name not in made:
+                f.unlink()
+                man.pop(f.name, None)
+        man_f.write_text(json.dumps(man, ensure_ascii=False, indent=0))
     return cover, trailer, items
 
 
@@ -270,15 +306,50 @@ def units(items):
     return out
 
 
-def story(doc, items, up):
+def sections_of(doc):
+    """Split documentation into sections at each ### heading (markers and ## lines dropped)."""
+    secs = [[]]
+    for l in doc.splitlines():
+        t = l.strip()
+        if MARK_RE.match(t) or t.startswith("## "):
+            continue
+        if t.startswith("### ") and any(x.strip() for x in secs[-1]):
+            secs.append([])
+        secs[-1].append(l)
+    return ["\n".join(x).strip() for x in secs if any(y.strip() for y in x)]
+
+
+def story(doc, items, up, placement=None):
     """Interleave Documentation text with media.
 
-    If the text has marker lines like [03] or [03, 04], media goes exactly there and
+    If the admin saved a placement for this project, each image goes after the text
+    section it was put under (matched by heading, else by position). Otherwise, if the
+    text has marker lines like [03] or [03, 04], media goes exactly there and
     anything unreferenced goes after the text. Otherwise media is spread evenly
     after each ### section."""
     doc = re.sub(r"\\([\[\]*_#>()])", r"\1", doc or "")  # Notion escapes [ ] in exported text
     lines = doc.splitlines()
     parts = []
+    if placement is not None:
+        secs = sections_of(doc)
+        heads = [x.splitlines()[0].strip()[4:].strip() if x.startswith("### ") else None for x in secs]
+        by_num = {it["num"]: it for it in items}
+        used, slots = set(), {}
+        for e in placement:
+            k = heads.index(e["heading"]) + 1 if e.get("heading") in heads else min(e.get("after", 0), len(secs))
+            sel = [by_num[n] for n in e.get("nums", []) if n in by_num]
+            used.update(it["num"] for it in sel)
+            slots.setdefault(k, []).extend(sel)
+        rest = [it for it in items if it["num"] not in used]
+        if rest:
+            slots.setdefault(len(secs), []).extend(rest)
+        if slots.get(0):
+            parts.append(media_html(slots[0], up))
+        for i, sec in enumerate(secs, 1):
+            parts.append('<div class="doc">%s</div>' % md(sec))
+            if slots.get(i):
+                parts.append(media_html(slots[i], up))
+        return "\n".join(parts)
     if any(MARK_RE.match(l.strip()) for l in lines):
         by_num = {it["num"]: it for it in items}
         used, buf = set(), []
@@ -349,7 +420,7 @@ def label(p, up, lang="en"):
             f'<p>{E(role)}</p>' if role else "",
             f'<p class="muted">{E(meta)}</p>' if meta else "",
             f'<p class="muted">{E(ctx)}</p>' if ctx else "",
-            '<p><a href="#documentation">%s</a></p>' % UI[lang]["doc"] if doc_for(p, lang).strip() else "",
+            '<p><a href="#documentation">%s</a></p>' % UI[lang]["doc"] if has_text(doc_for(p, lang)) else "",
             '<p><a href="%swork/%s/play/">%s</a></p>' % (up, p["slug"], "線上玩玩看 →" if lang == "zh" else "Play it online →")
             if (ROOT / "work" / p["slug"] / "play" / "index.html").exists() else ""]
     return '<div class="label">' + "".join(rows) + "</div>"
@@ -420,7 +491,7 @@ def write_pages(projects, lang):
             first = units(rest)[0]
             center.append(media_html(first, up).replace('class="m ', 'class="m hero ', 1))
             rest = rest[len(first):]
-        center.append('<section id="documentation" class="story">%s</section>' % story(doc_for(p, lang), rest, up))
+        center.append('<section id="documentation" class="story">%s</section>' % story(doc_for(p, lang), rest, up, LAYOUT.get(p["slug"])))
         center.append('<a class="next" href="../%s/">%s%s%s →</a>' % (nxt["slug"], u["next"], "：" if lang == "zh" else ": ", E(T(nxt, "title", lang))))
         d = out / "work" / p["slug"]
         d.mkdir(parents=True, exist_ok=True)

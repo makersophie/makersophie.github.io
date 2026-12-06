@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圖片排版</title>
+<link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+:root { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif; --admin: #2f6bff; --tray-h: 168px; }
+body { padding-bottom: calc(var(--tray-h) + 24px); }
+body.tray-closed { --tray-h: 40px; }
+.ui, .ui * { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif; font-size: 13px; line-height: 1.3; }
+/* toolbar sits where the site header is */
+.bar { position: sticky; top: 0; z-index: 20; height: var(--top); padding: 0 var(--margin); background: #fff;
+  display: grid; grid-template-columns: var(--col-index) minmax(0,1fr) var(--col-label); gap: var(--gap); align-items: center; border-bottom: 1px solid var(--line); }
+.bar .mid { justify-self: center; display: flex; gap: 2px; }
+.bar .end { justify-self: end; display: flex; gap: 6px; align-items: center; }
+.btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+.btn:hover { border-color: #bbb; }
+.btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn:disabled { opacity: .4; cursor: default; }
+.status { color: var(--muted); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status.err { color: #d33; }
+.dirty .status::before { content: "● "; color: var(--admin); }
+.index a { cursor: pointer; }
+.index .admin-links a { display: block; margin-bottom: var(--s1); }
+.index .admin-links { margin-bottom: var(--s4); }
+.index .off { color: var(--muted); }
+/* editable text */
+[contenteditable] { outline: none; border-radius: 3px; cursor: text; }
+[contenteditable]:hover { background: #f4f7ff; }
+[contenteditable]:focus { background: #eef3ff; }
+[contenteditable]:empty::before { content: attr(data-ph); color: #c3c3c3; }
+textarea.md { width: 100%; border: 0; resize: none; font: inherit; color: inherit; line-height: var(--lh-body); padding: 6px 8px; margin: -6px -8px; background: transparent; border-radius: 4px; overflow: hidden; display: block; box-sizing: content-box; }
+textarea.md:hover { background: #f4f7ff; }
+textarea.md:focus { outline: none; background: #eef3ff; }
+textarea.md::placeholder { color: #c3c3c3; }
+textarea.big { min-height: 120px; }
+/* blocks */
+.blk { position: relative; margin: 0 auto var(--s5); }
+.blk .tools { position: absolute; top: -28px; right: 0; display: none; gap: 4px; z-index: 5; }
+.blk:hover .tools, .blk:focus-within .tools { display: flex; }
+.blk:hover { box-shadow: 0 0 0 1px #dfe7ff; border-radius: 4px; }
+.tool { border: 1px solid var(--line); background: #fff; border-radius: 5px; padding: 3px 7px; cursor: pointer; color: var(--ink); }
+.tool.on { background: var(--admin); border-color: var(--admin); color: #fff; }
+.tool:hover { border-color: #aaa; }
+.tag-label { position: absolute; top: -22px; left: 0; color: var(--admin); display: none; }
+.blk:hover .tag-label { display: block; }
+.items { display: grid; gap: var(--s4); }
+.items.half { grid-template-columns: 1fr 1fr; }
+.items.detail { width: 62%; margin: 0 auto; }
+.it { position: relative; margin: 0; background: #f2f2f2; min-height: 60px; }
+.it img { display: block; width: 100%; height: auto; max-height: 85vh; object-fit: contain; }
+.it .badge { position: absolute; left: 8px; top: 8px; background: rgba(0,0,0,.6); color: #fff; border-radius: 4px; padding: 2px 6px; }
+.it .acts { position: absolute; right: 8px; top: 8px; display: none; gap: 4px; }
+.it:hover .acts { display: flex; }
+.it .name { position: absolute; left: 8px; bottom: 8px; background: rgba(255,255,255,.85); border-radius: 4px; padding: 2px 6px; color: #555; display: none; }
+.it:hover .name { display: block; }
+.it[draggable] { cursor: grab; }
+.slot { border: 1.5px dashed #c9d6ff; background: #f7f9ff; color: var(--admin); display: grid; place-items: center; aspect-ratio: 3 / 2; border-radius: 4px; text-align: center; padding: 16px; }
+.over { outline: 2px solid var(--admin); outline-offset: 4px; }
+.ins { height: 22px; margin: -14px 0 var(--s3); display: flex; justify-content: center; align-items: center; gap: 6px; opacity: 0; transition: opacity .15s; position: relative; }
+.ins::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed #c9d6ff; z-index: -1; }
+.ins:hover, .ins.over, body.dragging .ins { opacity: 1; }
+.ins.over { outline: none; }
+.ins.over::before { border-top: 2px solid var(--admin); }
+.ins .tool { background: #fff; }
+.hero-note { color: var(--admin); margin-bottom: 6px; }
+.doc-hint { color: #aaa; margin: -8px 0 var(--s5); text-align: center; }
+/* right column */
+.label .fld { margin-bottom: var(--s3); }
+.label .k { display: block; color: #b0b0b0; margin-bottom: 2px; }
+.label input, .label select { font: inherit; color: inherit; border: 0; border-bottom: 1px solid var(--line); padding: 2px 0; width: 100%; background: transparent; }
+.label input:focus, .label select:focus { outline: none; border-color: var(--admin); }
+.cover { width: 100%; aspect-ratio: 4 / 3; background: #f2f2f2; margin-bottom: var(--s4); position: relative; }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover .slot { aspect-ratio: auto; height: 100%; }
+.cover .k { position: absolute; left: 6px; top: 6px; background: rgba(255,255,255,.9); border-radius: 4px; padding: 2px 6px; color: #555; }
+/* tray */
+.tray { position: fixed; left: 0; right: 0; bottom: 0; height: var(--tray-h); background: #fafafa; border-top: 1px solid var(--line); z-index: 30; display: flex; flex-direction: column; }
+.tray header { display: flex; align-items: center; gap: 10px; padding: 8px 16px; color: #666; }
+.tray header b { color: var(--ink); font-weight: 600; }
+.tray .scroll { flex: 1; overflow-x: auto; overflow-y: hidden; display: flex; gap: 18px; padding: 0 16px 12px; align-items: flex-start; }
+.tray .grp { display: flex; flex-direction: column; gap: 4px; }
+.tray .grp > span { color: #999; }
+.tray .row { display: flex; gap: 6px; }
+.tray .t { width: 96px; height: 96px; background: #eee; position: relative; cursor: grab; flex: none; border-radius: 3px; overflow: hidden; }
+.tray .t img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tray .t span { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 10px; padding: 1px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tray .empty { color: #aaa; padding: 20px 0; }
+body.tray-closed .tray .scroll { display: none; }
+/* tables */
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl td, .tbl th { border-bottom: 1px solid var(--line); padding: 4px 6px 4px 0; vertical-align: top; text-align: left; }
+.tbl th { color: var(--muted); font-weight: normal; }
+.tbl input { font: inherit; width: 100%; border: 0; background: transparent; min-width: 60px; }
+.tbl input:focus { outline: none; background: #eef3ff; }
+.wide .frame { grid-template-columns: var(--col-index) minmax(0, 1fr); }
+.wide .right { display: none; }
+.pagehead { font-size: var(--fs-l); text-align: center; margin-bottom: var(--s5); }
+.ro { position: relative; }
+.ro:hover { background: #fafafa; }
+.ro .tag-label { color: #aaa; }
+.blk.text:hover { box-shadow: none; }
+.nonotion { color: #bbb; }
+.note { color: var(--muted); margin-bottom: var(--s4); }
+dialog { border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+dialog input { display: block; width: 280px; margin: 4px 0 12px; padding: 6px; font: inherit; }
+</style>
+</head>
+<body class="project">
+<div class="bar ui">
+  <span class="status" id="status">載入中…</span>
+  <span class="mid"><button class="btn on" data-lang="en">EN</button><button class="btn" data-lang="zh">中文</button></span>
+  <span class="end"><button class="btn" id="preview">預覽</button><button class="btn" id="save">儲存</button><button class="btn primary" id="publish">上架</button></span>
+</div>
+<div class="frame">
+  <nav class="index" id="nav"></nav>
+  <main class="center" id="center"></main>
+  <aside class="right" id="right"></aside>
+</div>
+<div class="tray ui" id="tray"><header><b>素材匣</b><span id="trayhint">把照片拖到頁面上。也可以直接從 Finder 拖檔案進來。</span><span style="flex:1"></span><button class="tool" id="traytoggle">收起</button></header><div class="scroll" id="trayscroll"></div></div>
+
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const KINDS = ['Physical', 'Spatial', 'Screen', 'Service'];
+const KIND_ZH = { Physical: '實體', Spatial: '空間', Screen: '螢幕', Service: '服務', Other: '其他' };
+const FIELD_ZH = { 'Space Design': '空間設計', 'Research': '研究', 'Physical Computing': '物理運算', 'Creative works': '創作', 'UX design': '使用者經驗設計', 'Spatial Interaction': '空間互動', 'Service Design': '服務設計' };
+let S = { slug: null, lang: 'en', projects: [], data: null, dirty: false, drag: null };
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });
+  const j = await r.json().catch(() => ({ error: 'HTTP ' + r.status }));
+  if (!r.ok || j.error) throw new Error(j.error || ('HTTP ' + r.status));
+  return j;
+}
+function status(msg, err) { const s = $('#status'); s.textContent = msg; s.title = msg; s.classList.toggle('err', !!err); }
+function dirty(v = true) { S.dirty = v; document.body.classList.toggle('dirty', v); if (v) status('有未儲存的變更'); }
+addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+const thumb = (it, w = 1400) => it.kind === 'youtube' ? (it.yt ? `https://img.youtube.com/vi/${it.yt}/hqdefault.jpg` : '')
+  : `/thumb?slug=${encodeURIComponent(S.slug)}&ref=${encodeURIComponent(it.ref)}&w=${w}${it.kind === 'gif' && w > 400 ? '&anim=1' : ''}`;
+const badge = it => ({ video: '影片', gif: 'GIF', youtube: 'YouTube' }[it.kind] || '');
+const T = k => (S.lang === 'zh' && S.data.fields[k + '_zh']) || S.data.fields[k] || '';
+
+// the same small markdown the site uses: ### heading, - list, **bold**, [link](url)
+function md(text) {
+  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(.+?)\]\((https?:[^)]+)\)/g, '<a>$1</a>');
+  const out = []; let para = [], lst = [];
+  const flush = () => { if (para.length) out.push('<p>' + inl(para.join(' ')) + '</p>'); if (lst.length) out.push('<ul>' + lst.map(x => '<li>' + inl(x) + '</li>').join('') + '</ul>'); para = []; lst = []; };
+  for (const line of (text || '').split('\n')) {
+    const s = line.trim();
+    if (!s) { flush(); continue; }
+    if (s.startsWith('### ')) { flush(); out.push('<h3>' + inl(s.slice(4)) + '</h3>'); }
+    else if (/^[-*] /.test(s)) { if (para.length) flush(); lst.push(s.slice(2)); }
+    else { if (lst.length) flush(); para.push(s); }
+  }
+  flush(); return out.join('');
+}
+
+// ---------- navigation ----------
+async function loadNav() {
+  S.projects = await api('/api/projects');
+  const groups = {};
+  for (const p of S.projects) { const k = KINDS.includes(p.interaction) ? p.interaction : 'Other'; (groups[k] = groups[k] || []).push(p); }
+  let h = '<p class="admin-links ui" style="color:var(--muted)">文字與上架／下架請在 Notion 修改。這裡只排圖片。</p>';
+  for (const k of [...KINDS, 'Other']) {
+    if (!groups[k]) continue;
+    h += `<p class="group">( ${S.lang === 'zh' ? KIND_ZH[k] : k} )</p><ul>` + groups[k].sort((a, b) => (a.order || 999) - (b.order || 999)).map(p =>
+      `<li><a data-go="${p.slug}" class="${p.site === 'Live' ? '' : 'off'}" ${S.slug === p.slug ? 'aria-current="page"' : ''}>${esc(p.title)}${p.site === 'Live' ? '' : ' (下架)'}</a></li>`).join('') + '</ul>';
+  }
+  $('#nav').innerHTML = h;
+}
+$('#nav').addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) go(a.dataset.go); });
+async function go(slug, force) {
+  if (S.dirty && !force && !confirm('有未儲存的變更，確定要離開這頁嗎？')) return;
+  S.slug = slug; dirty(false); location.hash = slug; status('載入中…');
+  try { S.data = await api('/api/project/' + slug); render(); loadNav(); status(''); }
+  catch (e) { status(e.message, true); }
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
+  S.lang = b.dataset.lang;
+  document.querySelectorAll('[data-lang]').forEach(x => x.classList.toggle('on', x === b));
+  document.documentElement.lang = S.lang === 'zh' ? 'zh-Hant' : 'en';
+  loadNav(); render();
+});
+
+// ---------- render ----------
+function render() {
+  const d = S.data, f = d.fields;
+  let h = `<h1>${esc(T('title'))}${T('subtitle') ? `<br><span class="sub">${esc(T('subtitle'))}</span>` : ''}</h1>`;
+  h += `<div class="hero-note ui">主圖（頁面最上方）</div>` + mediaBlock(d.hero || { type: 'media', layout: 'full', items: [] }, 'hero');
+  h += '<section class="story">' + ins(0);
+  d.blocks.forEach((b, i) => { h += (b.type === 'text' ? textBlock(b) : mediaBlock(b, i)) + ins(i + 1); });
+  if (!d.blocks.some(b => b.type === 'text')) h += `<p class="doc-hint ui nonotion">Notion 裡這件作品還沒有內文。內文寫好、同步之後，段落會出現在這裡。</p>`;
+  h += '</section>';
+  h += `<p class="next" style="color:var(--muted)">${S.lang === 'zh' ? '下一件' : 'Next'} →</p>`;
+  $('#center').innerHTML = h;
+
+  const fields = (f.field || []).map(x => S.lang === 'zh' ? (FIELD_ZH[x] || x) : x).join(S.lang === 'zh' ? '、' : ', ');
+  const meta = [f.year, fields].filter(Boolean).join(' · ');
+  $('#right').innerHTML = `<div class="label">
+    <div class="cover" data-drop="cover">${d.cover ? `<img src="${thumb(d.cover, 800)}" alt="">` : '<div class="slot ui">拖一張圖到這裡當封面</div>'}<span class="k ui">封面（全部作品頁）</span></div>
+    ${T('oneliner') ? `<p class="oneliner">${esc(T('oneliner'))}</p>` : ''}
+    ${T('outcome') ? `<p class="outcome">${esc(T('outcome'))}</p>` : ''}
+    ${T('role') ? `<p>${esc(T('role'))}</p>` : ''}
+    ${meta ? `<p class="muted">${esc(meta)}</p>` : ''}
+    ${T('context') ? `<p class="muted">${esc(T('context'))}</p>` : ''}
+    <p class="ui" style="color:#bbb;margin-top:24px">右欄文字來自 Notion。${f.site === 'Live' ? '' : '這件作品目前在 Notion 設為下架，網站上看不到。'}</p>
+  </div>`;
+  renderTray();
+}
+function ins(i) { return `<div class="ins ui" data-ins="${i}"><button class="tool" data-act="addmedia" data-i="${i}">＋ 圖片位置</button></div>`; }
+function textBlock(b) {
+  const v = S.lang === 'zh' ? (b.zh || b.en) : b.en;
+  return `<div class="blk text ro"><span class="tag-label ui">文字（在 Notion 修改）</span><div class="doc">${md(v)}</div></div>`;
+}
+function mediaBlock(b, i) {
+  const L = b.layout || 'full';
+  const lay = (i === 'hero' ? [['full', '滿版'], ['detail', '特寫']] : [['full', '滿版'], ['half', '兩張並排'], ['detail', '置中特寫']])
+    .map(([k, n]) => `<button class="tool ${L === k ? 'on' : ''}" data-act="layout" data-l="${k}" data-b="${i}">${n}</button>`).join('');
+  const move = i === 'hero' ? '' : `<span style="width:8px"></span><button class="tool" data-act="up" data-b="${i}" title="往上移">↑</button><button class="tool" data-act="down" data-b="${i}" title="往下移">↓</button><button class="tool" data-act="del" data-b="${i}">刪除</button>`;
+  const items = b.items.map((it, j) => `<figure class="it" draggable="true" data-b="${i}" data-j="${j}">
+      <img src="${thumb(it)}" alt="" loading="lazy" draggable="false">${badge(it) ? `<span class="badge ui">${badge(it)}</span>` : ''}
+      <span class="name ui">${esc(it.name)}</span>
+      <span class="acts ui"><button class="tool" data-act="setcover" data-b="${i}" data-j="${j}">設為封面</button><button class="tool" data-act="rm" data-b="${i}" data-j="${j}">移除</button></span></figure>`).join('');
+  const slotN = L === 'half' ? Math.max(0, 2 - b.items.length) : (b.items.length ? 0 : 1);
+  const slots = Array.from({ length: slotN }, () => `<div class="slot ui">把圖片拖到這裡</div>`).join('');
+  return `<div class="blk" data-b="${i}" data-drop="block"><span class="tag-label ui">${i === 'hero' ? '主圖' : '圖片'}</span><div class="tools ui">${lay}${move}</div><div class="items ${L}">${items}${slots}</div></div>`;
+}
+function renderTray() {
+  const groups = S.data.tray || [];
+  $('#trayscroll').innerHTML = groups.length ? groups.map((g, gi) => `<div class="grp"><span>${esc(g.dir)}（${g.items.length}）</span><div class="row">${g.items.map((it, j) =>
+    `<div class="t" draggable="true" data-g="${gi}" data-j="${j}" title="${esc(it.ref)}"><img src="${thumb(it, 240)}" alt="" loading="lazy" draggable="false"><span>${esc(badge(it) || it.name)}</span></div>`).join('')}</div></div>`).join('')
+    : `<div class="empty">這件作品的資料夾裡還沒有其他素材。把照片從 Finder 拖進來，就會存到「網站/_未使用」。</div>`;
+}
+
+// ---------- editing ----------
+document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); doSave(); } });
+const blockAt = i => i === 'hero' ? (S.data.hero = S.data.hero || { type: 'media', layout: 'full', items: [] }) : S.data.blocks[+i];
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || !S.data) return;
+  const act = b.dataset.act, bl = S.data.blocks, i = b.dataset.b;
+  if (act === 'addmedia') bl.splice(+b.dataset.i, 0, { type: 'media', layout: 'full', items: [] });
+  else if (act === 'up' && +i > 0) [bl[+i - 1], bl[+i]] = [bl[+i], bl[+i - 1]];
+  else if (act === 'down' && +i < bl.length - 1) [bl[+i + 1], bl[+i]] = [bl[+i], bl[+i + 1]];
+  else if (act === 'del') { bl[+i].items.forEach(backToTray); bl.splice(+i, 1); }
+  else if (act === 'layout') blockAt(i).layout = b.dataset.l;
+  else if (act === 'rm') backToTray(blockAt(i).items.splice(+b.dataset.j, 1)[0]);
+  else if (act === 'setcover') S.data.cover = blockAt(i).items[+b.dataset.j];
+  else return;
+  dirty(); render();
+});
+function backToTray(it) {
+  if (!it) return;
+  let g = S.data.tray.find(g => g.dir === '未使用');
+  if (!g) { g = { dir: '未使用', items: [] }; S.data.tray.unshift(g); }
+  g.items.unshift(it);
+}
+
+// ---------- drag & drop ----------
+document.addEventListener('dragstart', e => {
+  const fig = e.target.closest && e.target.closest('.it[draggable]'), t = e.target.closest && e.target.closest('.tray .t');
+  if (fig) S.drag = { from: 'page', b: fig.dataset.b, j: +fig.dataset.j };
+  else if (t) S.drag = { from: 'tray', g: +t.dataset.g, j: +t.dataset.j };
+  else return;
+  e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'item');
+  document.body.classList.add('dragging');
+});
+document.addEventListener('dragend', () => { S.drag = null; document.body.classList.remove('dragging'); clearOver(); });
+const clearOver = () => document.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+const dropTarget = e => e.target.closest && (e.target.closest('.ins') || e.target.closest('[data-drop]') || e.target.closest('.tray'));
+document.addEventListener('dragover', e => {
+  const t = S.data && dropTarget(e); if (!t) return;
+  e.preventDefault(); clearOver(); t.classList.add('over');
+  if (e.dataTransfer.types.includes('Files')) document.body.classList.add('dragging');
+});
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) { clearOver(); if (!S.drag) document.body.classList.remove('dragging'); } });
+document.addEventListener('drop', async e => {
+  if (!S.data) return;
+  const t = dropTarget(e);
+  e.preventDefault(); clearOver(); document.body.classList.remove('dragging');
+  if (!t) return;
+  let items = [], src = null;
+  const d = S.drag;
+  if (e.dataTransfer.files && e.dataTransfer.files.length) {
+    status('上傳中…');
+    for (const f of e.dataTransfer.files) {
+      try { const r = await fetch(`/api/upload/${S.slug}?name=${encodeURIComponent(f.name)}`, { method: 'POST', body: f }).then(r => r.json()); if (r.ref) items.push(r); else throw new Error(r.error); }
+      catch (err) { status('上傳失敗：' + f.name, true); }
+    }
+    status('已存到「網站/_未使用」');
+    if (t.classList.contains('tray')) { items.forEach(backToTray); renderTray(); return; }
+  } else if (d && d.from === 'tray') {
+    if (t.classList.contains('tray')) return;
+    items = [S.data.tray[d.g].items[d.j]];
+    if (t.dataset.drop !== 'cover') { S.data.tray[d.g].items.splice(d.j, 1); if (!S.data.tray[d.g].items.length) S.data.tray.splice(d.g, 1); }
+  } else if (d && d.from === 'page') {
+    src = blockAt(d.b);
+    if (t.dataset.drop === 'cover') items = [blockAt(d.b).items[d.j]];  // cover is a copy; the image stays on the page
+    else {
+      items = blockAt(d.b).items.splice(d.j, 1);
+      if (t.classList.contains('tray')) { items.forEach(backToTray); if (!src.items.length && src !== S.data.hero) S.data.blocks = S.data.blocks.filter(b => b !== src); dirty(); render(); return; }
+    }
+  } else return;
+  if (!items.length) return;
+  if (t.dataset.drop === 'cover') S.data.cover = items[0];
+  else if (t.classList.contains('ins')) S.data.blocks.splice(+t.dataset.ins, 0, { type: 'media', layout: items.length === 2 ? 'half' : 'full', items });
+  else if (t.dataset.drop === 'block') blockAt(t.dataset.b).items.push(...items);
+  // the block an image was moved out of disappears when it is left empty (the hero stays)
+  if (src && !src.items.length && src !== S.data.hero) S.data.blocks = S.data.blocks.filter(b => b !== src);
+  dirty(); render(); status('記得按「儲存」');
+});
+$('#traytoggle').onclick = () => {
+  const tr = $('#tray'); tr.dataset.closed = tr.dataset.closed ? '' : '1';
+  document.body.classList.toggle('tray-closed', !!tr.dataset.closed);
+  $('#traytoggle').textContent = tr.dataset.closed ? '展開' : '收起';
+};
+
+// ---------- save / preview / publish ----------
+async function doSave() {
+  if (!S.data) return;
+  const btns = document.querySelectorAll('.bar .btn'); btns.forEach(b => b.disabled = true);
+  status('儲存並重新產生網站…');
+  try {
+    const d = S.data;
+    const blocks = d.blocks.filter(b => b.type === 'text' || b.items.length);
+    const r = await api('/api/project/' + d.slug, { hero: d.hero, blocks, cover: d.cover });
+    S.data = r.project; dirty(false); render();
+    status('已儲存 ' + new Date().toTimeString().slice(0, 5) + '，可以預覽');
+    return true;
+  } catch (e) { status(e.message, true); alert(e.message); return false; }
+  finally { btns.forEach(b => b.disabled = false); }
+}
+$('#save').onclick = doSave;
+$('#preview').onclick = async () => {
+  if (S.dirty && !(await doSave())) return;
+  window.open(`/${S.lang === 'zh' ? 'zh/' : ''}work/${S.slug}/?t=${Date.now()}`, 'preview');
+};
+$('#publish').onclick = async () => {
+  if (S.dirty && !(await doSave())) return;
+  if (!confirm('把目前的網站推上線（makersophie.github.io）？')) return;
+  status('上架中…');
+  try { const r = await api('/api/publish', {}); status(r.message); alert(r.message); }
+  catch (e) { status(e.message, true); alert(e.message); }
+};
+
+(async () => {
+  await loadNav();
+  const h = decodeURIComponent(location.hash.slice(1));
+  const live = S.projects.filter(p => p.site === 'Live');
+  go(S.projects.some(p => p.slug === h) ? h : (live[0] || S.projects[0]).slug, true);
+})();
+</script>
+
+</body></html>
