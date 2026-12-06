@@ -16,7 +16,7 @@ LAYOUT_F = ROOT / "_build" / "layout.json"
 LAYOUT = json.loads(LAYOUT_F.read_text(encoding="utf-8")) if LAYOUT_F.exists() else {}
 PREVIEW = "--preview" in sys.argv
 ROOMS = ["Objects", "Spaces", "Client / Company Works", "Hackathon", "Experiments"]
-FEED_TYPES = {"Workshop", "Volunteer", "Fellowship", "Hackathon"}
+FEED_TYPES = {"Workshop", "Fellowship", "Hackathon"}  # volunteer work is not shown
 IMG_EXT = {"jpg", "jpeg", "png", "webp", "heic", "tif", "tiff"}
 VID_EXT = {"mp4", "mov", "m4v", "webm"}
 NAME_RE = re.compile(r"^(\d+)(?:-([a-z]+))?\.([A-Za-z0-9]+)$")

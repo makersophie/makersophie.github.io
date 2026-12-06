@@ -443,7 +443,7 @@
    "location": "Kaohsiung",
    "note": "",
    "order": 2,
-   "show": true
+   "show": false
   },
   {
    "role": "Exchange student",
@@ -465,7 +465,7 @@
    "location": "",
    "note": "",
    "order": 1,
-   "show": true
+   "show": false
   },
   {
    "role": "2nd Place",
@@ -476,7 +476,7 @@
    "location": "",
    "note": "",
    "order": 2,
-   "show": true
+   "show": false
   },
   {
    "role": "1st Place",
@@ -487,7 +487,7 @@
    "location": "",
    "note": "",
    "order": 3,
-   "show": true
+   "show": false
   },
   {
    "role": "1st Place",
@@ -498,7 +498,7 @@
    "location": "",
    "note": "",
    "order": 4,
-   "show": true
+   "show": false
   },
   {
    "role": "Volunteer, organized 8 UX workshops",
@@ -509,7 +509,7 @@
    "location": "",
    "note": "",
    "order": 1,
-   "show": true
+   "show": false
   },
   {
    "role": "Member",
