@@ -134,9 +134,11 @@ def collect_media(p):
 
     def done(src, dst):
         st = src.stat()
-        sig = f"{src.name}|{st.st_size}|{int(st.st_mtime)}|{st.st_ino}"
+        # name|size|mtime (not the inode: it differs between this Mac and other mounts of the folder)
+        sig = f"{src.name}|{st.st_size}|{int(st.st_mtime)}"
         made.add(dst.name)
-        if (boot and fresh(src, dst)) or (man.get(dst.name) == sig and dst.exists() and dst.stat().st_size > 0):
+        same = (man.get(dst.name) or "").split("|")[:3] == sig.split("|")
+        if (boot and fresh(src, dst)) or (same and dst.exists() and dst.stat().st_size > 0):
             man[dst.name] = sig
             return True
         man[dst.name] = sig
