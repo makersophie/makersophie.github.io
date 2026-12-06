@@ -35,8 +35,10 @@
   .embed .play { max-width: none; padding: 0; }
   /* on the homepage there is no microphone: no gate, no level meter, one tidy row */
   .embed .gate, .embed .meter { display: none !important; }
-  .embed .controls { flex-wrap: nowrap; }
-  .embed .controls #status { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  /* caption centred under the scene, project link on the right */
+  .embed .controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; }
+  .embed .controls #status { grid-column: 2; white-space: nowrap; text-align: center; }
+  .embed .controls .project { grid-column: 3; justify-self: end; }
   .controls .project { display: none; }
   .embed .controls .project { display: inline; flex: none; color: var(--ink); font-size: var(--fs-m); }
   /* the margin around the scene is the clapping zone: wider sides on big screens, room below too */
