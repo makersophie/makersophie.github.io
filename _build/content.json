@@ -15,9 +15,10 @@
    "order": 1,
    "room": "Objects",
    "type": "Project",
-   "status": "In Progress",
+   "status": "Published",
    "year": 2025,
    "field": [
+    "Research",
     "Physical Computing"
    ],
    "subtitle": "A reading lamp that reads aloud",
@@ -36,7 +37,7 @@
    "order": 2,
    "room": "Objects",
    "type": "Project",
-   "status": "In Progress",
+   "status": "Published",
    "year": 2026,
    "field": [
     "Research",
@@ -48,10 +49,11 @@
    "role": "Research, interaction design, prototyping. Team of 3 with Seren and Wujin.",
    "context": "Stanford Center on Longevity Design Challenge",
    "date": "2026-09-22",
-   "doc": "### Caring for everyone but themselves\n\nAdults in their 40s to 60s often care for aging parents and support children while still working full time. It's also when health starts to slip: 53% of adults aged 35 to 64 live with two or more chronic conditions. One mother told us caregiving leaves her \"no room left for myself.\"\n\n### The moment that matters most\n\nAfter dinner, people sink into the sofa, and sitting still after a meal keeps blood sugar high. Yet the fix is small: even 2 to 5 minutes of light walking after a meal helps. Our users know exercise matters. What they lack is time and energy, not motivation.\n\n### What we heard\n\nWe interviewed eight people in Taiwan and South Korea and ran a co-design workshop with four of them. Advice felt like pressure, but a gentle invitation felt easier. And moving with others helped most: \"Feeling belonged and doing it together boosts execution power.\"\n\n### From floor mats to a robot that comes to you\n\nEarlier ideas, a light-up floor mat and a small exercise machine, felt like too much setup. \"It should be simpler.\" So Joogie comes to the user instead of waiting to be started.\n\n### How Joogie works\n\nWhen someone has been on the sofa for 30 minutes after dinner, Joogie rolls over and wakes them with soft light and music. It projects a short session on the floor, from a warm-up to a slow jog in place, with nothing to hold or wear. Family can join from their own homes, their steps projected beside yours.\n\n### Next: building it\n\nA Wizard-of-Oz test with a robot car, projector, and speaker at home, then a functional prototype on a mobile base with on-device pose detection, so video never leaves the device. A robotics professor reviewed feasibility, and an occupational therapist is helping us design safe sessions.",
+   "doc": "## Documentation\n\n### Problem\n\nAdults in their 40s to 60s, the \"sandwich generation,\" care for aging parents and support children while still working full time. It is also when health starts to slip: 53% of adults aged 35 to 64 live with two or more chronic conditions, often unmanaged. A small habit would help, since even 2 to 5 minutes of light walking after a meal lowers the blood-sugar spike. But after dinner, most people sink into the sofa.\n\n### Insights\n\nWe interviewed eight people in Taiwan and South Korea and ran a co-design workshop with four of them.\n\n- **Time and energy, not motivation.** They know exercise matters. 88% of carers who want to exercise more say they don't have the time.\n- **Advice feels like nagging.** When people are exhausted, being told to move makes them tune out. A gentle invitation lands better.\n- **Setup kills the habit.** Our earlier ideas, a light-up floor mat and a small exercise machine, felt like too much. \"It should be simpler.\"\n- **Together keeps it going.** \"Feeling belonged and doing it together boosts execution power.\"\n\n### Solution\n\nJoogie is a small home robot that comes to you at the right moment. When someone has rested on the sofa for 30 minutes after dinner, it rolls over, wakes them with soft light and music, acknowledges that they're tired, and projects the first step on the floor. Sessions run from a warm-up to a slow jog in place, with nothing to hold or wear. Family can join from their own homes, their steps projected beside yours, so every session adds to a shared path.\n\nNext comes a Wizard-of-Oz test at home with a robot car, projector, and speaker, then a functional prototype with on-device pose detection, so video never leaves the device. A robotics professor reviewed feasibility, and an occupational therapist is helping us design safe sessions.\n\n# 中文\n\n### 問題\n\n40 到 60 歲的「三明治世代」，一邊照顧年邁父母、一邊撐起孩子，還要全職工作。這也是健康開始走下坡的時候：35 到 64 歲的成年人中，有 53% 同時有兩種以上慢性病，而且常常沒有好好控制。其實一個很小的習慣就有幫助：飯後走 2 到 5 分鐘，就能壓低血糖高峰。但晚餐後，大多數人直接陷進沙發。\n\n### 洞察\n\n我們在台灣和南韓訪談了八位受訪者，並和其中四位進行共創工作坊。\n\n- **缺的是時間和力氣，不是動機。** 他們知道運動很重要；想多運動的照顧者中，有 88% 表示沒有時間。\n- **建議聽起來像嘮叨。** 人累的時候，被叫去運動只會讓人關掉耳朵；溫柔的邀請比較容易接受。\n- **準備越多，越難持續。** 我們早期的發光地墊和小型運動器材都太麻煩。「應該要更簡單。」\n- **一起做，才走得久。** 「有歸屬感、大家一起做，會更有執行力。」\n\n### 解法\n\nJoogie 是一台會在對的時刻主動靠近的居家小機器人。當有人晚餐後在沙發上躺了 30 分鐘，它會滾過去，用柔和的燈光和音樂叫醒對方，先體諒對方的疲累，再把第一步投影在地上。每次練習從暖身到原地慢跑，不需要拿任何東西，也不用穿戴裝置。家人可以在自己家裡加入，他們的腳步會投影在你身旁，每一次練習都累積成一起走過的路。\n\n接下來，我們會先用遙控小車、投影機和喇叭在家中做綠野仙蹤測試，再做出搭載裝置端姿勢辨識的可運作原型，讓影像不會離開裝置。一位機器人學教授協助評估了可行性，一位職能治療師正協助我們設計安全的練習內容。\n",
    "interaction": "Physical",
    "site": "Live",
-   "tier": "Feature"
+   "tier": "Feature",
+   "oneliner_zh": "一台居家小機器人，會注意到忙碌的大人飯後躺太久，邀請他們和家人一起動幾分鐘。"
   },
   {
    "title": "Kitchen Mice",
@@ -59,19 +61,19 @@
    "order": 3,
    "room": "Objects",
    "type": "Project",
-   "status": "In Progress",
+   "status": "Published",
    "field": [
-    "Physical Computing",
-    "Creative works"
+    "Physical Computing"
    ],
    "subtitle": "The Kitchen Mice",
    "year": 2026,
    "oneliner": "A sound-reactive stop-motion piece for an unused kitchen screen: tiny knitted mice come out when the room is quiet and run home when people get loud.",
    "role": "Concept, Raspberry Pi programming, sound sensing, set building. Team of 2 with JuJu Kim.",
    "context": "SVA IxD Summer Fellowship. Installed in the department kitchen.",
-   "doc": "## Documentation\n\n### An empty screen nobody used\n\nOur department gave us a brief: there's a screen in the shared kitchen, and nobody looks at it. What is a screen for, and what do people actually do in a kitchen? They wait for food, eat alone or together, and make awkward small talk.\n\n### Turning a mouse sighting into something joyful\n\nWhen people see a real mouse, they shout \"Ew!\" or \"Go away!\" We flipped that: a mouse that only comes out when the room is quiet, and stays inside the wall when it gets loud. Our first prototype used Cat TV videos on the kitchen screen to test how the mouse should run away, how people react, and whether it feels fun. It also showed we needed a more powerful Raspberry Pi.\n\n\\[02\\]\n\n\\[03, 04\\]\n\n### Less like a mouse, less like a screen\n\nHow could the mice feel less like real mice, and the screen less like a screen? We used cat toys from Target and built a tiny set with a vintage dollhouse look.\n\n\\[05\\]\n\n\\[06, 07\\]\n\n### Five sequences, three interactions\n\nBefore writing code, we wrote pseudocode: base, mouse appears, loop, mouse flees, plus an easter egg and a loading screen. It kept the two of us, and our AI coding tools, working from the same plan. We chose stop motion over video for its vintage feel, easy retouching, and smoother transitions between sequences. Python switches between frames based on how loud the room is.\n\n\\[08\\]\n\n\\[09, 10\\]\n\n\\[11\\]\n\n### Installing it for real\n\nA busy kitchen is nothing like a studio desk. We added a physical reset button, built a live sound dashboard to set the noise threshold on site, and printed an event log we could paste into AI for debugging. The microphone only measures volume; nothing is recorded.\n\n\\[12, 13\\]\n\n### What came next\n\nThe mice led to a sequel, Bat Altar, where bats are pulled out of sight by a motor whenever the microphone picks up noise. We shared the project in a talk on staying creative in the age of AI, and the mice will be at SVA Open Studios.\n\n\\[14\\]",
+   "doc": "## Documentation\n\n### Problem\n\nOur department's shared kitchen had a screen on the wall that nobody looked at, and the brief was to do something with it. Showing more information, like weather, menus, or events, would only make it one more screen to ignore.\n\n### Insights\n\n- **A kitchen is for waiting.** People wait for food, eat alone or together, and make awkward small talk. They don't need more data; they need a small reason to look up.\n- **Flip a reaction.** A real mouse makes people shout \"Ew!\" or \"Go away!\" What if spotting one became the nicest moment of the day?\n- **Quiet is the reward.** If the mice only come out when the room is calm, people get a reason to lower their voices and wait for them together.\n- **Test the vibe before the build.** Playing Cat TV videos on the screen showed how a mouse should run, how people react, and that we needed a more powerful Raspberry Pi.\n\n### Solution\n\nThe Kitchen Mice is a sound-reactive stop-motion piece. Mice come out of a tiny vintage-dollhouse wall when the room is quiet and scurry home when it gets loud. To make the mice less like mice and the screen less like a screen, we used cat toys and a handmade set, then shot every movement frame by frame for its vintage feel and smooth transitions. Pseudocode for five sequences (base, appear, loop, flee, plus an easter egg and a loading screen) kept the two of us and our AI coding tools working from one plan, and Python switches frames based on how loud the room is.\n\nInstalling it in a real kitchen added a physical reset button, a live sound dashboard to set the threshold on site, and an event log for debugging. The microphone only measures volume; nothing is recorded. The project led to a sequel, Bat Altar, and a talk on staying creative in the age of AI. You can play with the mice on this site's home page.\n\n# 中文\n\n### 問題\n\n系上共用廚房的牆上有一台螢幕，卻沒有人在看，題目就是用它做點什麼。再多放天氣、菜單或活動資訊，只會讓它變成另一個被忽略的螢幕。\n\n### 洞察\n\n- **廚房是用來等待的地方。** 大家在這裡等食物、一個人或一群人吃飯、尷尬地閒聊。他們需要的不是更多資訊，而是一個抬頭的小理由。\n- **翻轉一種反應。** 看到真的老鼠，大家會大叫「噁！」或「走開！」如果看到老鼠，反而成為今天最可愛的片刻呢？\n- **安靜就是獎勵。** 如果老鼠只在房間安靜時出來，大家就有理由壓低聲音，一起等牠們出現。\n- **先測氛圍，再動手做。** 在螢幕上播放給貓看的影片，讓我們知道老鼠該怎麼跑、人會怎麼反應，也發現需要效能更好的 Raspberry Pi。\n\n### 解法\n\nThe Kitchen Mice 是一件會對聲音反應的定格動畫作品。房間安靜時，老鼠會從一面復古娃娃屋風格的小牆裡跑出來；一旦變吵，牠們就躲回家。為了讓老鼠不那麼像真的老鼠、螢幕不那麼像螢幕，我們用貓玩具和手作場景，一格一格拍下每個動作，保留復古質感，也讓段落之間轉換得更順。我們先寫好虛擬碼，規劃出五段動畫（待機、出現、停留、逃跑，加上彩蛋和讀取畫面），讓兩個人和 AI 寫程式工具都照同一份計畫工作；Python 依照房間音量切換畫面。\n\n真正裝進廚房後，我們加了實體重置按鈕、可以在現場設定音量門檻的即時聲音面板，以及方便除錯的事件紀錄。麥克風只量測音量，不會錄下任何聲音。這件作品延伸出續作 Bat Altar，也成為一場「在 AI 時代保持創意」的演講。你可以在網站首頁和這群老鼠玩。\n",
    "interaction": "Screen",
-   "site": "Live"
+   "site": "Live",
+   "oneliner_zh": "一件為沒人看的廚房螢幕做的定格動畫：房間安靜時，小老鼠會跑出來；一變吵，牠們就跑回家。"
   },
   {
    "title": "Folk Computer",
@@ -89,7 +91,7 @@
    "subtitle_zh": "用紙與程式重新設計一個工作站",
    "oneliner_zh": "用 Folk Computer 的程式重新設計整個 station，並以紙與手作材料做互動設計，讓人在桌面上直接和電腦玩。",
    "site": "Live",
-   "tier": "Feature"
+   "year": 2026
   },
   {
    "title": "Spatial Pixel Lab Redesign",
@@ -102,7 +104,8 @@
     "Space Design"
    ],
    "interaction": "Spatial",
-   "site": "Hidden"
+   "site": "Hidden",
+   "year": 2026
   },
   {
    "title": "Miss You<3",
@@ -115,7 +118,8 @@
     "Spatial Interaction"
    ],
    "interaction": "Spatial",
-   "site": "Hidden"
+   "site": "Hidden",
+   "year": 2026
   },
   {
    "title": "Procession Redesign",
@@ -128,7 +132,8 @@
     "UX design"
    ],
    "interaction": "Screen",
-   "site": "Hidden"
+   "site": "Hidden",
+   "year": 2026
   },
   {
    "title": "Industrious",
@@ -136,7 +141,7 @@
    "order": 8,
    "room": "Client / Company Works",
    "type": "Project",
-   "status": "In Progress",
+   "status": "Published",
    "year": 2024,
    "field": [
     "Research",
@@ -151,12 +156,12 @@
    "site": "Live"
   },
   {
-   "title": "Ihope",
+   "title": "IHope",
    "slug": "ihope",
    "order": 9,
    "room": "Client / Company Works",
    "type": "Project",
-   "status": "In Progress",
+   "status": "Published",
    "field": [
     "Research",
     "Service Design"
@@ -167,7 +172,9 @@
    "context": "SVA IxD Service Design, with iHOPE",
    "doc": "### A broken bin that never empties\n\niHOPE is a NYC school for students ages 5 to 21 with brain injuries. Its assistive technology team gives students voice, movement, and independence. But broken devices pile up at 4 to 5 a week, up to 10 at peak, and only the AT team can fix them. A device that misses the weekly repair round can sit in the cabinet forever.\n\n### The wrong people were doing the soldering\n\nShadowing the team showed that of their eight responsibilities, fixing was the one that helped students least. Past volunteer programs had failed on structure, not willingness. And the AT director already knew her dream hire: a retired engineer. Engineering undergraduates fit that profile.\n\n### AT Hacker Group\n\nA repair service in four stages. Partnering: recruit students through university programs with paid, portfolio-worthy work. Onboarding: a guidebook and a tester kit of common devices with video guides. Workshops: regular repair sessions with devices sorted by type, each with a QR code to a tutorial. Evaluating: a tracker for every device, with the AT team signing off each fix.\n\n### What I learned\n\nThe stated problem was broken devices. The real problem was how the team's time was spent, and shadowing revealed it where a survey never would have. What iHOPE needed wasn't technology, but better human infrastructure.",
    "interaction": "Service",
-   "site": "Live"
+   "site": "Live",
+   "tier": "Feature",
+   "year": 2025
   },
   {
    "title": "JuboDC",
@@ -175,7 +182,7 @@
    "order": 10,
    "room": "Client / Company Works",
    "type": "Project",
-   "status": "In Progress",
+   "status": "Published",
    "year": 2024,
    "field": [
     "UX design",
@@ -196,7 +203,7 @@
    "order": 11,
    "room": "Client / Company Works",
    "type": "Project",
-   "status": "In Progress",
+   "status": "Published",
    "year": 2023,
    "field": [
     "UX design"
@@ -215,7 +222,7 @@
    "order": 12,
    "room": "Hackathon",
    "type": "Hackathon",
-   "status": "To Do",
+   "status": "Published",
    "field": [
     "Research",
     "UX design"
@@ -229,7 +236,7 @@
    "order": 13,
    "room": "Hackathon",
    "type": "Hackathon",
-   "status": "To Do",
+   "status": "Published",
    "field": [
     "UX design"
    ],
@@ -242,16 +249,17 @@
    "order": 14,
    "room": "Spaces",
    "type": "Project",
-   "status": "To Do",
+   "status": "Published",
    "field": [
-    "Creative works"
+    "Spatial Interaction"
    ],
    "subtitle": "A forest grown by your voice",
    "oneliner": "An interactive installation where the pitch of your voice grows a projected forest: hum, sing, or speak, and plants rise to meet you.",
    "interaction": "Spatial",
    "subtitle_zh": "用聲音長出的森林",
    "oneliner_zh": "一個用聲音音調產生森林的互動裝置：哼、唱或說話，投影裡的植物就會隨之生長。",
-   "site": "Live"
+   "site": "Live",
+   "year": 2026
   },
   {
    "title": "Workshop with Kelin",
@@ -289,15 +297,30 @@
    "status": "To Do"
   },
   {
-   "title": "Artistic Noise",
+   "title": "Art and Care",
    "slug": "artistic-noise",
    "order": 15,
    "room": "Client / Company Works",
    "type": "Project",
-   "status": "To Do",
-   "doc": "",
+   "status": "Published",
+   "doc": "## Documentation\n\n### Problem\n\nArt & Care is a Monday drop-in studio in New York, run by Artistic Noise with the SVA Art Therapy department, for youth who have been through foster care, juvenile justice, or alternative schools. Most programs start from what a young person's record says is broken. Art & Care does the opposite: no intake form, no treatment goals, just a room to make art in. The team wanted a publication to carry that approach to funders, partners, and the public. The risk was telling their story in the same deficit language they were trying to leave behind.\n\n### Insights\n\nI led our team's research: a studio tour and interview with Liz DelliCarpini, who started the program; an interview with Victoria Christophe, Director of Art Therapy & Youth Services; observing a Monday session; and a fishbowl co-ideation session I facilitated, where staff talked with each other while we listened. Six insights came out of it, and each became a design question for the publication.\n\n- **Lead with people, not deficits.** Letting go of intake and evaluation is what lets youth show up as full people rather than cases.\n- **Relationship changes the picture.** Sustained conversation makes the labels fall away. Trust follows when youth feel met as a person, not a record.\n- **Art is the mechanism.** Every artwork is a series of choices. For youth who have had most decisions made for them, the studio is where self-determination gets practiced.\n- **Agency is practiced, not given.** Being asked what you want, without an agenda, builds the imagination to see other futures.\n- **Legacy grows from within.** Participants come back, bring others, and become the teaching artists who run the room.\n- **Consent shapes the story.** Visibility that centers trauma deepens harm. Youth decide how, and whether, their stories are told.\n\n### Solution\n\nThe insights became the publication's strategy. Beyond the Wall, named after the program's mural roots, moves from context (who gets access to art and to care), into everyday life in the studio, to youth leadership, and finally to what support makes possible. Impact is told through stories and youth work rather than metrics, quotes come from the people who run the room, and youth-authored pages follow a consent process agreed with Art & Care. We also ran a co-design session in the Monday studio, so youth voices shape their own pages.\n\n# 中文\n\n### 問題\n\nArt & Care 是 Artistic Noise 與 SVA 藝術治療系在紐約合辦的週一開放工作室，服務經歷過寄養、少年司法或替代教育體系的青少年。多數計畫從一個人的紀錄「哪裡有問題」開始；Art & Care 正好相反：沒有入案表格、沒有治療目標，只有一個可以創作的空間。團隊希望用一本刊物，把這種做法傳達給資助者、合作夥伴和大眾。最大的風險是：用他們想擺脫的那套缺陷語言，來說他們的故事。\n\n### 洞察\n\n我負責團隊的研究：參訪工作室並訪談計畫發起人 Liz DelliCarpini、訪談藝術治療與青少年服務總監 Victoria Christophe、觀察週一的工作坊，並主持一場「魚缸式」共創會議，讓工作人員彼此對話、我們在外圈聆聽。最後整理出六個洞察，每一個都轉成刊物的設計問題。\n\n- **先看見人，而不是缺陷。** 放下入案和評估，青少年才能以完整的人、而不是一個案子出現。\n- **關係會改變看見的樣子。** 持續的對話讓標籤慢慢消失；當青少年感覺被當成人、而不是一份紀錄時，信任才會出現。\n- **藝術就是機制。** 每件作品都是一連串選擇。對大多數決定都被別人做掉的青少年來說，工作室是練習自己做決定的地方。\n- **主導權是練出來的，不是給出來的。** 被不帶目的地問「你想要什麼」，會長出想像其他未來的能力。\n- **傳承從內部長出來。** 參與者會回來、帶朋友來，最後成為帶領工作室的教學藝術家。\n- **同意權決定故事怎麼說。** 以創傷為中心的曝光只會加深傷害；青少年決定自己的故事怎麼被說、要不要被說。\n\n### 解法\n\n這些洞察成為刊物的設計策略。刊物名為《Beyond the Wall》，取自計畫從壁畫開始的起源，內容從背景（誰能接觸到藝術與照顧）走進工作室的日常，再到青少年的領導力，最後談支持能帶來什麼。影響力用故事和青少年的作品來呈現，而不是數字；引言來自真正帶領這個空間的人；青少年自己創作的頁面，依照與 Art & Care 共同確認的同意流程製作。我們也在週一工作室舉辦共創工作坊，讓青少年的聲音直接參與他們自己的頁面。\n",
    "site": "Live",
-   "interaction": "Service"
+   "interaction": "Service",
+   "subtitle": "Research for Beyond the Wall",
+   "subtitle_zh": "《Beyond the Wall》刊物研究",
+   "oneliner": "Research for a publication about Art & Care, an NYC studio where system-impacted youth are met as artists before they are met as case files.",
+   "oneliner_zh": "為 Art & Care 刊物所做的研究。在這個紐約工作室裡，經歷過寄養與司法體系的青少年，先被當成藝術家，而不是一份檔案。",
+   "context": "Art & Care, a program of Artistic Noise and SVA Art Therapy. Spring 2026.",
+   "context_zh": "Artistic Noise 與 SVA 藝術治療系合辦的 Art & Care 計畫，2026 春季。",
+   "role": "Research lead: interviews, studio observation, co-ideation facilitation, synthesis. With the ARK design team.",
+   "role_zh": "研究負責人：訪談、工作室觀察、主持共創會議、整理洞察。與 ARK 設計團隊合作。",
+   "outcome": "Six research insights that became the publication's design strategy.",
+   "outcome_zh": "六個研究洞察，成為刊物的設計策略。",
+   "field": [
+    "Research",
+    "Service Design"
+   ],
+   "year": 2026
   }
  ],
  "audiences": [

@@ -332,116 +332,129 @@
   ]
  },
  "artistic-noise": {
-  "sections": [],
+  "sections": [
+   {
+    "i": 0,
+    "heading": "Problem"
+   },
+   {
+    "i": 1,
+    "heading": "Insights"
+   },
+   {
+    "i": 2,
+    "heading": "Solution"
+   }
+  ],
   "images": [
    {
-    "after": 0,
-    "heading": null,
+    "after": 1,
+    "heading": "Problem",
     "nums": [
      2
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 1,
+    "heading": "Problem",
     "nums": [
      3
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 1,
+    "heading": "Problem",
     "nums": [
      4
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 1,
+    "heading": "Problem",
     "nums": [
      5
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 1,
+    "heading": "Problem",
     "nums": [
      6
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 1,
+    "heading": "Problem",
     "nums": [
      7
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 2,
+    "heading": "Insights",
     "nums": [
      8
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 2,
+    "heading": "Insights",
     "nums": [
      9
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 2,
+    "heading": "Insights",
     "nums": [
      10
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 2,
+    "heading": "Insights",
     "nums": [
      11
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 2,
+    "heading": "Insights",
     "nums": [
      12
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 3,
+    "heading": "Solution",
     "nums": [
      13
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 3,
+    "heading": "Solution",
     "nums": [
      14
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 3,
+    "heading": "Solution",
     "nums": [
      15
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 3,
+    "heading": "Solution",
     "nums": [
      16
     ]
    },
    {
-    "after": 0,
-    "heading": null,
+    "after": 3,
+    "heading": "Solution",
     "nums": [
      17
     ]
