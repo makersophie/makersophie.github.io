@@ -83,5 +83,32 @@
     "crop": "3/2"
    }
   ]
+ },
+ "forest": {
+  "sections": [],
+  "images": [
+   {
+    "after": 0,
+    "heading": null,
+    "nums": [
+     2,
+     3
+    ],
+    "crop": "3/2"
+   },
+   {
+    "after": 0,
+    "heading": null,
+    "nums": [
+     4
+    ]
+   }
+  ],
+  "hero": {
+   "crop": "4/5",
+   "pos": [
+    "100.0% 58.7%"
+   ]
+  }
  }
 }
