@@ -182,7 +182,7 @@
   var H = '../../../media/mouse/play/hands/', handImg = document.getElementById('handImg');
   var ICON = { knock: H + 'knock-ready.webp', clap: H + 'clap-open.webp' };
   var HIT = { knock: H + 'knock-hit.webp', clap: H + 'clap-hit-text.webp' };
-  [ICON.knock, ICON.clap, HIT.knock, HIT.clap, H + 'knock-burst.webp'].forEach(function (u) { new Image().src = u; });
+  [ICON.knock, ICON.clap, HIT.knock, HIT.clap].forEach(function (u) { new Image().src = u; });
   document.querySelectorAll('#tools button').forEach(function (b) {
     b.addEventListener('click', function (e) {
       e.stopPropagation(); tool = b.dataset.tool; handImg.src = ICON[tool];
@@ -210,10 +210,6 @@
   function act(x, y) {
     sfx(tool);
     var t = tool;
-    if (t === 'knock') {   // a hand-drawn "knock!" lands where you knocked
-      var st = document.createElement('img'); st.className = 'stamp'; st.src = H + 'knock-burst.webp'; st.alt = '';
-      st.style.left = x + 'px'; st.style.top = y + 'px'; stage.appendChild(st); setTimeout(function () { st.remove(); }, 650);
-    }
     handImg.src = HIT[t]; hand.classList.add('hit');
     setTimeout(function () { hand.classList.remove('hit'); handImg.src = ICON[tool]; }, t === 'knock' ? 320 : 380);
     manual = true; setTimeout(function () { manual = false; }, tool === 'knock' ? 350 : 250);   // counts as a sound
