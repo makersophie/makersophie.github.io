@@ -171,6 +171,9 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
   max-width: var(--measure); margin: var(--s6) auto var(--s5);
   text-align: center; font-size: var(--fs-l); line-height: var(--lh-body);
 }
+/* home: intro starts level with the index and CV columns, so the mice are visible without scrolling */
+.home .intro { margin-top: 0; margin-bottom: var(--s4); }
+.home .mice { margin-top: 0; }
 .featured { display: block; margin: 0 auto; }
 .featured .cap { display: block; text-align: center; margin-top: var(--s3); line-height: var(--lh-tight); }
 
