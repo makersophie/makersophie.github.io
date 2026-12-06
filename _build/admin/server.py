@@ -154,14 +154,15 @@ def parse(slug):
     if p is None:
         raise KeyError(slug)
     folder = folder_of(slug)
-    cover, trailer, items = None, None, []
+    cover, trailer, items, hover = None, None, [], None
     if folder and (folder / "網站").is_dir():
         for f in sorted((folder / "網站").iterdir()):
             m = NAME_RE.match(f.name)
             if not m or not f.is_file():
                 continue
             tag, ext = m.group(2) or "", m.group(3).lower()
-            if tag == "hover":  # home-page hover motion, managed by hand in 網站/
+            if tag == "hover":  # motion played when hovering the picture on the home page
+                hover = item(folder, f)
                 continue
             if tag == "cover":
                 cover = item(folder, f)
@@ -261,7 +262,7 @@ def parse(slug):
             texts[-1]["zh"] = (texts[-1]["zh"] + "\n\n" + extra_zh).strip()
 
     fields = {k: v for k, v in p.items() if k != "doc"}
-    return {"slug": slug, "fields": fields, "hero": hero, "blocks": blocks, "cover": cover,
+    return {"slug": slug, "fields": fields, "hero": hero, "blocks": blocks, "cover": cover, "hover": hover,
             "folder": folder.name if folder else None, "tray": tray(folder)}
 
 
@@ -323,6 +324,51 @@ def look_of(b):
         if any(pos):
             out["pos"] = pos
     return out
+
+
+def save_hover(folder, hv):
+    """Write 網站/00-hover.mp4 from any video or GIF, trimmed to [start, end] seconds, no sound."""
+    site = folder / "網站"
+    old = [f for f in site.iterdir() if f.is_file() and (NAME_RE.match(f.name) or [0, 0, ""])[2] == "hover"]
+    if not hv:
+        for f in old:
+            os.replace(f, free_name(site / UNUSED, f.name))
+        return
+    src = safe_path(folder, hv["ref"])
+    start = max(0.0, float(hv.get("start") or 0))
+    end = hv.get("end")
+    same = any(src == f.resolve() for f in old)
+    if same and not start and end is None:
+        return  # nothing to change
+    tmp = site / ".hover-tmp.mp4"
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}"]
+    if end is not None and float(end) > start:
+        cmd += ["-t", f"{float(end) - start:.2f}"]
+    cmd += ["-i", str(src), "-an", "-vf", "scale='min(1600,iw)':-2,format=yuv420p",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-movflags", "+faststart", str(tmp)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode or not tmp.exists():
+        raise RuntimeError("動態轉檔失敗：" + r.stderr[-500:])
+    for f in old:
+        os.replace(f, free_name(site / UNUSED, f.name))
+    os.replace(tmp, site / "00-hover.mp4")
+
+
+def make_preview(path):
+    """Small H.264 copy of a video or GIF that every browser can play, for trimming in the admin."""
+    st = path.stat()
+    key = hashlib.sha1(f"{path}|{st.st_size}|{st.st_mtime}|pv".encode()).hexdigest()
+    out = CACHE / f"{key}.mp4"
+    if out.exists():
+        return out
+    CACHE.mkdir(parents=True, exist_ok=True)
+    tmp = CACHE / f"{key}.tmp.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-an", "-vf", "scale='min(800,iw)':-2,format=yuv420p",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-movflags", "+faststart", str(tmp)], capture_output=True)
+    if tmp.exists() and tmp.stat().st_size:
+        os.replace(tmp, out)
+        return out
+    return None
 
 
 def save_project(slug, data):
@@ -414,6 +460,9 @@ def save_project(slug, data):
             stage.rmdir()
         except OSError:
             pass
+
+    if "hover" in data and folder:
+        save_hover(folder, data["hover"])
 
     # record after which text section each image block sits
     entries, n, k = [], 1 + (len(hero["items"]) if hero and hero.get("items") else 0), 0
@@ -525,6 +574,28 @@ class H(BaseHTTPRequestHandler):
                                        for p in c["projects"] if p.get("slug")])
             if path.startswith("/api/project/"):
                 return self.send(200, parse(path.split("/")[3]))
+            if path == "/preview":
+                folder = folder_of(q["slug"][0])
+                pv = make_preview(safe_path(folder, q["ref"][0]))
+                if not pv:
+                    return self.send(404, "no preview", "text/plain")
+                data = pv.read_bytes()
+                rng = re.match(r"bytes=(\d*)-(\d*)", self.headers.get("Range") or "")
+                if rng:
+                    a = int(rng.group(1) or 0)
+                    b = int(rng.group(2)) if rng.group(2) else len(data) - 1
+                    chunk = data[a:b + 1]
+                    self.send_response(206)
+                    self.send_header("Content-Range", f"bytes {a}-{a + len(chunk) - 1}/{len(data)}")
+                else:
+                    chunk = data
+                    self.send_response(200)
+                self.send_header("Content-Type", "video/mp4")
+                self.send_header("Accept-Ranges", "bytes")
+                self.send_header("Content-Length", str(len(chunk)))
+                self.end_headers()
+                self.wfile.write(chunk)
+                return
             if path == "/thumb":
                 folder = folder_of(q["slug"][0])
                 src = safe_path(folder, q["ref"][0])
