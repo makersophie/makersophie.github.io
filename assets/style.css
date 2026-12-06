@@ -174,6 +174,12 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
 /* home: intro starts level with the index and CV columns, so the mice are visible without scrolling */
 .home .intro { margin-top: 0; margin-bottom: var(--s4); }
 .home .mice { margin-top: 0; }
+/* home: hand-drawn pointing hand on everything clickable (the mice have their own hands) */
+.home a, .home button, .home summary {
+  cursor: url("cursor-hand.png") 2 1, pointer;
+  cursor: -webkit-image-set(url("cursor-hand.png") 1x, url("cursor-hand@2x.png") 2x) 2 1, pointer;
+  cursor: image-set(url("cursor-hand.png") 1x, url("cursor-hand@2x.png") 2x) 2 1, pointer;
+}
 .featured { display: block; margin: 0 auto; }
 .featured .cap { display: block; text-align: center; margin-top: var(--s3); line-height: var(--lh-tight); }
 
