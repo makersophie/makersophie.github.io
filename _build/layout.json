@@ -130,13 +130,26 @@
      2,
      3
     ],
-    "crop": "3/2"
+    "crop": "3/2",
+    "captions": [
+     {
+      "en": "What I've programed"
+     },
+     {
+      "en": "What showed in the classroom"
+     }
+    ]
    },
    {
     "after": 0,
     "heading": null,
     "nums": [
      4
+    ],
+    "captions": [
+     {
+      "en": "Children are playing with the installation, trying to make different color by changing their tone."
+     }
     ]
    }
   ],
