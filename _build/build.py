@@ -277,7 +277,7 @@ def page(title, body_class, center, right, path, lang="en", current=None, projec
 <meta name="description" content="{E(T(CONTENT['site'], 'intro', lang))}">
 {'<meta name="robots" content="noindex">' if path.startswith("for/") else ""}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400{'&family=Noto+Serif+TC:wght@400;500' if lang == 'zh' else ''}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500{'&family=Noto+Serif+TC:wght@400;500' if lang == 'zh' else ''}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}assets/style.css{CSS_VER}">
 </head><body class="{body_class}">
 <header class="top"><a href="{home}">{u['index']}</a><a href="{home}about/">{u['about']}</a><span><a class="lang" href="{other}" hreflang="{UI['zh' if lang == 'en' else 'en']['html']}">{u['switch']}</a><a href="mailto:{E(CONTENT['site']['email'])}">{u['email']}</a></span></header>
@@ -699,7 +699,7 @@ def build():
     for k, use, w in (("fs-h1", "H1 · project page title", 400), ("fs-h2", "H2 · section title", 400), ("fs-h3", "H3 · subtitle, intro, next", 400),
                       ("fs-h4", "H4 · documentation heading", 500), ("fs-h5", "H5 · selected project name", 500), ("fs-h6", "H6 · labels, year, small info", 400)):
         rows.append('<div class="row"><span class="muted">%s · %s</span><span style="font-size:var(--%s);font-weight:%d;line-height:1.25%s">%s</span></div>'
-                    % (k, E(tok.get(k, "")), k, w, ";color:var(--muted)" if k == "fs-h6" else "", use))
+                    % (k, E(tok.get(k, "")), k, w, ";color:var(--muted);font-family:var(--font-sans);letter-spacing:0.02em" if k == "fs-h6" else "", use))
     rows.append('<div class="row"><span class="muted">w-medium</span><span style="font-weight:var(--w-medium)">Documentation section heading</span></div>')
     rows.append('<div class="row"><span class="muted">lh-tight · %s</span><span>Titles, lists</span></div>' % E(tok.get("lh-tight", "")))
     rows.append('<div class="row"><span class="muted">lh-body · %s</span><span>Reading text</span></div></section>' % E(tok.get("lh-body", "")))

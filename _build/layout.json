@@ -348,86 +348,50 @@
   ],
   "images": [
    {
-    "after": 1,
-    "heading": "Problem",
+    "after": 3,
+    "heading": "Solution",
     "nums": [
-     2
-    ]
-   },
-   {
-    "after": 1,
-    "heading": "Problem",
-    "nums": [
+     2,
      3
-    ]
-   },
-   {
-    "after": 1,
-    "heading": "Problem",
-    "nums": [
-     4
-    ]
-   },
-   {
-    "after": 1,
-    "heading": "Problem",
-    "nums": [
-     5
-    ]
-   },
-   {
-    "after": 1,
-    "heading": "Problem",
-    "nums": [
-     6
-    ]
-   },
-   {
-    "after": 1,
-    "heading": "Problem",
-    "nums": [
-     7
-    ]
-   },
-   {
-    "after": 2,
-    "heading": "Insights",
-    "nums": [
-     8
-    ]
-   },
-   {
-    "after": 2,
-    "heading": "Insights",
-    "nums": [
-     9
-    ]
-   },
-   {
-    "after": 2,
-    "heading": "Insights",
-    "nums": [
-     10
-    ]
-   },
-   {
-    "after": 2,
-    "heading": "Insights",
-    "nums": [
-     11
-    ]
-   },
-   {
-    "after": 2,
-    "heading": "Insights",
-    "nums": [
-     12
     ]
    },
    {
     "after": 3,
     "heading": "Solution",
     "nums": [
+     4,
+     5
+    ]
+   },
+   {
+    "after": 3,
+    "heading": "Solution",
+    "nums": [
+     6,
+     7
+    ]
+   },
+   {
+    "after": 3,
+    "heading": "Solution",
+    "nums": [
+     8,
+     9
+    ]
+   },
+   {
+    "after": 3,
+    "heading": "Solution",
+    "nums": [
+     10,
+     11
+    ]
+   },
+   {
+    "after": 3,
+    "heading": "Solution",
+    "nums": [
+     12,
      13
     ]
    },
@@ -435,13 +399,7 @@
     "after": 3,
     "heading": "Solution",
     "nums": [
-     14
-    ]
-   },
-   {
-    "after": 3,
-    "heading": "Solution",
-    "nums": [
+     14,
      15
     ]
    },
@@ -450,13 +408,6 @@
     "heading": "Solution",
     "nums": [
      16
-    ]
-   },
-   {
-    "after": 3,
-    "heading": "Solution",
-    "nums": [
-     17
     ]
    }
   ]

@@ -5,7 +5,8 @@
    ========================================================= */
 :root {
   /* Typography: one family, two weights, three sizes, two line heights */
-  --font: "Newsreader", Georgia, "Times New Roman", serif;
+  --font: "Newsreader", Georgia, "Times New Roman", serif;           /* content: titles, text */
+  --font-sans: "Instrument Sans", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; /* labels: H6 only */
   --w-regular: 400;
   --w-medium: 500;
   --fs-s: 14px;   /* tags, meta, captions */
@@ -17,7 +18,7 @@
   --fs-h3: 22px;  /* subtitles, home intro, next */
   --fs-h4: 18px;  /* documentation section headings, medium */
   --fs-h5: 16px;  /* selected project names, medium */
-  --fs-h6: 14px;  /* group labels, year, small info, pencil */
+  --fs-h6: 13px;  /* group labels, year, small info: pencil, sans-serif */
   --lh-tight: 1.3;
   --lh-body: 1.6;
 
@@ -264,7 +265,10 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
 .doc h3 { font-size: var(--fs-h4); line-height: 1.4; font-weight: var(--w-medium); }
 .selected > .group { font-size: var(--fs-h2); line-height: 1.2; color: var(--ink); }
 .sel h2 { font-size: var(--fs-h5); line-height: 1.5; font-weight: var(--w-medium); }
-.group, .viewall, .muted { font-size: var(--fs-h6); }
+/* H6: the only sans-serif level. Serif carries the content, sans carries the labels, like a museum wall label */
+.group, .viewall, .muted, .tag, .filters button, .feed li .muted, .card .muted {
+  font-family: var(--font-sans); font-size: var(--fs-h6); letter-spacing: 0.02em;
+}
 @media (max-width: 900px) {
   .project h1 { font-size: 28px; }
 }
