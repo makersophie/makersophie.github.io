@@ -37,10 +37,16 @@
   .tools button { font: inherit; font-size: var(--fs-s); background: rgba(255,255,255,.9); color: var(--ink); border: 0;
                   padding: var(--s1) var(--s3); cursor: pointer; }
   .tools button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-  .hand { position: absolute; left: 0; top: 0; pointer-events: none; font-size: 32px; line-height: 1;
+  .hand { position: absolute; left: 0; top: 0; width: 88px; height: 88px; pointer-events: none;
           transform: translate(-50%, -50%); transition: transform 80ms var(--ease); opacity: 0; }
+  .hand img { width: 100%; height: 100%; display: block; }
+  .tools button img { width: 22px; height: 22px; vertical-align: -6px; margin-right: 4px; }
+  .stamp { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; pointer-events: none;
+           animation: stamp 600ms var(--ease) forwards; }
+  @keyframes stamp { 0% { transform: scale(.4) rotate(-8deg); opacity: 0; } 20% { transform: scale(1.05) rotate(4deg); opacity: 1; }
+                     70% { opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 0; } }
   .stage:hover .hand { opacity: 1; }
-  .hand.hit { transform: translate(-50%, -50%) scale(.75) rotate(-12deg); }
+  .hand.hit { transform: translate(-50%, -50%) scale(.9); }
   .ring { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 2px solid #fff; border-radius: 50%;
           pointer-events: none; animation: ring 420ms var(--ease) forwards; }
   @keyframes ring { to { transform: scale(5); opacity: 0; } }
@@ -53,10 +59,10 @@
   <div class="stage">
     <canvas id="c" width="960" height="640" aria-label="Stop-motion scene: a mouse hole in a green wall"></canvas>
     <div class="tools" id="tools">
-      <button type="button" data-tool="knock" aria-pressed="true">✊ Knock the wall</button>
-      <button type="button" data-tool="clap" aria-pressed="false">👏 Clap</button>
+      <button type="button" data-tool="knock" aria-pressed="true"><img src="../../../media/mouse/play/hands/knock-ready.webp" alt="">Knock the wall</button>
+      <button type="button" data-tool="clap" aria-pressed="false"><img src="../../../media/mouse/play/hands/clap-open.webp" alt="">Clap</button>
     </div>
-    <div class="hand" id="hand">✊</div>
+    <div class="hand" id="hand"><img id="handImg" src="../../../media/mouse/play/hands/knock-ready.webp" alt=""></div>
     <div class="gate" id="gate">
       <button id="micBtn" type="button">Start with microphone</button>
       <button id="noMicBtn" type="button">Play without microphone</button>
@@ -173,10 +179,13 @@
 
   // ---------- hover tools: knock the wall, clap ----------
   var stage = document.querySelector('.stage'), hand = document.getElementById('hand'), tool = 'knock', ac2;
-  var ICON = { knock: '✊', clap: '👏' };
+  var H = '../../../media/mouse/play/hands/', handImg = document.getElementById('handImg');
+  var ICON = { knock: H + 'knock-ready.webp', clap: H + 'clap-open.webp' };
+  var HIT = { knock: H + 'knock-hit.webp', clap: H + 'clap-hit-text.webp' };
+  [ICON.knock, ICON.clap, HIT.knock, HIT.clap, H + 'knock-burst.webp'].forEach(function (u) { new Image().src = u; });
   document.querySelectorAll('#tools button').forEach(function (b) {
     b.addEventListener('click', function (e) {
-      e.stopPropagation(); tool = b.dataset.tool; hand.textContent = ICON[tool];
+      e.stopPropagation(); tool = b.dataset.tool; handImg.src = ICON[tool];
       document.querySelectorAll('#tools button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
     });
   });
@@ -200,9 +209,13 @@
   }
   function act(x, y) {
     sfx(tool);
-    var ring = document.createElement('span'); ring.className = 'ring'; ring.style.left = x + 'px'; ring.style.top = y + 'px';
-    stage.appendChild(ring); setTimeout(function () { ring.remove(); }, 450);
-    hand.classList.add('hit'); setTimeout(function () { hand.classList.remove('hit'); }, 90);
+    var t = tool;
+    if (t === 'knock') {   // a hand-drawn "knock!" lands where you knocked
+      var st = document.createElement('img'); st.className = 'stamp'; st.src = H + 'knock-burst.webp'; st.alt = '';
+      st.style.left = x + 'px'; st.style.top = y + 'px'; stage.appendChild(st); setTimeout(function () { st.remove(); }, 650);
+    }
+    handImg.src = HIT[t]; hand.classList.add('hit');
+    setTimeout(function () { hand.classList.remove('hit'); handImg.src = ICON[tool]; }, t === 'knock' ? 320 : 380);
     manual = true; setTimeout(function () { manual = false; }, tool === 'knock' ? 350 : 250);   // counts as a sound
   }
   stage.addEventListener('click', function (e) {
