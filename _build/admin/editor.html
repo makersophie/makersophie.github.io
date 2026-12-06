@@ -39,28 +39,28 @@ textarea.md::placeholder { color: #c3c3c3; }
 textarea.big { min-height: 120px; }
 /* blocks */
 .blk { position: relative; margin: 0 auto var(--s5); }
-.blk .tools { position: absolute; top: -28px; right: 0; display: none; gap: 4px; z-index: 5; }
+.blk .tools { position: absolute; top: 10px; right: 10px; display: none; gap: 4px; z-index: 5; padding: 4px; background: rgba(255,255,255,.92); border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
 .blk:hover .tools, .blk:focus-within .tools { display: flex; }
 .blk:hover { box-shadow: 0 0 0 1px #dfe7ff; border-radius: 4px; }
 .tool { border: 1px solid var(--line); background: #fff; border-radius: 5px; padding: 3px 7px; cursor: pointer; color: var(--ink); }
 .tool.on { background: var(--admin); border-color: var(--admin); color: #fff; }
 .tool:hover { border-color: #aaa; }
-.tag-label { position: absolute; top: -22px; left: 0; color: var(--admin); display: none; }
+.tag-label { position: absolute; top: -22px; left: 0; color: var(--admin); display: none; pointer-events: none; }
 .blk:hover .tag-label { display: block; }
 .items { display: grid; gap: var(--s4); }
 .items.half { grid-template-columns: 1fr 1fr; }
 .items.detail { width: 62%; margin: 0 auto; }
 .it { position: relative; margin: 0; background: #f2f2f2; min-height: 60px; }
 .it img { display: block; width: 100%; height: auto; max-height: 85vh; object-fit: contain; }
-.it .badge { position: absolute; left: 8px; top: 8px; background: rgba(0,0,0,.6); color: #fff; border-radius: 4px; padding: 2px 6px; }
-.it .acts { position: absolute; right: 8px; top: 8px; display: none; gap: 4px; }
+.it .badge { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,.6); color: #fff; border-radius: 4px; padding: 2px 6px; }
+.it .acts { position: absolute; right: 8px; bottom: 8px; display: none; gap: 4px; }
 .it:hover .acts { display: flex; }
-.it .name { position: absolute; left: 8px; bottom: 8px; background: rgba(255,255,255,.85); border-radius: 4px; padding: 2px 6px; color: #555; display: none; }
+.it .name { position: absolute; left: 8px; top: 8px; background: rgba(255,255,255,.85); border-radius: 4px; padding: 2px 6px; color: #555; display: none; }
 .it:hover .name { display: block; }
 .it[draggable] { cursor: grab; }
 .slot { border: 1.5px dashed #c9d6ff; background: #f7f9ff; color: var(--admin); display: grid; place-items: center; aspect-ratio: 3 / 2; border-radius: 4px; text-align: center; padding: 16px; }
 .over { outline: 2px solid var(--admin); outline-offset: 4px; }
-.ins { height: 22px; margin: -14px 0 var(--s3); display: flex; justify-content: center; align-items: center; gap: 6px; opacity: 0; transition: opacity .15s; position: relative; }
+.ins { height: 28px; margin: -38px 0 10px; display: flex; justify-content: center; align-items: center; gap: 6px; opacity: 0; transition: opacity .15s; position: relative; }
 .ins::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed #c9d6ff; z-index: -1; }
 .ins:hover, .ins.over, body.dragging .ins { opacity: 1; }
 .ins.over { outline: none; }
