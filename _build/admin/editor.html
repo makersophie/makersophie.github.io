@@ -102,7 +102,10 @@ body.tray-closed .tray .scroll { display: none; }
 .ro { position: relative; }
 .ro:hover { background: #fafafa; }
 .ro .tag-label { color: #aaa; }
-.blk.text:hover { box-shadow: none; }
+.blk.text { cursor: grab; }
+.blk.text:hover { box-shadow: 0 0 0 1px #e6e6e6; background: #fcfcfc; }
+body.moving-block .tray { display: none; }
+.grip { cursor: grab; color: #666; user-select: none; }
 .nonotion { color: #bbb; }
 .note { color: var(--muted); margin-bottom: var(--s4); }
 dialog { border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
@@ -194,7 +197,7 @@ function render() {
   let h = `<h1>${esc(T('title'))}${T('subtitle') ? `<br><span class="sub">${esc(T('subtitle'))}</span>` : ''}</h1>`;
   h += `<div class="hero-note ui">主圖（頁面最上方）</div>` + mediaBlock(d.hero || { type: 'media', layout: 'full', items: [] }, 'hero');
   h += '<section class="story">' + ins(0);
-  d.blocks.forEach((b, i) => { h += (b.type === 'text' ? textBlock(b) : mediaBlock(b, i)) + ins(i + 1); });
+  d.blocks.forEach((b, i) => { h += (b.type === 'text' ? textBlock(b, i) : mediaBlock(b, i)) + ins(i + 1); });
   if (!d.blocks.some(b => b.type === 'text')) h += `<p class="doc-hint ui nonotion">Notion 裡這件作品還沒有內文。內文寫好、同步之後，段落會出現在這裡。</p>`;
   h += '</section>';
   h += `<p class="next" style="color:var(--muted)">${S.lang === 'zh' ? '下一件' : 'Next'} →</p>`;
@@ -214,15 +217,15 @@ function render() {
   renderTray();
 }
 function ins(i) { return `<div class="ins ui" data-ins="${i}"><button class="tool" data-act="addmedia" data-i="${i}">＋ 圖片位置</button></div>`; }
-function textBlock(b) {
+function textBlock(b, i) {
   const v = S.lang === 'zh' ? (b.zh || b.en) : b.en;
-  return `<div class="blk text ro"><span class="tag-label ui">文字（在 Notion 修改）</span><div class="doc">${md(v)}</div></div>`;
+  return `<div class="blk text ro" draggable="true" data-b="${i}" data-blockdrag="${i}"><span class="tag-label ui">文字（內容在 Notion 修改，這裡可以拖動位置）</span><div class="tools ui"><span class="tool grip">⠿ 拖動</span><button class="tool" data-act="up" data-b="${i}" title="往上移">↑</button><button class="tool" data-act="down" data-b="${i}" title="往下移">↓</button></div><div class="doc">${md(v)}</div></div>`;
 }
 function mediaBlock(b, i) {
   const L = b.layout || 'full';
   const lay = (i === 'hero' ? [['full', '滿版'], ['detail', '特寫']] : [['full', '滿版'], ['half', '兩張並排'], ['detail', '置中特寫']])
     .map(([k, n]) => `<button class="tool ${L === k ? 'on' : ''}" data-act="layout" data-l="${k}" data-b="${i}">${n}</button>`).join('');
-  const move = i === 'hero' ? '' : `<span style="width:8px"></span><button class="tool" data-act="up" data-b="${i}" title="往上移">↑</button><button class="tool" data-act="down" data-b="${i}" title="往下移">↓</button><button class="tool" data-act="del" data-b="${i}">刪除</button>`;
+  const move = i === 'hero' ? '' : `<span style="width:8px"></span><span class="tool grip" draggable="true" data-blockdrag="${i}" title="拖動整個區塊">⠿ 拖動</span><button class="tool" data-act="up" data-b="${i}" title="往上移">↑</button><button class="tool" data-act="down" data-b="${i}" title="往下移">↓</button><button class="tool" data-act="del" data-b="${i}">刪除</button>`;
   const items = b.items.map((it, j) => `<figure class="it" draggable="true" data-b="${i}" data-j="${j}">
       <img src="${thumb(it)}" alt="" loading="lazy" draggable="false">${badge(it) ? `<span class="badge ui">${badge(it)}</span>` : ''}
       <span class="name ui">${esc(it.name)}</span>
@@ -263,17 +266,22 @@ function backToTray(it) {
 
 // ---------- drag & drop ----------
 document.addEventListener('dragstart', e => {
+  const blk = e.target.closest && e.target.closest('[data-blockdrag]');
   const fig = e.target.closest && e.target.closest('.it[draggable]'), t = e.target.closest && e.target.closest('.tray .t');
-  if (fig) S.drag = { from: 'page', b: fig.dataset.b, j: +fig.dataset.j };
+  if (blk && (blk.classList.contains('grip') || blk.classList.contains('text'))) { S.drag = { from: 'block', b: +blk.dataset.blockdrag }; document.body.classList.add('moving-block'); }
+  else if (fig) S.drag = { from: 'page', b: fig.dataset.b, j: +fig.dataset.j };
   else if (t) S.drag = { from: 'tray', g: +t.dataset.g, j: +t.dataset.j };
   else return;
   e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'item');
   document.body.classList.add('dragging');
 });
-document.addEventListener('dragend', () => { S.drag = null; document.body.classList.remove('dragging'); clearOver(); });
+document.addEventListener('dragend', () => { S.drag = null; document.body.classList.remove('dragging', 'moving-block'); clearOver(); });
 const clearOver = () => document.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
 const dropTarget = e => e.target.closest && (e.target.closest('.ins') || e.target.closest('[data-drop]') || e.target.closest('.tray'));
 document.addEventListener('dragover', e => {
+  // scroll the page while dragging near the top or bottom edge
+  const edge = innerHeight - (document.body.classList.contains('moving-block') ? 0 : $('#tray').offsetHeight);
+  if (e.clientY > edge - 80) scrollBy(0, 18); else if (e.clientY < 140) scrollBy(0, -18);
   const t = S.data && dropTarget(e); if (!t) return;
   e.preventDefault(); clearOver(); t.classList.add('over');
   if (e.dataTransfer.types.includes('Files')) document.body.classList.add('dragging');
@@ -286,6 +294,13 @@ document.addEventListener('drop', async e => {
   if (!t) return;
   let items = [], src = null;
   const d = S.drag;
+  if (d && d.from === 'block') {  // move a whole text or image block to a gap
+    if (!t.classList.contains('ins')) return;
+    const bl = S.data.blocks, to = +t.dataset.ins;
+    const [moved] = bl.splice(d.b, 1);
+    bl.splice(to > d.b ? to - 1 : to, 0, moved);
+    dirty(); render(); status('記得按「儲存」'); return;
+  }
   if (e.dataTransfer.files && e.dataTransfer.files.length) {
     status('上傳中…');
     for (const f of e.dataTransfer.files) {

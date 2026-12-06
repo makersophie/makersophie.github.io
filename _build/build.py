@@ -306,6 +306,20 @@ def units(items):
     return out
 
 
+def section_order(stored, heads):
+    """Order of the Notion text sections chosen in the admin: matched by heading, else by index."""
+    used = []
+    for e in stored or []:
+        h, i = e.get("heading"), e.get("i")
+        if h and h in heads:
+            i = heads.index(h)
+        elif not (isinstance(i, int) and 0 <= i < len(heads)):
+            continue
+        if i not in used:
+            used.append(i)
+    return used + [i for i in range(len(heads)) if i not in used]
+
+
 def sections_of(doc):
     """Split documentation into sections at each ### heading (markers and ## lines dropped)."""
     secs = [[]]
@@ -319,7 +333,7 @@ def sections_of(doc):
     return ["\n".join(x).strip() for x in secs if any(y.strip() for y in x)]
 
 
-def story(doc, items, up, placement=None):
+def story(doc, items, up, placement=None, order=None):
     """Interleave Documentation text with media.
 
     If the admin saved a placement for this project, each image goes after the text
@@ -332,6 +346,8 @@ def story(doc, items, up, placement=None):
     parts = []
     if placement is not None:
         secs = sections_of(doc)
+        if order and len(order) == len(secs):
+            secs = [secs[i] for i in order]
         heads = [x.splitlines()[0].strip()[4:].strip() if x.startswith("### ") else None for x in secs]
         by_num = {it["num"]: it for it in items}
         used, slots = set(), {}
@@ -491,7 +507,14 @@ def write_pages(projects, lang):
             first = units(rest)[0]
             center.append(media_html(first, up).replace('class="m ', 'class="m hero ', 1))
             rest = rest[len(first):]
-        center.append('<section id="documentation" class="story">%s</section>' % story(doc_for(p, lang), rest, up, LAYOUT.get(p["slug"])))
+        lay = LAYOUT.get(p["slug"])
+        if isinstance(lay, list):  # older format: image placements only
+            lay = {"images": lay}
+        order = None
+        if lay and lay.get("sections"):
+            en_heads = [x.splitlines()[0].strip()[4:].strip() if x.startswith("### ") else None for x in sections_of(re.sub(r"\\([\[\]*_#>()])", r"\1", doc_for(p, "en")))]
+            order = section_order(lay["sections"], en_heads)
+        center.append('<section id="documentation" class="story">%s</section>' % story(doc_for(p, lang), rest, up, lay.get("images") if lay else None, order))
         center.append('<a class="next" href="../%s/">%s%s%s →</a>' % (nxt["slug"], u["next"], "：" if lang == "zh" else ": ", E(T(nxt, "title", lang))))
         d = out / "work" / p["slug"]
         d.mkdir(parents=True, exist_ok=True)

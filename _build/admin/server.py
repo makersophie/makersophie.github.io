@@ -71,6 +71,20 @@ def heading(sec):
     return first[4:].strip() if first.startswith("### ") else None
 
 
+def section_order(stored, heads):
+    """Order of the Notion text sections chosen in the admin: matched by heading, else by index."""
+    used = []
+    for e in stored or []:
+        h, i = e.get("heading"), e.get("i")
+        if h and h in heads:
+            i = heads.index(h)
+        elif not (isinstance(i, int) and 0 <= i < len(heads)):
+            continue
+        if i not in used:
+            used.append(i)
+    return used + [i for i in range(len(heads)) if i not in used]
+
+
 def build():
     r = subprocess.run([sys.executable, str(ROOT / "_build" / "build.py")], cwd=ROOT,
                        capture_output=True, text=True, env=dict(os.environ, WORKS_DIR=str(WORKS)))
@@ -160,15 +174,21 @@ def parse(slug):
     en = parts[0].splitlines()
     zh = parts[1].splitlines() if len(parts) == 2 else []
     secs, zsecs = split_sections(en), split_sections(zh)
+    lay = load_layout().get(slug)
+    if isinstance(lay, list):  # older format: image placements only
+        lay = {"images": lay}
+    order = section_order((lay or {}).get("sections"), [heading(x) for x in secs])
+    secs = [secs[i] for i in order]
+    if len(zsecs) == len(order):
+        zsecs = [zsecs[i] for i in order]
     heads = [heading(x) for x in secs]
 
     # where each image goes: after text section k (0 = right after the hero)
     slots = {}
     by_num = {it["num"]: it for it in rest}
     used = set()
-    lay = load_layout().get(slug)
     if lay is not None:  # arranged in this admin before
-        for e in lay:
+        for e in lay.get("images", []):
             k = heads.index(e["heading"]) + 1 if e.get("heading") in heads else min(e.get("after", 0), len(secs))
             sel = [by_num[n] for n in e.get("nums", []) if n in by_num]
             used.update(it["num"] for it in sel)
@@ -209,7 +229,7 @@ def parse(slug):
     blocks = []
     for k in range(len(secs) + 1):
         if k:
-            blocks.append({"type": "text", "en": secs[k - 1], "zh": zsecs[k - 1] if k - 1 < len(zsecs) else ""})
+            blocks.append({"type": "text", "i": order[k - 1], "en": secs[k - 1], "zh": zsecs[k - 1] if k - 1 < len(zsecs) else ""})
         for sel in slots.get(k, []):
             blocks += [mblock(u) for u in units(sel)]
     if len(zsecs) > len(secs) and blocks:
@@ -368,7 +388,8 @@ def save_project(slug, data):
             entries.append({"after": k, "heading": heads[k - 1] if k else None,
                             "nums": list(range(n, n + len(b["items"])))})
             n += len(b["items"])
-    save_layout(slug, entries)
+    sections = [{"i": b.get("i"), "heading": heading(b.get("en", ""))} for b in blocks if b["type"] == "text"]
+    save_layout(slug, {"sections": sections, "images": entries})
     return build()
 
 
