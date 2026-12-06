@@ -27,14 +27,36 @@
   .meter b { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--muted); left: 0; }
   .controls button { color: var(--ink); user-select: none; -webkit-user-select: none; touch-action: none; }
   .back { display: inline-block; margin-top: var(--s5); }
+  /* hover tools: knock the wall / clap your hands */
+  .stage.on { cursor: none; }
+  .stage:not(.on) .hand, .stage:not(.on) .tools { display: none; }
+  .tools button { cursor: pointer; }
+  .tools { position: absolute; top: var(--s3); right: var(--s3); display: flex; gap: var(--s2); opacity: 0;
+           transition: opacity var(--dur-s) var(--ease); }
+  .stage:hover .tools, .stage.touch .tools { opacity: 1; }
+  .tools button { font: inherit; font-size: var(--fs-s); background: rgba(255,255,255,.9); color: var(--ink); border: 0;
+                  padding: var(--s1) var(--s3); cursor: pointer; }
+  .tools button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .hand { position: absolute; left: 0; top: 0; pointer-events: none; font-size: 32px; line-height: 1;
+          transform: translate(-50%, -50%); transition: transform 80ms var(--ease); opacity: 0; }
+  .stage:hover .hand { opacity: 1; }
+  .hand.hit { transform: translate(-50%, -50%) scale(.75) rotate(-12deg); }
+  .ring { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 2px solid #fff; border-radius: 50%;
+          pointer-events: none; animation: ring 420ms var(--ease) forwards; }
+  @keyframes ring { to { transform: scale(5); opacity: 0; } }
 </style>
 </head><body class="playpage">
 <header class="top"><a href="../../../">Index</a><a href="../../../about/">About</a><span><a class="lang" href="../../../zh/work/mouse/">中文</a><a href="mailto:ylee32@sva.edu">Email</a></span></header>
 <main class="play">
   <h1>The Kitchen Mice, online</h1>
-  <p class="lede">Stay quiet and the mice come out. Make a sound and they run home.</p>
+  <p class="lede">Stay quiet and the mice come out. Knock on the wall, clap, or talk, and they run home.</p>
   <div class="stage">
     <canvas id="c" width="960" height="640" aria-label="Stop-motion scene: a mouse hole in a green wall"></canvas>
+    <div class="tools" id="tools">
+      <button type="button" data-tool="knock" aria-pressed="true">✊ Knock the wall</button>
+      <button type="button" data-tool="clap" aria-pressed="false">👏 Clap</button>
+    </div>
+    <div class="hand" id="hand">✊</div>
     <div class="gate" id="gate">
       <button id="micBtn" type="button">Start with microphone</button>
       <button id="noMicBtn" type="button">Play without microphone</button>
@@ -44,7 +66,7 @@
   <div class="controls">
     <span id="status">Loading photos…</span>
     <span class="meter" aria-hidden="true"><i id="lvl"></i><b id="thr"></b></span>
-    <button id="noise" type="button">Hold to make noise</button>
+    <span>Click the scene to knock or clap · space bar claps</span>
   </div>
   <a class="back" href="../">← Kitchen Mice</a>
 </main>
@@ -149,20 +171,55 @@
   var prev = 0;
   function tick(t) { var dt = prev ? Math.min(0.1, (t - prev) / 1000) : 0; prev = t; if (state !== 'boot') step(dt); requestAnimationFrame(tick); }
 
-  // ---------- controls ----------
-  var noise = document.getElementById('noise');
-  function hold(v) { return function (e) { e.preventDefault(); manual = v; }; }
-  noise.addEventListener('pointerdown', hold(true)); noise.addEventListener('pointerup', hold(false));
-  noise.addEventListener('pointerleave', hold(false)); noise.addEventListener('pointercancel', hold(false));
-  document.addEventListener('keydown', function (e) { if (e.code === 'Space') { e.preventDefault(); manual = true; } });
-  document.addEventListener('keyup', function (e) { if (e.code === 'Space') manual = false; });
+  // ---------- hover tools: knock the wall, clap ----------
+  var stage = document.querySelector('.stage'), hand = document.getElementById('hand'), tool = 'knock', ac2;
+  var ICON = { knock: '✊', clap: '👏' };
+  document.querySelectorAll('#tools button').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation(); tool = b.dataset.tool; hand.textContent = ICON[tool];
+      document.querySelectorAll('#tools button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    });
+  });
+  stage.addEventListener('pointermove', function (e) {
+    var r = stage.getBoundingClientRect(); hand.style.left = (e.clientX - r.left) + 'px'; hand.style.top = (e.clientY - r.top) + 'px';
+  });
+  stage.addEventListener('touchstart', function () { stage.classList.add('touch'); }, { passive: true });
+  function sfx(kind) {  // synthesized, so there are no sound files to load
+    try {
+      ac2 = ac2 || new (window.AudioContext || window.webkitAudioContext)();
+      var hits = kind === 'knock' ? [0, 0.16] : [0];
+      hits.forEach(function (t0) {
+        var n = ac2.sampleRate * (kind === 'knock' ? 0.08 : 0.12), b = ac2.createBuffer(1, n, ac2.sampleRate), d = b.getChannelData(0);
+        for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, kind === 'knock' ? 6 : 3);
+        var src = ac2.createBufferSource(); src.buffer = b;
+        var f = ac2.createBiquadFilter(); f.type = kind === 'knock' ? 'lowpass' : 'bandpass'; f.frequency.value = kind === 'knock' ? 420 : 1600;
+        var g = ac2.createGain(); g.gain.value = kind === 'knock' ? 1.6 : 0.9;
+        src.connect(f); f.connect(g); g.connect(ac2.destination); src.start(ac2.currentTime + t0);
+      });
+    } catch (e) {}
+  }
+  function act(x, y) {
+    sfx(tool);
+    var ring = document.createElement('span'); ring.className = 'ring'; ring.style.left = x + 'px'; ring.style.top = y + 'px';
+    stage.appendChild(ring); setTimeout(function () { ring.remove(); }, 450);
+    hand.classList.add('hit'); setTimeout(function () { hand.classList.remove('hit'); }, 90);
+    manual = true; setTimeout(function () { manual = false; }, tool === 'knock' ? 350 : 250);   // counts as a sound
+  }
+  stage.addEventListener('click', function (e) {
+    if (!started || e.target.closest('button')) return;
+    var r = stage.getBoundingClientRect(); act(e.clientX - r.left, e.clientY - r.top);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.code === 'Space' && started) { e.preventDefault(); var r = stage.getBoundingClientRect(); var t = tool; tool = 'clap'; act(r.width / 2, r.height / 2); tool = t; }
+  });
 
   var started = false;
   function begin(withMic) {
     if (started) return; started = true;
     document.getElementById('gate').hidden = true;
+    stage.classList.add('on');
     var go = function () { ready.loading ? play('loading', CFG.loadFps, 1, 'loading') : toBase(); };
-    if (withMic && navigator.mediaDevices) startMic().then(go, function () { statusEl.textContent = 'No microphone, so use the button or the space bar'; go(); });
+    if (withMic && navigator.mediaDevices) startMic().then(go, function () { statusEl.textContent = 'No microphone, so knock or clap instead'; go(); });
     else go();
   }
   document.getElementById('micBtn').addEventListener('click', function () { begin(true); });
