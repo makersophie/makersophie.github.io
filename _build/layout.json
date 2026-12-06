@@ -16,5 +16,59 @@
     5
    ]
   }
- ]
+ ],
+ "joogie": {
+  "sections": [
+   {
+    "i": 0,
+    "heading": "Caring for everyone but themselves"
+   },
+   {
+    "i": 1,
+    "heading": "The moment that matters most"
+   },
+   {
+    "i": 2,
+    "heading": "What we heard"
+   },
+   {
+    "i": 3,
+    "heading": "From floor mats to a robot that comes to you"
+   },
+   {
+    "i": 4,
+    "heading": "How Joogie works"
+   },
+   {
+    "i": 5,
+    "heading": "Next: building it"
+   }
+  ],
+  "images": [
+   {
+    "after": 6,
+    "heading": "Next: building it",
+    "nums": [
+     2
+    ],
+    "crop": "3/2"
+   },
+   {
+    "after": 6,
+    "heading": "Next: building it",
+    "nums": [
+     3,
+     4
+    ],
+    "crop": "3/2"
+   },
+   {
+    "after": 6,
+    "heading": "Next: building it",
+    "nums": [
+     5
+    ]
+   }
+  ]
+ }
 }
