@@ -185,10 +185,10 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
 .selected { margin: var(--s6) calc(-1 * var(--gap)) 0; padding: 0 clamp(96px, calc(14% + 13.44px), 220px); } /* same width as the mice scene above (its frame pads 14% of itself, clamped) */
 .home .center { container-type: inline-size; }
 @container (max-width: 603px) { .selected { padding: 0 12px; } } /* the mice frame is under 700px here, so the scene goes near edge to edge */
-.selected > .group { text-align: center; margin-bottom: var(--s5); }
-.sel { display: block; text-align: center; margin-bottom: var(--s6); }
+.selected > .group { text-align: left; margin-bottom: var(--s5); }
+.sel { display: block; text-align: left; margin-bottom: var(--s6); }
 .sel h2 { font-size: var(--fs-l); line-height: var(--lh-tight); }
-.sel .desc { max-width: var(--measure); margin: var(--s2) auto var(--s4); }
+.sel .desc { max-width: var(--measure); margin: var(--s1) 0 0; }
 .sel img { aspect-ratio: 3 / 2; object-fit: cover; background: var(--line); transition: opacity var(--dur-s) var(--ease); }
 .sel:hover { color: var(--ink); }
 .sel:hover img { opacity: 0.85; }
@@ -196,7 +196,8 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
 .sel .pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--dur-m) var(--ease); }
 .sel.moving .pic video { opacity: 1; }
 .sel.moving img { opacity: 1; }
-.sel .meta { margin-top: var(--s3); }
+.sel .meta { margin-top: var(--s2); }
+.sel .pic + h2 { margin-top: var(--s3); }
 .selected .next { margin-top: 0; }
 .featured { display: block; margin: 0 auto; }
 .featured .cap { display: block; text-align: center; margin-top: var(--s3); line-height: var(--lh-tight); }
