@@ -110,5 +110,71 @@
     "100.0% 58.7%"
    ]
   }
+ },
+ "mouse": {
+  "sections": [
+   {
+    "i": 0,
+    "heading": "An empty screen nobody used"
+   },
+   {
+    "i": 1,
+    "heading": "Turning a mouse sighting into something joyful"
+   },
+   {
+    "i": 2,
+    "heading": "Less like a mouse, less like a screen"
+   },
+   {
+    "i": 3,
+    "heading": "Five sequences, three interactions"
+   },
+   {
+    "i": 4,
+    "heading": "Installing it for real"
+   },
+   {
+    "i": 5,
+    "heading": "What came next"
+   }
+  ],
+  "images": [
+   {
+    "after": 6,
+    "heading": "What came next",
+    "nums": [
+     2,
+     3
+    ]
+   },
+   {
+    "after": 6,
+    "heading": "What came next",
+    "nums": [
+     4
+    ]
+   },
+   {
+    "after": 6,
+    "heading": "What came next",
+    "nums": [
+     5,
+     6
+    ]
+   },
+   {
+    "after": 6,
+    "heading": "What came next",
+    "nums": [
+     7
+    ]
+   }
+  ],
+  "hero": {
+   "crop": "16/9",
+   "pos": [
+    "0.0% 76.8%"
+   ]
+  }
  }
 }
