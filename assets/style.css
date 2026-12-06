@@ -182,7 +182,9 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
 .home .intro { margin-top: 0; margin-bottom: var(--s4); }
 .home .mice { margin-top: 0; }
 /* home: selected projects (Tier = Feature in Notion) */
-.selected { margin-top: var(--s6); }
+.selected { margin: var(--s6) calc(-1 * var(--gap)) 0; padding: 0 clamp(96px, calc(14% + 13.44px), 220px); } /* same width as the mice scene above (its frame pads 14% of itself, clamped) */
+.home .center { container-type: inline-size; }
+@container (max-width: 603px) { .selected { padding: 0 12px; } } /* the mice frame is under 700px here, so the scene goes near edge to edge */
 .selected > .group { text-align: center; margin-bottom: var(--s5); }
 .sel { display: block; text-align: center; margin-bottom: var(--s6); }
 .sel h2 { font-size: var(--fs-l); line-height: var(--lh-tight); }
@@ -249,6 +251,7 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
   .label-mobile { display: block; margin-bottom: var(--s5); }
   .project .center { padding-left: 0; padding-right: 0; }
   .mice { margin-left: calc(-1 * var(--margin)); margin-right: calc(-1 * var(--margin)); } /* edge to edge on phones */
+  .selected { margin-left: calc(-1 * var(--margin)); margin-right: calc(-1 * var(--margin)); padding: 0 12px; }
   .m.detail { width: 100%; }
   .pair { gap: var(--s3); }
   .intro { margin-top: var(--s5); }
