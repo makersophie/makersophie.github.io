@@ -158,6 +158,15 @@ def collect_media(p):
             img_out(f, big, 1800, done(f, big))
             p["cover_l"] = f"media/{p['slug']}/cover-l.webp" + ver(big)
             continue
+        if tag == "hover" and (ext == "gif" or ext in VID_EXT):
+            # motion shown when hovering the project's picture on the home page
+            dst = out / "hover.mp4"
+            try:
+                vid_out(f, dst, 1600, done(f, dst))
+                p["hover"] = f"media/{p['slug']}/hover.mp4" + ver(dst)
+            except subprocess.CalledProcessError:
+                print(f"  note: {f.name} could not be converted to video")
+            continue
         layout = tag if tag in ("half", "detail") else "full"
         if ext == "webloc":
             yid = youtube_id(f)
@@ -486,6 +495,13 @@ document.querySelectorAll('.filters button').forEach(function (b) {
   });
 });
 </script>"""
+HOVER_JS = """<script>
+document.querySelectorAll('.sel .pic video').forEach(function (v) {
+  var a = v.closest('.sel');
+  a.addEventListener('mouseenter', function () { v.play().then(function () { a.classList.add('moving'); }).catch(function () {}); });
+  a.addEventListener('mouseleave', function () { a.classList.remove('moving'); setTimeout(function () { if (!a.classList.contains('moving')) { v.pause(); v.currentTime = 0; } }, 250); });
+});
+</script>"""
 CV_SECTIONS = ["Currently", "Experience", "Education", "Awards", "Community", "Exhibitions & Talks"]
 CV_ZH = {"Currently": "現在", "Experience": "經歷", "Education": "學歷", "Awards": "獎項",
          "Community": "社群", "Exhibitions & Talks": "展覽與演講"}
@@ -568,14 +584,18 @@ def write_pages(projects, lang):
             meta = " · ".join(x for x in [str(p["year"]) if p.get("year") else "", kind_name(kind_of(p), lang),
                                           ("、" if lang == "zh" else ", ").join(fields)] if x)
             img = p.get("cover_l") or p.get("cover")
+            pic = '<img src="%s%s" alt="" loading="lazy">' % (r, img) if img else ""
+            if pic and p.get("hover"):
+                pic += '<video src="%s%s" muted loop playsinline preload="none"></video>' % (r, p["hover"])
             rows.append('<a class="sel" href="work/%s/"><h2>%s</h2>%s%s<p class="muted meta">%s</p>%s</a>' % (
                 p["slug"], E(T(p, "title", lang)),
                 '<p class="desc">%s</p>' % E(T(p, "oneliner", lang)) if T(p, "oneliner", lang) else "",
-                '<img src="%s%s" alt="" loading="lazy">' % (r, img) if img else "",
+                '<span class="pic">%s</span>' % pic if pic else "",
                 E(meta),
                 '<p class="muted">%s</p>' % E(T(p, "context", lang)) if T(p, "context", lang) else ""))
         center += ('<section class="selected"><p class="group">( %s )</p>%s<a class="next" href="all/">%s</a></section>'
                    % ("精選作品" if lang == "zh" else "Selected Projects", "".join(rows), u["seeall"]))
+        center += HOVER_JS
     feed = [f for f in CONTENT["projects"] if f.get("type") in FEED_TYPES]
     feed.sort(key=lambda f: f.get("date") or "", reverse=True)
     lis = []

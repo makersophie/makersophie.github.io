@@ -161,6 +161,8 @@ def parse(slug):
             if not m or not f.is_file():
                 continue
             tag, ext = m.group(2) or "", m.group(3).lower()
+            if tag == "hover":  # home-page hover motion, managed by hand in 網站/
+                continue
             if tag == "cover":
                 cover = item(folder, f)
                 continue
@@ -396,7 +398,7 @@ def save_project(slug, data):
             m = NAME_RE.match(f.name)
             if not f.is_file() or not m:
                 continue
-            if m.group(2) == "cover" and keep_cover:
+            if (m.group(2) == "cover" and keep_cover) or m.group(2) == "hover":
                 continue
             os.replace(f, free_name(site / UNUSED, f.name))
         # 3) put everything in place under its new name
