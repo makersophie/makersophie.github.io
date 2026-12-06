@@ -411,5 +411,18 @@
     ]
    }
   ]
+ },
+ "social-impact-hackathon": {
+  "sections": [],
+  "images": [
+   {
+    "after": 0,
+    "heading": null,
+    "nums": [
+     2,
+     3
+    ]
+   }
+  ]
  }
 }

@@ -141,6 +141,10 @@ def look(sel, e):
             it["crop"] = e["crop"]
         if k < len(pos) and pos[k]:
             it["pos"] = pos[k]
+    caps = e.get("captions") or []
+    for k, it in enumerate(sel):
+        if k < len(caps) and caps[k]:
+            it["caption"] = caps[k]
 
 
 def clean_text(lines):
@@ -199,6 +203,8 @@ def parse(slug):
         for k, it in enumerate(hero["items"]):
             if k < len(h.get("pos") or []) and h["pos"][k]:
                 it["pos"] = h["pos"][k]
+            if k < len(h.get("captions") or []) and h["captions"][k]:
+                it["caption"] = h["captions"][k]
     order = section_order((lay or {}).get("sections"), [heading(x) for x in secs])
     secs = [secs[i] for i in order]
     if len(zsecs) == len(order):
@@ -323,6 +329,14 @@ def look_of(b):
         pos = [it.get("pos") if POS_RE.match(it.get("pos") or "") else None for it in b.get("items", [])]
         if any(pos):
             out["pos"] = pos
+    # captions, one per image: {"en": "...", "zh": "..."}; empty ones are dropped
+    caps = []
+    for it in b.get("items", []):
+        c = it.get("caption") or {}
+        c = {k: str(v).strip() for k, v in c.items() if k in ("en", "zh") and str(v or "").strip()}
+        caps.append(c or None)
+    if any(caps):
+        out["captions"] = caps
     return out
 
 

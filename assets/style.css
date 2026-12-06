@@ -18,7 +18,8 @@
   --fs-h3: 22px;  /* subtitles, home intro, next */
   --fs-h4: 18px;  /* documentation section headings, medium */
   --fs-h5: 16px;  /* selected project names, medium */
-  --fs-h6: 13px;  /* group labels, year, small info: pencil, sans-serif */
+  --fs-h6: 13px;  /* group labels "( Physical )", view all, tags: pencil, sans-serif */
+  --fs-meta: 12px; /* metadata under an item: org, place, years, fields, context: pencil, sans-serif */
   --lh-tight: 1.3;
   --lh-body: 1.6;
 
@@ -162,6 +163,12 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
 .m.detail { width: 62%; }
 .m img, .m video { max-height: 85vh; width: auto; max-width: 100%; margin: 0 auto; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+/* image captions (written in the image admin): Meta size, sans, under the picture and as wide as it */
+.m figure, .pair figure { margin: 0; }
+.m figure { display: table; margin: 0 auto; }
+figcaption { font-family: var(--font-sans); font-size: var(--fs-meta); letter-spacing: 0.02em; color: var(--muted); line-height: 1.45; margin-top: var(--s2); }
+.m figure figcaption { display: table-caption; caption-side: bottom; }
+.m.crop figure, .m figure:has(.yt), .m.crop figure figcaption, .m figure:has(.yt) figcaption { display: block; } /* full-width media: caption is a plain line */
 /* fill mode (set in the image admin): crop to one ratio, focus point per image */
 .crop img, .crop video { width: 100%; max-height: none; aspect-ratio: var(--ar); object-fit: cover; object-position: var(--pos, 50% 50%); }
 .yt { position: relative; aspect-ratio: 16 / 9; background: #000; }
@@ -269,6 +276,8 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
 .group, .viewall, .muted, .tag, .filters button, .feed li .muted, .card .muted {
   font-family: var(--font-sans); font-size: var(--fs-h6); letter-spacing: 0.02em;
 }
+/* Meta: one step below H6, for the details under an item (not the ( ) labels) */
+.muted, .feed li .muted, .card .muted { font-size: var(--fs-meta); }
 @media (max-width: 900px) {
   .project h1 { font-size: 28px; }
 }

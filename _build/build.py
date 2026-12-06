@@ -16,7 +16,8 @@ LAYOUT_F = ROOT / "_build" / "layout.json"
 LAYOUT = json.loads(LAYOUT_F.read_text(encoding="utf-8")) if LAYOUT_F.exists() else {}
 PREVIEW = "--preview" in sys.argv
 ROOMS = ["Objects", "Spaces", "Client / Company Works", "Hackathon", "Experiments"]
-FEED_TYPES = {"Workshop", "Fellowship", "Hackathon"}  # volunteer work is not shown
+TYPE_ZH = {"Workshop": "工作坊", "Fellowship": "研究員計畫", "Hackathon": "黑客松"}
+FEED_TYPES = set()  # the "Recently" list on the home page is turned off; add types back to show it
 IMG_EXT = {"jpg", "jpeg", "png", "webp", "heic", "tif", "tiff"}
 VID_EXT = {"mp4", "mov", "m4v", "webm"}
 NAME_RE = re.compile(r"^(\d+)(?:-([a-z]+))?\.([A-Za-z0-9]+)$")
@@ -321,6 +322,9 @@ def apply_look(sel, e):
     for k, it in enumerate(sel):
         it["crop"] = e.get("crop")
         it["pos"] = pos[k] if k < len(pos) and POS_RE.match(pos[k] or "") else None
+    caps = e.get("captions") or []
+    for k, it in enumerate(sel):
+        it["caption"] = caps[k] if k < len(caps) and isinstance(caps[k], dict) else None
 
 
 MARK_RE = re.compile(r"^\[\s*(\d+(?:\s*[,，、]\s*\d+)*)\s*\]$")
@@ -447,7 +451,17 @@ def story(doc, items, up, placement=None, order=None):
     return "\n".join(parts)
 
 
+CUR_LANG = "en"  # set by write_pages so image captions follow the page language
+
+
 def one(it, up):
+    cap = it.get("caption") or {}
+    text = (cap.get("zh") or cap.get("en")) if CUR_LANG == "zh" else cap.get("en")
+    html = one_media(it, up)
+    return f'<figure>{html}<figcaption>{E(text)}</figcaption></figure>' if text else html
+
+
+def one_media(it, up):
     pos = f' style="--pos:{it["pos"]}"' if it.get("pos") else ""
     if it["kind"] == "image":
         return f'<img src="{up}{it["src"]}" alt="" loading="lazy"{pos}>'
@@ -520,16 +534,20 @@ def cv_html(lang):
             years = r.get("start") or ""
             if r.get("end") and r.get("end") != r.get("start"):
                 years = (years + "–" if years else "") + r["end"]
-            meta = ", ".join(x for x in [T(r, "org", lang), r.get("location") or ""] if x)
+            if lang == "zh":
+                years = years.replace("Present", "至今")
+            meta = ("、" if lang == "zh" else ", ").join(x for x in [T(r, "org", lang), T(r, "location", lang)] if x)
             lis.append('<li>%s<span class="muted">%s</span>%s</li>' % (
                 E(T(r, "role", lang)),
                 E(meta + (" · " + years if years else "")),
-                '<span class="muted">%s</span>' % E(r["note"]) if r.get("note") else ""))
+                '<span class="muted">%s</span>' % E(T(r, "note", lang)) if r.get("note") else ""))
         out.append('<p class="group">( %s )</p><ul class="feed cv">%s</ul>' % (E(CV_ZH[sec] if lang == "zh" else sec), "".join(lis)))
     return "".join(out)
 
 
 def write_pages(projects, lang):
+    global CUR_LANG
+    CUR_LANG = lang
     u = UI[lang]
     out = ROOT / "zh" if lang == "zh" else ROOT
 
@@ -602,6 +620,8 @@ def write_pages(projects, lang):
         parts = [E(T(f, "title", lang).strip())]
         for key in ("context", "date", "type"):
             v = T(f, key, lang)
+            if key == "type" and lang == "zh":
+                v = TYPE_ZH.get(v, v)
             if v:
                 parts.append('<span class="muted">%s</span>' % E(v))
         lis.append("<li>%s</li>" % "".join(parts))
@@ -697,9 +717,9 @@ def build():
     for k, use in (("fs-l", "Titles, subtitles, intro, next"), ("fs-m", "Body, index, wall label, documentation"), ("fs-s", "Tags, meta, captions")):
         rows.append('<div class="row"><span class="muted">%s · %s</span><span style="font-size:var(--%s)">%s</span></div>' % (k, E(tok.get(k, "")), k, use))
     for k, use, w in (("fs-h1", "H1 · project page title", 400), ("fs-h2", "H2 · section title", 400), ("fs-h3", "H3 · subtitle, intro, next", 400),
-                      ("fs-h4", "H4 · documentation heading", 500), ("fs-h5", "H5 · selected project name", 500), ("fs-h6", "H6 · labels, year, small info", 400)):
+                      ("fs-h4", "H4 · documentation heading", 500), ("fs-h5", "H5 · selected project name", 500), ("fs-h6", "H6 · ( group ) labels, tags", 400), ("fs-meta", "Meta · org, place, years, fields", 400)):
         rows.append('<div class="row"><span class="muted">%s · %s</span><span style="font-size:var(--%s);font-weight:%d;line-height:1.25%s">%s</span></div>'
-                    % (k, E(tok.get(k, "")), k, w, ";color:var(--muted);font-family:var(--font-sans);letter-spacing:0.02em" if k == "fs-h6" else "", use))
+                    % (k, E(tok.get(k, "")), k, w, ";color:var(--muted);font-family:var(--font-sans);letter-spacing:0.02em" if k in ("fs-h6", "fs-meta") else "", use))
     rows.append('<div class="row"><span class="muted">w-medium</span><span style="font-weight:var(--w-medium)">Documentation section heading</span></div>')
     rows.append('<div class="row"><span class="muted">lh-tight · %s</span><span>Titles, lists</span></div>' % E(tok.get("lh-tight", "")))
     rows.append('<div class="row"><span class="muted">lh-body · %s</span><span>Reading text</span></div></section>' % E(tok.get("lh-body", "")))

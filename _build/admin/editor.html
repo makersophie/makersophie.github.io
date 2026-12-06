@@ -49,6 +49,10 @@ textarea.big { min-height: 120px; }
 .blk:hover .tag-label { display: block; }
 .items { display: grid; gap: var(--s4); align-items: start; }
 .items.cropped .it img { aspect-ratio: var(--ar); width: 100%; max-height: none; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.it .cap { display: block; width: 100%; margin-top: 6px; border: 0; border-bottom: 1px dashed transparent; background: transparent; padding: 2px 0; font-family: var(--font-sans, sans-serif); font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+.it .cap:hover { border-bottom-color: #c9d6ff; }
+.it .cap:focus { outline: none; border-bottom-color: var(--admin); color: var(--ink); }
+.it .cap::placeholder { color: #c3c3c3; }
 .it.panning { outline: 2px solid var(--admin); outline-offset: 2px; cursor: move; }
 .it.panning img { cursor: move; touch-action: none; }
 .it.panning .acts { display: flex; }
@@ -60,8 +64,8 @@ textarea.big { min-height: 120px; }
 .items.detail { width: 62%; margin: 0 auto; }
 .it { position: relative; margin: 0; min-height: 60px; }
 .it img { display: block; width: 100%; height: auto; max-height: 85vh; object-fit: contain; }
-.it .badge { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,.6); color: #fff; border-radius: 4px; padding: 2px 6px; }
-.it .acts { position: absolute; right: 8px; bottom: 8px; display: none; gap: 4px; }
+.it .badge { position: absolute; left: 8px; bottom: 40px; background: rgba(0,0,0,.6); color: #fff; border-radius: 4px; padding: 2px 6px; }
+.it .acts { position: absolute; right: 8px; bottom: 40px; display: none; gap: 4px; }
 .it:hover .acts { display: flex; }
 .it .name { position: absolute; left: 8px; top: 8px; background: rgba(255,255,255,.85); border-radius: 4px; padding: 2px 6px; color: #555; display: none; }
 .it:hover .name { display: block; }
@@ -281,7 +285,8 @@ function mediaBlock(b, i) {
     return `<figure class="it${pan ? ' panning' : ''}" ${pan ? '' : 'draggable="true"'} data-b="${i}" data-j="${j}">
       <img src="${thumb(it)}" alt="" loading="lazy" draggable="false" style="${it.pos ? '--pos:' + it.pos : ''}">${badge(it) ? `<span class="badge ui">${badge(it)}</span>` : ''}
       ${pan ? '<span class="pan-hint ui">拖動圖片調整要露出的位置</span>' : `<span class="name ui">${esc(it.name)}</span>`}
-      <span class="acts ui">${acts}</span></figure>`;
+      <span class="acts ui">${acts}</span>
+      <input class="cap ui" data-cap="${i}" data-j="${j}" draggable="false" placeholder="${S.lang === 'zh' ? '中文圖說（可留白，留白就顯示英文）' : 'Caption (optional)'}" value="${esc((it.caption || {})[S.lang] || '')}"></figure>`;
   }).join('');
   const slotN = L === 'half' ? Math.max(0, 2 - b.items.length) : (b.items.length ? 0 : 1);
   const slots = Array.from({ length: slotN }, () => `<div class="slot ui">把圖片拖到這裡</div>`).join('');
@@ -295,6 +300,12 @@ function renderTray() {
 }
 
 // ---------- editing ----------
+document.addEventListener('input', e => {
+  const t = e.target; if (!t.matches || !t.matches('input.cap') || !S.data) return;
+  const it = blockAt(t.dataset.cap).items[+t.dataset.j];
+  it.caption = Object.assign({}, it.caption, { [S.lang]: t.value });
+  dirty();
+});
 document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); doSave(); } });
 const blockAt = i => i === 'hero' ? (S.data.hero = S.data.hero || { type: 'media', layout: 'full', items: [] }) : S.data.blocks[+i];
 document.addEventListener('click', e => {
@@ -350,6 +361,7 @@ document.addEventListener('pointerdown', e => {
 
 // ---------- drag & drop ----------
 document.addEventListener('dragstart', e => {
+  if (e.target.closest && e.target.closest('input')) { e.preventDefault(); return; }
   const blk = e.target.closest && e.target.closest('[data-blockdrag]');
   const fig = e.target.closest && e.target.closest('.it[draggable]'), t = e.target.closest && e.target.closest('.tray .t');
   if (blk && (blk.classList.contains('grip') || blk.classList.contains('text'))) { S.drag = { from: 'block', b: +blk.dataset.blockdrag }; document.body.classList.add('moving-block'); }
