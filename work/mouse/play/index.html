@@ -45,6 +45,9 @@
   .play { position: relative; }
   .play.on, .play.on .stage { cursor: none; }
   .play.on a, .play.on button { cursor: pointer; }
+  /* the row under the scene is plain page: normal arrow, no drawn hand */
+  .play.on .controls, .play.on .controls a { cursor: default; }
+  .play.on.plain .hand { display: none; }
   .hand { position: absolute; left: 0; top: 0; width: 88px; height: 88px; pointer-events: none; z-index: 3;
           transform: translate(-50%, -50%); transition: transform 80ms var(--ease); display: none; }
   .play.on.inside .hand { display: block; }
@@ -185,6 +188,8 @@
   [ICON.knock, ICON.clap, HIT.knock, HIT.clap].forEach(function (u) { new Image().src = u; });
   function onWall(e) { var r = stage.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
   function follow(e) {
+    var plain = !!(e.target.closest && e.target.closest('.controls, a, button'));
+    play_.classList.toggle('plain', plain);
     var r = play_.getBoundingClientRect();
     hand.style.left = (e.clientX - r.left) + 'px'; hand.style.top = (e.clientY - r.top) + 'px';
     var t = onWall(e) ? 'knock' : 'clap';
@@ -215,7 +220,7 @@
     manual = true; setTimeout(function () { manual = false; }, tool === 'knock' ? 350 : 250);   // counts as a sound
   }
   play_.addEventListener('click', function (e) {
-    if (!started || e.target.closest('button, a')) return;
+    if (!started || e.target.closest('button, a, .controls')) return;
     follow(e); act();
   });
   document.addEventListener('keydown', function (e) {
