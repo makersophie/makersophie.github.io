@@ -476,5 +476,33 @@
     ]
    }
   ]
+ },
+ "industrious": {
+  "sections": [
+   {
+    "i": 0,
+    "heading": "Great spaces, no connection"
+   },
+   {
+    "i": 1,
+    "heading": "Nine conversations"
+   },
+   {
+    "i": 2,
+    "heading": "Three findings"
+   },
+   {
+    "i": 3,
+    "heading": "Three directions"
+   },
+   {
+    "i": 4,
+    "heading": "What I learned"
+   }
+  ],
+  "images": [],
+  "hero": {
+   "crop": "16/9"
+  }
  }
 }
