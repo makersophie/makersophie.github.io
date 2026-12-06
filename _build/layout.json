@@ -223,5 +223,52 @@
     ]
    }
   ]
+ },
+ "tms-app": {
+  "sections": [
+   {
+    "i": 0,
+    "heading": "From paper to real time"
+   },
+   {
+    "i": 1,
+    "heading": "Designing for the moment of use"
+   },
+   {
+    "i": 2,
+    "heading": "Structure before screens"
+   },
+   {
+    "i": 3,
+    "heading": "Three core flows"
+   },
+   {
+    "i": 4,
+    "heading": "What I learned"
+   }
+  ],
+  "images": [
+   {
+    "after": 3,
+    "heading": "Structure before screens",
+    "nums": [
+     2
+    ]
+   },
+   {
+    "after": 4,
+    "heading": "Three core flows",
+    "nums": [
+     3
+    ]
+   },
+   {
+    "after": 5,
+    "heading": "What I learned",
+    "nums": [
+     4
+    ]
+   }
+  ]
  }
 }
