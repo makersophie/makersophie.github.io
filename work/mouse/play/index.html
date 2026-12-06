@@ -37,8 +37,10 @@
   .embed .gate, .embed .meter { display: none !important; }
   .embed .controls { flex-wrap: nowrap; }
   .embed .controls #status { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
-  .embed .controls .hint { flex: none; }
-  .embed .play { padding: 40px 48px 12px; }   /* the margin around the scene is the clapping zone */
+  .controls .project { display: none; }
+  .embed .controls .project { display: inline; flex: none; color: var(--ink); font-size: var(--fs-m); }
+  .embed .play { padding: 96px 96px 12px; }   /* the margin around the scene is the clapping zone */
+  @media (max-width: 700px) { .embed .play { padding: 32px 32px 8px; } }
   /* the hand follows you: on the wall it knocks (white fist), around the scene it claps (black hands) */
   .play { position: relative; }
   .play.on, .play.on .stage { cursor: none; }
@@ -48,7 +50,7 @@
   .play.on.inside .hand { display: block; }
   .hand img { width: 100%; height: 100%; display: block; }
   .hand.hit { transform: translate(-50%, -50%) scale(.9); }
-  .hint { font-size: var(--fs-s); color: var(--muted); }
+
   .ring { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 2px solid #fff; border-radius: 50%;
           pointer-events: none; animation: ring 420ms var(--ease) forwards; }
   @keyframes ring { to { transform: scale(5); opacity: 0; } }
@@ -70,7 +72,7 @@
   <div class="controls">
     <span id="status">Loading photos…</span>
     <span class="meter" aria-hidden="true"><i id="lvl"></i><b id="thr"></b></span>
-    <span class="hint">On the wall: knock · Around it: clap · Space bar: clap</span>
+    <a class="project" id="projectLink" href="../" target="_top">Kitchen Mice →</a>
   </div>
   <a class="back" href="../">← Kitchen Mice</a>
 </main>
@@ -246,6 +248,7 @@
     });
   }
   requestAnimationFrame(tick);
+  if (/[?&]lang=zh/.test(location.search)) { var pl = document.getElementById('projectLink'); pl.href = '../../../zh/work/mouse/'; pl.textContent = 'Kitchen Mice →'; }
   if (document.documentElement.classList.contains('embed') && window.parent !== window) {
     var tell = function () { window.parent.postMessage({ kitchenMiceHeight: document.querySelector('.play').offsetHeight }, '*'); };
     window.addEventListener('resize', tell); window.addEventListener('load', tell); tell();

@@ -421,10 +421,9 @@ def write_pages(projects, lang):
     center = f'<p class="intro">{E(T(CONTENT["site"], "intro", lang))}</p>'
     if (ROOT / "work" / "mouse" / "play" / "index.html").exists():
         r = "../" if lang == "zh" else ""
-        cap = ("安靜下來，牠們就會出來" if lang == "zh" else "Stay quiet and they come out")
-        center += (f'<figure class="mice"><iframe src="{r}work/mouse/play/?embed&amp;v={int((ROOT / "work" / "mouse" / "play" / "index.html").stat().st_mtime)}" title="The Kitchen Mice" allow="microphone" '
-                   f'loading="lazy"></iframe><figcaption><a href="work/mouse/">Kitchen Mice</a> '
-                   f'<span class="muted">{cap}</span></figcaption></figure>'
+        v = int((ROOT / "work" / "mouse" / "play" / "index.html").stat().st_mtime)
+        center += (f'<figure class="mice"><iframe src="{r}work/mouse/play/?embed{"&amp;lang=zh" if lang == "zh" else ""}&amp;v={v}" '
+                   f'title="The Kitchen Mice" loading="lazy"></iframe></figure>'
                    '<script>addEventListener("message",function(e){var h=e.data&&e.data.kitchenMiceHeight;'
                    'if(h)document.querySelector(".mice iframe").style.height=h+"px";});</script>')
     feed = [f for f in CONTENT["projects"] if f.get("type") in FEED_TYPES]
