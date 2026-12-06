@@ -52,6 +52,15 @@ def doc_for(p, lang):
     return parts[0]
 
 
+def kind_of(p):
+    """Left index and View all share one grouping: the interaction type."""
+    return p.get("interaction") if p.get("interaction") in INTERACTIONS else "Other"
+
+
+def kind_name(k, lang):
+    return (INTERACTION_ZH.get(k, "其他") if lang == "zh" else k)
+
+
 def room_name(room, lang):
     return ROOM_ZH.get(room, room) if lang == "zh" else room
 
@@ -197,8 +206,8 @@ def page(title, body_class, center, right, path, lang="en", current=None, projec
     other = up + ("" if lang == "zh" else "zh/") + ("" if body_class == "sg" else path)
     u = UI[lang]
     nav_groups = []
-    for room in ROOMS:
-        rows = [p for p in projects if p["room"] == room]
+    for room in INTERACTIONS + ["Other"]:
+        rows = [p for p in projects if kind_of(p) == room]
         if not rows:
             continue
         links = []
@@ -206,7 +215,7 @@ def page(title, body_class, center, right, path, lang="en", current=None, projec
             cur = ' aria-current="page"' if p["slug"] == current else ""
             tag = ' <span class="tag">(%s)</span>' % E(TAG_ZH.get(p["tag"], p["tag"]) if lang == "zh" else p["tag"].lower()) if p.get("tag") else ""
             links.append('<li><a href="%swork/%s/"%s>%s%s</a></li>' % (home, p["slug"], cur, E(T(p, "title", lang)), tag))
-        nav_groups.append('<p class="group">( %s )</p><ul>%s</ul>' % (E(room_name(room, lang)), "".join(links)))
+        nav_groups.append('<p class="group">( %s )</p><ul>%s</ul>' % (E(kind_name(room, lang)), "".join(links)))
     index = f'<a class="viewall" href="{home}all/">{u["viewall"]}</a>' + "".join(nav_groups)
     return f"""<!doctype html>
 <html lang="{u['html']}"><head>
@@ -448,7 +457,7 @@ def write_pages(projects, lang):
         img = '<img src="%s%s" alt="" loading="lazy">' % (up, p["cover"]) if p.get("cover") else '<span class="ph"></span>'
         kind = p.get("interaction") or ""
         tag = ""  # type tag on the photo removed; the filter buttons above the grid do the job
-        meta = room_name(p.get("room", ""), lang) + (", %s" % p["year"] if p.get("year") else "")
+        meta = kind_name(kind_of(p), lang) + (", %s" % p["year"] if p.get("year") else "")
         cards.append('<a class="card" data-type="%s" href="../work/%s/"><span class="thumb">%s%s</span><span>%s</span><span class="muted">%s</span></a>'
                      % (E(kind), p["slug"], img, tag, E(T(p, "title", lang)), E(meta)))
     cards = "".join(cards)
@@ -498,7 +507,8 @@ def build():
     for p in projects:
         if p.get("status") == "To Do" and not p.get("tag"):
             p["tag"] = "WIP"
-    projects.sort(key=lambda p: (ROOMS.index(p["room"]) if p["room"] in ROOMS else 99, p.get("order") or 999))
+    order = INTERACTIONS + ["Other"]
+    projects.sort(key=lambda p: (order.index(kind_of(p)), p.get("order") or 999))
     for p in projects:
         p["cover"], p["trailer"], p["items"] = collect_media(p)
 
