@@ -166,6 +166,14 @@
   };
   var UIT = ZH ? { boot: '照片載入中…', loading: '大家醒來了…', shh: '噓…', listen: '安靜一下…', egg: '汪！（狗狗才不怕吵）' }
                : { boot: 'Loading photos…', loading: 'Everyone is waking up…', shh: 'Shh…', listen: 'Stay quiet…', egg: 'Woof! (The dog doesn’t mind noise.)' };
+  // lines come from Notion via lines.json; the ones above are only a fallback
+  fetch(ROOT + 'lines.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+    rows.forEach(function (r) {
+      var g = function (k) { return (ZH ? r[k + '_zh'] : r[k]) || ''; };
+      if (r.key === 'dog') { if (g('out')) UIT.egg = g('out'); return; }
+      CAST[r.key] = { n: r.name, out: g('out'), loop: g('loop'), rewind: g('rewind'), 'in': g('in') };
+    });
+  }).catch(function () {});
   function label() {
     var c = who && CAST[who], t;
     if (state === 'boot') t = UIT.boot;

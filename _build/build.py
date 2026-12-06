@@ -515,6 +515,12 @@ def build():
     for lang in LANGS:
         write_pages(projects, lang)
 
+    # Kitchen Mice lines, edited in Notion ("Kitchen Mice lines"), read by /work/mouse/play/
+    if CONTENT.get("mice_lines"):
+        out = ROOT / "media" / "mouse" / "play" / "lines.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(CONTENT["mice_lines"], ensure_ascii=False, indent=1), encoding="utf-8")
+
     # style guide: rendered straight from the tokens in style.css so it can never drift
     css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
     tok = dict(re.findall(r"--([\w-]+):\s*([^;]+);", css.split("}")[0]))

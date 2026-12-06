@@ -1,0 +1,98 @@
+[
+ {
+  "name": "Taro",
+  "key": "taro",
+  "out": "tiptoes out…",
+  "loop": "“Finally, my armchair.”",
+  "rewind": "“Nope, nope.”",
+  "in": "“Too loud. I’m going home.”",
+  "out_zh": "躡手躡腳地走出來…",
+  "loop_zh": "「終於，我的扶手椅。」",
+  "rewind_zh": "「不行不行。」",
+  "in_zh": "「好吵，我回家了。」"
+ },
+ {
+  "name": "Tequila",
+  "key": "tequila",
+  "out": "dashes out…",
+  "loop": "“Just passing through.”",
+  "rewind": "“Spotted!”",
+  "in": "“Bye!”",
+  "out_zh": "一溜煙衝出來…",
+  "loop_zh": "「我只是路過。」",
+  "rewind_zh": "「啊，被發現了！」",
+  "in_zh": "「掰！」"
+ },
+ {
+  "name": "Jerry",
+  "key": "jerry",
+  "out": "smells bread…",
+  "loop": "“Bread! Is that for me?”",
+  "rewind": "“Wait, not yet.”",
+  "in": "“I’m taking this with me.”",
+  "out_zh": "聞到麵包的味道…",
+  "loop_zh": "「麵包！是給我的嗎？」",
+  "rewind_zh": "「等等，先不要。」",
+  "in_zh": "「這塊我帶走囉。」"
+ },
+ {
+  "name": "Sam & Ham",
+  "key": "sam_and_ham",
+  "out": "head out together…",
+  "loop": "“Shh, we’re napping.”",
+  "rewind": "“Run, Ham!”",
+  "in": "“Home is quieter.”",
+  "out_zh": "兩個一起出門…",
+  "loop_zh": "「噓，我們在午睡。」",
+  "rewind_zh": "「快跑，Ham！」",
+  "in_zh": "「回家睡比較安靜。」"
+ },
+ {
+  "name": "Shrek",
+  "key": "shrek",
+  "out": "peeks out slowly…",
+  "loop": "“This wall is mine.”",
+  "rewind": "“Hmph. Fine.”",
+  "in": "“Don’t bother me.”",
+  "out_zh": "慢慢探出頭…",
+  "loop_zh": "「這面牆是我的。」",
+  "rewind_zh": "「哼，算了。」",
+  "in_zh": "「不准吵我。」"
+ },
+ {
+  "name": "Gus Gus",
+  "key": "gusgus",
+  "out": "peeks from the hole…",
+  "loop": "“…is it safe now?”",
+  "rewind": "“I knew it.”",
+  "in": "“Maybe next time.”",
+  "out_zh": "從洞口偷看…",
+  "loop_zh": "「…現在安全嗎？」",
+  "rewind_zh": "「我就知道。」",
+  "in_zh": "「下次再說。」"
+ },
+ {
+  "name": "Marshmallow",
+  "key": "marshmallow",
+  "out": "rolls out softly…",
+  "loop": "“Best seat in the kitchen.”",
+  "rewind": "“You scared me!”",
+  "in": "“Squishing away.”",
+  "out_zh": "輕輕地滾出來…",
+  "loop_zh": "「廚房最好的位子。」",
+  "rewind_zh": "「嚇死我了！」",
+  "in_zh": "「軟軟地逃走。」"
+ },
+ {
+  "name": "Dog",
+  "key": "dog",
+  "out": "Woof! (The dog doesn’t mind noise.)",
+  "loop": "",
+  "rewind": "",
+  "in": "",
+  "out_zh": "汪！（狗狗才不怕吵）",
+  "loop_zh": "",
+  "rewind_zh": "",
+  "in_zh": ""
+ }
+]
