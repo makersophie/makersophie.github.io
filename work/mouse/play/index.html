@@ -29,15 +29,13 @@
   .back { display: inline-block; margin-top: var(--s5); }
   /* hover tools: knock the wall / clap your hands */
   .stage.on { cursor: none; }
-  .stage:not(.on) .hand, .stage:not(.on) .tools { display: none; }
+  .stage:not(.on) .hand { display: none; }
   .tools button { cursor: pointer; }
-  .tools { position: absolute; top: var(--s3); right: var(--s3); display: flex; gap: var(--s2); opacity: 0;
-           transition: opacity var(--dur-s) var(--ease); }
-  .stage:hover .tools, .stage.touch .tools { opacity: 1; }
-  /* hand drawings are white lines, so the buttons sit dark on the wall */
-  .tools button { font: inherit; font-size: var(--fs-s); background: rgba(20,20,20,.45); color: #fff; border: 1px solid transparent;
-                  padding: var(--s1) var(--s3); cursor: pointer; }
-  .tools button[aria-pressed="true"] { border-color: #fff; background: rgba(20,20,20,.7); }
+  .tools { display: flex; gap: var(--s2); }
+  /* hand drawings are white lines, so the buttons use the wall colour */
+  .controls .tools button { font: inherit; font-size: var(--fs-s); background: #3b3d27; color: #fff; border: 0;
+                  padding: var(--s1) var(--s3); cursor: pointer; opacity: .5; transition: opacity var(--dur-s) var(--ease); }
+  .controls .tools button[aria-pressed="true"], .controls .tools button:hover { opacity: 1; }
   .hand { position: absolute; left: 0; top: 0; width: 88px; height: 88px; pointer-events: none;
           transform: translate(-50%, -50%); transition: transform 80ms var(--ease); opacity: 0; }
   .hand img { width: 100%; height: 100%; display: block; }
@@ -59,10 +57,6 @@
   <p class="lede">Stay quiet and the mice come out. Knock on the wall, clap, or talk, and they run home.</p>
   <div class="stage">
     <canvas id="c" width="960" height="640" aria-label="Stop-motion scene: a mouse hole in a green wall"></canvas>
-    <div class="tools" id="tools">
-      <button type="button" data-tool="knock" aria-pressed="true"><img src="../../../media/mouse/play/hands/knock-ready.webp" alt="">Knock the wall</button>
-      <button type="button" data-tool="clap" aria-pressed="false"><img src="../../../media/mouse/play/hands/clap-open.webp" alt="">Clap</button>
-    </div>
     <div class="hand" id="hand"><img id="handImg" src="../../../media/mouse/play/hands/knock-ready.webp" alt=""></div>
     <div class="gate" id="gate">
       <button id="micBtn" type="button">Start with microphone</button>
@@ -73,7 +67,10 @@
   <div class="controls">
     <span id="status">Loading photos…</span>
     <span class="meter" aria-hidden="true"><i id="lvl"></i><b id="thr"></b></span>
-    <span>Click the scene to knock or clap · space bar claps</span>
+    <div class="tools" id="tools">
+      <button type="button" data-tool="knock" aria-pressed="true"><img src="../../../media/mouse/play/hands/knock-ready.webp" alt="">Knock the wall</button>
+      <button type="button" data-tool="clap" aria-pressed="false"><img src="../../../media/mouse/play/hands/clap-open.webp" alt="">Clap</button>
+    </div>
   </div>
   <a class="back" href="../">← Kitchen Mice</a>
 </main>
