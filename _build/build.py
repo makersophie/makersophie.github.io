@@ -154,6 +154,9 @@ def collect_media(p):
             dst = out / "cover.webp"
             img_out(f, dst, 1000, done(f, dst))
             cover = f"media/{p['slug']}/cover.webp" + ver(dst)
+            big = out / "cover-l.webp"  # large version for the home page's selected projects
+            img_out(f, big, 1800, done(f, big))
+            p["cover_l"] = f"media/{p['slug']}/cover-l.webp" + ver(big)
             continue
         layout = tag if tag in ("half", "detail") else "full"
         if ext == "webloc":
@@ -555,6 +558,24 @@ def write_pages(projects, lang):
                    f'title="The Kitchen Mice" loading="lazy"></iframe></figure>'
                    '<script>addEventListener("message",function(e){var h=e.data&&e.data.kitchenMiceHeight;'
                    'if(h)document.querySelector(".mice iframe").style.height=h+"px";});</script>')
+    # selected projects: Tier = Feature in Notion, in Notion's Order
+    sel = sorted((p for p in projects if p.get("tier") == "Feature"), key=lambda p: p.get("order") or 999)
+    if sel:
+        r = "../" if lang == "zh" else ""
+        rows = []
+        for p in sel:
+            fields = [FIELD_ZH.get(f, f) for f in p.get("field") or []] if lang == "zh" else (p.get("field") or [])
+            meta = " · ".join(x for x in [str(p["year"]) if p.get("year") else "", kind_name(kind_of(p), lang),
+                                          ("、" if lang == "zh" else ", ").join(fields)] if x)
+            img = p.get("cover_l") or p.get("cover")
+            rows.append('<a class="sel" href="work/%s/"><h2>%s</h2>%s%s<p class="muted meta">%s</p>%s</a>' % (
+                p["slug"], E(T(p, "title", lang)),
+                '<p class="desc">%s</p>' % E(T(p, "oneliner", lang)) if T(p, "oneliner", lang) else "",
+                '<img src="%s%s" alt="" loading="lazy">' % (r, img) if img else "",
+                E(meta),
+                '<p class="muted">%s</p>' % E(T(p, "context", lang)) if T(p, "context", lang) else ""))
+        center += ('<section class="selected"><p class="group">( %s )</p>%s<a class="next" href="all/">%s</a></section>'
+                   % ("精選作品" if lang == "zh" else "Selected Projects", "".join(rows), u["seeall"]))
     feed = [f for f in CONTENT["projects"] if f.get("type") in FEED_TYPES]
     feed.sort(key=lambda f: f.get("date") or "", reverse=True)
     lis = []
