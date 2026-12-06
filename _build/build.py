@@ -697,6 +697,10 @@ def build():
     rows = ['<section><h2>Typography</h2>']
     for k, use in (("fs-l", "Titles, subtitles, intro, next"), ("fs-m", "Body, index, wall label, documentation"), ("fs-s", "Tags, meta, captions")):
         rows.append('<div class="row"><span class="muted">%s · %s</span><span style="font-size:var(--%s)">%s</span></div>' % (k, E(tok.get(k, "")), k, use))
+    for k, use, w in (("fs-h1", "H1 · project page title", 400), ("fs-h2", "H2 · section title", 400), ("fs-h3", "H3 · subtitle, intro, next", 400),
+                      ("fs-h4", "H4 · documentation heading", 500), ("fs-h5", "H5 · CV role, selected name", 500), ("fs-h6", "H6 · labels, year, small info", 400)):
+        rows.append('<div class="row"><span class="muted">%s · %s</span><span style="font-size:var(--%s);font-weight:%d;line-height:1.25%s">%s</span></div>'
+                    % (k, E(tok.get(k, "")), k, w, ";color:var(--muted)" if k == "fs-h6" else "", use))
     rows.append('<div class="row"><span class="muted">w-medium</span><span style="font-weight:var(--w-medium)">Documentation section heading</span></div>')
     rows.append('<div class="row"><span class="muted">lh-tight · %s</span><span>Titles, lists</span></div>' % E(tok.get("lh-tight", "")))
     rows.append('<div class="row"><span class="muted">lh-body · %s</span><span>Reading text</span></div></section>' % E(tok.get("lh-body", "")))

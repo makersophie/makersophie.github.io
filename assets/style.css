@@ -11,14 +11,21 @@
   --fs-s: 14px;   /* tags, meta, captions */
   --fs-m: 16px;   /* body, index, wall label, documentation */
   --fs-l: 22px;   /* titles, subtitles, intro, next */
+  /* Heading scale: one ink colour, hierarchy from size and weight; only H6 is pencil */
+  --fs-h1: 36px;  /* project page title */
+  --fs-h2: 28px;  /* section titles (Selected Projects) */
+  --fs-h3: 22px;  /* subtitles, home intro, next */
+  --fs-h4: 18px;  /* documentation section headings, medium */
+  --fs-h5: 16px;  /* CV roles, selected project names, medium */
+  --fs-h6: 14px;  /* group labels, year, small info, pencil */
   --lh-tight: 1.3;
   --lh-body: 1.6;
 
   /* Color */
-  --ink: #141414;
-  --muted: #8a8a8a;
-  --line: #e6e6e6;
-  --bg: #ffffff;
+  --ink: #1C1B19;     /* ink */
+  --muted: #77736B;   /* pencil */
+  --line: #E7E5E0;
+  --bg: #FBFAF7;      /* cotton white */
 
   /* Spacing scale */
   --s1: 4px;
@@ -245,4 +252,17 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
   .m.detail { width: 100%; }
   .pair { gap: var(--s3); }
   .intro { margin-top: var(--s5); }
+}
+
+/* ---------- heading scale (design system, 2026-12) ---------- */
+.project h1 { font-size: var(--fs-h1); line-height: 1.15; }
+.project h1 .sub { font-size: var(--fs-h3); line-height: 1.35; color: var(--ink); display: inline-block; margin-top: var(--s2); }
+.doc h3 { font-size: var(--fs-h4); line-height: 1.4; font-weight: var(--w-medium); }
+.selected > .group { font-size: var(--fs-h2); line-height: 1.2; color: var(--ink); }
+.sel h2 { font-size: var(--fs-h5); line-height: 1.5; font-weight: var(--w-medium); }
+.feed li { font-weight: var(--w-medium); }
+.feed li .muted { font-weight: var(--w-regular); }
+.group, .viewall, .muted { font-size: var(--fs-h6); }
+@media (max-width: 900px) {
+  .project h1 { font-size: 28px; }
 }
