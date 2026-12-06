@@ -51,7 +51,7 @@
   .play.on a, .play.on button { cursor: pointer; }
   /* the row under the scene is plain page: normal arrow, no drawn hand */
   .play.on .controls, .play.on .controls a, .play.on.plain, .play.on.plain .stage { cursor: default; }
-  .play.on.plain .hand { display: none; }
+  .play.on.inside.plain .hand { display: none; }
   .hand { position: absolute; left: 0; top: 0; width: 88px; height: 88px; pointer-events: none; z-index: 3;
           transform: translate(-50%, -50%); transition: transform 80ms var(--ease); display: none; }
   .play.on.inside .hand { display: block; }
