@@ -145,11 +145,35 @@
     if (!ok.length) return null;
     return ok[Math.floor(Math.random() * ok.length)];
   }
+  // Each mouse has a name and its own lines: coming out, settled, startled mid-way, going home
+  var ZH = /[?&]lang=zh/.test(location.search);
+  var CAST = ZH ? {
+    taro:        { n: 'Taro',        out: '躡手躡腳地走出來…', loop: '「終於，我的扶手椅。」', rewind: '「不行不行。」', 'in': '「好吵，我回家了。」' },
+    tequila:     { n: 'Tequila',     out: '一溜煙衝出來…', loop: '「我只是路過。」', rewind: '「啊，被發現了！」', 'in': '「掰！」' },
+    jerry:       { n: 'Jerry',       out: '聞到麵包的味道…', loop: '「麵包！是給我的嗎？」', rewind: '「等等，先不要。」', 'in': '「這塊我帶走囉。」' },
+    sam_and_ham: { n: 'Sam & Ham',   out: '兩個一起出門…', loop: '「噓，我們在午睡。」', rewind: '「快跑，Ham！」', 'in': '「回家睡比較安靜。」' },
+    shrek:       { n: 'Shrek',       out: '慢慢探出頭…', loop: '「這面牆是我的。」', rewind: '「哼，算了。」', 'in': '「不准吵我。」' },
+    gusgus:      { n: 'Gus Gus',     out: '從洞口偷看…', loop: '「…現在安全嗎？」', rewind: '「我就知道。」', 'in': '「下次再說。」' },
+    marshmallow: { n: 'Marshmallow', out: '輕輕地滾出來…', loop: '「廚房最好的位子。」', rewind: '「嚇死我了！」', 'in': '「軟軟地逃走。」' }
+  } : {
+    taro:        { n: 'Taro',        out: 'tiptoes out…', loop: '“Finally, my armchair.”', rewind: '“Nope, nope.”', 'in': '“Too loud. I’m going home.”' },
+    tequila:     { n: 'Tequila',     out: 'dashes out…', loop: '“Just passing through.”', rewind: '“Spotted!”', 'in': '“Bye!”' },
+    jerry:       { n: 'Jerry',       out: 'smells bread…', loop: '“Bread! Is that for me?”', rewind: '“Wait, not yet.”', 'in': '“I’m taking this with me.”' },
+    sam_and_ham: { n: 'Sam & Ham',   out: 'head out together…', loop: '“Shh, we’re napping.”', rewind: '“Run, Ham!”', 'in': '“Home is quieter.”' },
+    shrek:       { n: 'Shrek',       out: 'peeks out slowly…', loop: '“This wall is mine.”', rewind: '“Hmph. Fine.”', 'in': '“Don’t bother me.”' },
+    gusgus:      { n: 'Gus Gus',     out: 'peeks from the hole…', loop: '“…is it safe now?”', rewind: '“I knew it.”', 'in': '“Maybe next time.”' },
+    marshmallow: { n: 'Marshmallow', out: 'rolls out softly…', loop: '“Best seat in the kitchen.”', rewind: '“You scared me!”', 'in': '“Squishing away.”' }
+  };
+  var UIT = ZH ? { boot: '照片載入中…', loading: '大家醒來了…', shh: '噓…', listen: '安靜一下…', egg: '汪！（狗狗才不怕吵）' }
+               : { boot: 'Loading photos…', loading: 'Everyone is waking up…', shh: 'Shh…', listen: 'Stay quiet…', egg: 'Woof! (The dog doesn’t mind noise.)' };
   function label() {
-    var t = { boot: 'Loading photos…', loading: 'Waking the mice up…', base: coolFor > 0 ? 'Shh…' : 'Listening. Stay quiet…',
-              out: 'Someone is coming out', rewind: 'Startled!', loop: 'A mouse is out. Make a sound to send it home',
-              'in': 'Running home', egg: 'Oh no, the dog' }[state];
-    statusEl.textContent = t || '';
+    var c = who && CAST[who], t;
+    if (state === 'boot') t = UIT.boot;
+    else if (state === 'loading') t = UIT.loading;
+    else if (state === 'base') t = coolFor > 0 ? UIT.shh : UIT.listen;
+    else if (state === 'egg') t = UIT.egg;
+    else if (c) t = c.n + (state === 'out' ? ' ' : (ZH ? '：' : ': ')) + c[state];
+    if (statusEl.textContent !== t) statusEl.textContent = t || '';
   }
   function step(dt) {
     hear();
@@ -240,7 +264,7 @@
     if (started) return; started = true;
     document.getElementById('gate').hidden = true;
     play_.classList.add('on');
-    statusEl.textContent = 'Waking the mice up…';
+    statusEl.textContent = UIT.loading;
     var go = function () { gotManifest.then(loadRest).then(function () { play('loading', CFG.loadFps, 1, 'loading'); }); };
     if (withMic && navigator.mediaDevices) startMic().then(go, function () { statusEl.textContent = 'No microphone, so knock or clap instead'; go(); });
     else go();
