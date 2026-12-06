@@ -34,9 +34,10 @@
   .tools { position: absolute; top: var(--s3); right: var(--s3); display: flex; gap: var(--s2); opacity: 0;
            transition: opacity var(--dur-s) var(--ease); }
   .stage:hover .tools, .stage.touch .tools { opacity: 1; }
-  .tools button { font: inherit; font-size: var(--fs-s); background: rgba(255,255,255,.9); color: var(--ink); border: 0;
+  /* hand drawings are white lines, so the buttons sit dark on the wall */
+  .tools button { font: inherit; font-size: var(--fs-s); background: rgba(20,20,20,.45); color: #fff; border: 1px solid transparent;
                   padding: var(--s1) var(--s3); cursor: pointer; }
-  .tools button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .tools button[aria-pressed="true"] { border-color: #fff; background: rgba(20,20,20,.7); }
   .hand { position: absolute; left: 0; top: 0; width: 88px; height: 88px; pointer-events: none;
           transform: translate(-50%, -50%); transition: transform 80ms var(--ease); opacity: 0; }
   .hand img { width: 100%; height: 100%; display: block; }
@@ -181,7 +182,7 @@
   var stage = document.querySelector('.stage'), hand = document.getElementById('hand'), tool = 'knock', ac2;
   var H = '../../../media/mouse/play/hands/', handImg = document.getElementById('handImg');
   var ICON = { knock: H + 'knock-ready.webp', clap: H + 'clap-open.webp' };
-  var HIT = { knock: H + 'knock-hit.webp', clap: H + 'clap-hit-text.webp' };
+  var HIT = { knock: H + 'knock-hit.webp', clap: H + 'clap-hit.webp' };
   [ICON.knock, ICON.clap, HIT.knock, HIT.clap].forEach(function (u) { new Image().src = u; });
   document.querySelectorAll('#tools button').forEach(function (b) {
     b.addEventListener('click', function (e) {
