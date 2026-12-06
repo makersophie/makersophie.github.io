@@ -37,26 +37,18 @@
   .embed .gate, .embed .meter { display: none !important; }
   .embed .controls { flex-wrap: nowrap; }
   .embed .controls #status { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
-  .embed .controls .tools { flex: none; }
-  /* hover tools: knock the wall / clap your hands */
-  .stage.on { cursor: none; }
-  .stage:not(.on) .hand { display: none; }
-  .tools button { cursor: pointer; }
-  .tools { display: flex; gap: var(--s2); }
-  /* hand drawings are white lines, so the buttons use the wall colour */
-  .controls .tools button { font: inherit; font-size: var(--fs-s); background: #3b3d27; color: #fff; border: 0;
-                  padding: var(--s1) var(--s3); cursor: pointer; opacity: .5; transition: opacity var(--dur-s) var(--ease); }
-  .controls .tools button[aria-pressed="true"], .controls .tools button:hover { opacity: 1; }
-  .hand { position: absolute; left: 0; top: 0; width: 88px; height: 88px; pointer-events: none;
-          transform: translate(-50%, -50%); transition: transform 80ms var(--ease); opacity: 0; }
+  .embed .controls .hint { flex: none; }
+  .embed .play { padding: 40px 48px 12px; }   /* the margin around the scene is the clapping zone */
+  /* the hand follows you: on the wall it knocks (white fist), around the scene it claps (black hands) */
+  .play { position: relative; }
+  .play.on, .play.on .stage { cursor: none; }
+  .play.on a, .play.on button { cursor: pointer; }
+  .hand { position: absolute; left: 0; top: 0; width: 88px; height: 88px; pointer-events: none; z-index: 3;
+          transform: translate(-50%, -50%); transition: transform 80ms var(--ease); display: none; }
+  .play.on.inside .hand { display: block; }
   .hand img { width: 100%; height: 100%; display: block; }
-  .tools button img { width: 22px; height: 22px; vertical-align: -6px; margin-right: 4px; }
-  .stamp { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; pointer-events: none;
-           animation: stamp 600ms var(--ease) forwards; }
-  @keyframes stamp { 0% { transform: scale(.4) rotate(-8deg); opacity: 0; } 20% { transform: scale(1.05) rotate(4deg); opacity: 1; }
-                     70% { opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 0; } }
-  .stage:hover .hand { opacity: 1; }
   .hand.hit { transform: translate(-50%, -50%) scale(.9); }
+  .hint { font-size: var(--fs-s); color: var(--muted); }
   .ring { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 2px solid #fff; border-radius: 50%;
           pointer-events: none; animation: ring 420ms var(--ease) forwards; }
   @keyframes ring { to { transform: scale(5); opacity: 0; } }
@@ -64,11 +56,11 @@
 </head><body class="playpage">
 <header class="top"><a href="../../../">Index</a><a href="../../../about/">About</a><span><a class="lang" href="../../../zh/work/mouse/">中文</a><a href="mailto:ylee32@sva.edu">Email</a></span></header>
 <main class="play">
+  <div class="hand" id="hand"><img id="handImg" src="../../../media/mouse/play/hands/knock-ready.webp" alt=""></div>
   <h1>The Kitchen Mice, online</h1>
   <p class="lede">Stay quiet and the mice come out. Knock on the wall, clap, or talk, and they run home.</p>
   <div class="stage">
     <canvas id="c" width="960" height="640" aria-label="Stop-motion scene: a mouse hole in a green wall"></canvas>
-    <div class="hand" id="hand"><img id="handImg" src="../../../media/mouse/play/hands/knock-ready.webp" alt=""></div>
     <div class="gate" id="gate">
       <button id="micBtn" type="button">Start with microphone</button>
       <button id="noMicBtn" type="button">Play without microphone</button>
@@ -78,10 +70,7 @@
   <div class="controls">
     <span id="status">Loading photos…</span>
     <span class="meter" aria-hidden="true"><i id="lvl"></i><b id="thr"></b></span>
-    <div class="tools" id="tools">
-      <button type="button" data-tool="knock" aria-pressed="true"><img src="../../../media/mouse/play/hands/knock-ready.webp" alt="">Knock the wall</button>
-      <button type="button" data-tool="clap" aria-pressed="false"><img src="../../../media/mouse/play/hands/clap-open.webp" alt="">Clap</button>
-    </div>
+    <span class="hint">On the wall: knock · Around it: clap · Space bar: clap</span>
   </div>
   <a class="back" href="../">← Kitchen Mice</a>
 </main>
@@ -186,22 +175,22 @@
   var prev = 0;
   function tick(t) { var dt = prev ? Math.min(0.1, (t - prev) / 1000) : 0; prev = t; if (state !== 'boot') step(dt); requestAnimationFrame(tick); }
 
-  // ---------- hover tools: knock the wall, clap ----------
-  var stage = document.querySelector('.stage'), hand = document.getElementById('hand'), tool = 'knock', ac2;
+  // ---------- the hand: knock on the wall, clap around it ----------
+  var play_ = document.querySelector('.play'), stage = document.querySelector('.stage'), hand = document.getElementById('hand'), tool = 'knock', ac2;
   var H = '../../../media/mouse/play/hands/', handImg = document.getElementById('handImg');
-  var ICON = { knock: H + 'knock-ready.webp', clap: H + 'clap-open.webp' };
-  var HIT = { knock: H + 'knock-hit.webp', clap: H + 'clap-hit.webp' };
+  var ICON = { knock: H + 'knock-ready.webp', clap: H + 'clap-open-black.webp' };
+  var HIT = { knock: H + 'knock-hit.webp', clap: H + 'clap-hit-black.webp' };
   [ICON.knock, ICON.clap, HIT.knock, HIT.clap].forEach(function (u) { new Image().src = u; });
-  document.querySelectorAll('#tools button').forEach(function (b) {
-    b.addEventListener('click', function (e) {
-      e.stopPropagation(); tool = b.dataset.tool; handImg.src = ICON[tool];
-      document.querySelectorAll('#tools button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-    });
-  });
-  stage.addEventListener('pointermove', function (e) {
-    var r = stage.getBoundingClientRect(); hand.style.left = (e.clientX - r.left) + 'px'; hand.style.top = (e.clientY - r.top) + 'px';
-  });
-  stage.addEventListener('touchstart', function () { stage.classList.add('touch'); }, { passive: true });
+  function onWall(e) { var r = stage.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
+  function follow(e) {
+    var r = play_.getBoundingClientRect();
+    hand.style.left = (e.clientX - r.left) + 'px'; hand.style.top = (e.clientY - r.top) + 'px';
+    var t = onWall(e) ? 'knock' : 'clap';
+    if (t !== tool && !hand.classList.contains('hit')) { tool = t; handImg.src = ICON[t]; }
+  }
+  play_.addEventListener('pointermove', follow);
+  play_.addEventListener('pointerenter', function () { play_.classList.add('inside'); });
+  play_.addEventListener('pointerleave', function () { play_.classList.remove('inside'); });
   function sfx(kind) {  // synthesized, so there are no sound files to load
     try {
       ac2 = ac2 || new (window.AudioContext || window.webkitAudioContext)();
@@ -216,26 +205,26 @@
       });
     } catch (e) {}
   }
-  function act(x, y) {
+  function act() {
     sfx(tool);
     var t = tool;
     handImg.src = HIT[t]; hand.classList.add('hit');
     setTimeout(function () { hand.classList.remove('hit'); handImg.src = ICON[tool]; }, t === 'knock' ? 320 : 380);
     manual = true; setTimeout(function () { manual = false; }, tool === 'knock' ? 350 : 250);   // counts as a sound
   }
-  stage.addEventListener('click', function (e) {
-    if (!started || e.target.closest('button')) return;
-    var r = stage.getBoundingClientRect(); act(e.clientX - r.left, e.clientY - r.top);
+  play_.addEventListener('click', function (e) {
+    if (!started || e.target.closest('button, a')) return;
+    follow(e); act();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.code === 'Space' && started) { e.preventDefault(); var r = stage.getBoundingClientRect(); var t = tool; tool = 'clap'; act(r.width / 2, r.height / 2); tool = t; }
+    if (e.code === 'Space' && started) { e.preventDefault(); var t = tool; tool = 'clap'; sfx('clap'); manual = true; setTimeout(function () { manual = false; }, 250); tool = t; }
   });
 
   var started = false;
   function begin(withMic) {
     if (started) return; started = true;
     document.getElementById('gate').hidden = true;
-    stage.classList.add('on');
+    play_.classList.add('on');
     statusEl.textContent = 'Waking the mice up…';
     var go = function () { gotManifest.then(loadRest).then(function () { play('loading', CFG.loadFps, 1, 'loading'); }); };
     if (withMic && navigator.mediaDevices) startMic().then(go, function () { statusEl.textContent = 'No microphone, so knock or clap instead'; go(); });
