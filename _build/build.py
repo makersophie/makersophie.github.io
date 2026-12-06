@@ -423,7 +423,7 @@ def write_pages(projects, lang):
     for p in projects:
         img = '<img src="%s%s" alt="" loading="lazy">' % (up, p["cover"]) if p.get("cover") else '<span class="ph"></span>'
         kind = p.get("interaction") or ""
-        tag = '<span class="type">%s</span>' % E(INTERACTION_ZH.get(kind, kind) if lang == "zh" else kind) if kind else ""
+        tag = ""  # type tag on the photo removed; the filter buttons above the grid do the job
         meta = room_name(p.get("room", ""), lang) + (", %s" % p["year"] if p.get("year") else "")
         cards.append('<a class="card" data-type="%s" href="../work/%s/"><span class="thumb">%s%s</span><span>%s</span><span class="muted">%s</span></a>'
                      % (E(kind), p["slug"], img, tag, E(T(p, "title", lang)), E(meta)))
