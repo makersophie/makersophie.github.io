@@ -16,7 +16,7 @@
   --fs-h2: 28px;  /* section titles (Selected Projects) */
   --fs-h3: 22px;  /* subtitles, home intro, next */
   --fs-h4: 18px;  /* documentation section headings, medium */
-  --fs-h5: 16px;  /* CV roles, selected project names, medium */
+  --fs-h5: 16px;  /* selected project names, medium */
   --fs-h6: 14px;  /* group labels, year, small info, pencil */
   --lh-tight: 1.3;
   --lh-body: 1.6;
@@ -260,8 +260,6 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
 .doc h3 { font-size: var(--fs-h4); line-height: 1.4; font-weight: var(--w-medium); }
 .selected > .group { font-size: var(--fs-h2); line-height: 1.2; color: var(--ink); }
 .sel h2 { font-size: var(--fs-h5); line-height: 1.5; font-weight: var(--w-medium); }
-.feed li { font-weight: var(--w-medium); }
-.feed li .muted { font-weight: var(--w-regular); }
 .group, .viewall, .muted { font-size: var(--fs-h6); }
 @media (max-width: 900px) {
   .project h1 { font-size: 28px; }
