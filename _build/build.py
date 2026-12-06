@@ -587,12 +587,13 @@ def write_pages(projects, lang):
             pic = '<img src="%s%s" alt="" loading="lazy">' % (r, img) if img else ""
             if pic and p.get("hover"):
                 pic += '<video src="%s%s" muted loop playsinline preload="none"></video>' % (r, p["hover"])
-            rows.append('<a class="sel" href="work/%s/">%s<h2>%s</h2>%s<p class="muted meta">%s</p>%s</a>' % (
-                p["slug"], '<span class="pic">%s</span>' % pic if pic else "", E(T(p, "title", lang)),
+            rows.append('<a class="sel" href="work/%s/"><h2>%s</h2>%s%s<p class="muted meta">%s</p>%s</a>' % (
+                p["slug"], E(T(p, "title", lang)),
                 '<p class="desc">%s</p>' % E(T(p, "oneliner", lang)) if T(p, "oneliner", lang) else "",
+                '<span class="pic">%s</span>' % pic if pic else "",
                 E(meta),
                 '<p class="muted">%s</p>' % E(T(p, "context", lang)) if T(p, "context", lang) else ""))
-        center += ('<section class="selected"><p class="group">( %s )</p><div class="sels">%s</div><a class="next" href="all/">%s</a></section>'
+        center += ('<section class="selected"><p class="group">( %s )</p>%s<a class="next" href="all/">%s</a></section>'
                    % ("精選作品" if lang == "zh" else "Selected Projects", "".join(rows), u["seeall"]))
         center += HOVER_JS
     feed = [f for f in CONTENT["projects"] if f.get("type") in FEED_TYPES]
