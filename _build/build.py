@@ -277,17 +277,36 @@ def page(title, body_class, center, right, path, lang="en", current=None, projec
 """
 
 
+CROP_RE = re.compile(r"^\d{1,2}/\d{1,2}$")
+POS_RE = re.compile(r"^\d{1,3}(?:\.\d+)?% \d{1,3}(?:\.\d+)?%$")
+
+
+def crop_attr(it):
+    """Fill mode chosen in the admin: crop to a ratio (e.g. 4/3) instead of the photo's own shape."""
+    c = it.get("crop") or ""
+    return (" crop", f' style="--ar:{c}"') if CROP_RE.match(c) else ("", "")
+
+
 def media_html(items, up):
     out, i = [], 0
     while i < len(items):
         it = items[i]
+        cls, sty = crop_attr(it)
         if it["layout"] == "half" and i + 1 < len(items) and items[i + 1]["layout"] == "half":
-            out.append(f'<div class="pair">{one(it, up)}{one(items[i + 1], up)}</div>')
+            out.append(f'<div class="pair{cls}"{sty}>{one(it, up)}{one(items[i + 1], up)}</div>')
             i += 2
             continue
-        out.append(f'<div class="m {it["layout"]}">{one(it, up)}</div>')
+        out.append(f'<div class="m {it["layout"]}{cls}"{sty}>{one(it, up)}</div>')
         i += 1
     return "\n".join(out)
+
+
+def apply_look(sel, e):
+    """Copy an admin entry's crop ratio and per-image positions onto the media items."""
+    pos = e.get("pos") or []
+    for k, it in enumerate(sel):
+        it["crop"] = e.get("crop")
+        it["pos"] = pos[k] if k < len(pos) and POS_RE.match(pos[k] or "") else None
 
 
 MARK_RE = re.compile(r"^\[\s*(\d+(?:\s*[,，、]\s*\d+)*)\s*\]$")
@@ -354,6 +373,7 @@ def story(doc, items, up, placement=None, order=None):
         for e in placement:
             k = heads.index(e["heading"]) + 1 if e.get("heading") in heads else min(e.get("after", 0), len(secs))
             sel = [by_num[n] for n in e.get("nums", []) if n in by_num]
+            apply_look(sel, e)
             used.update(it["num"] for it in sel)
             slots.setdefault(k, []).extend(sel)
         rest = [it for it in items if it["num"] not in used]
@@ -414,10 +434,11 @@ def story(doc, items, up, placement=None, order=None):
 
 
 def one(it, up):
+    pos = f' style="--pos:{it["pos"]}"' if it.get("pos") else ""
     if it["kind"] == "image":
-        return f'<img src="{up}{it["src"]}" alt="" loading="lazy">'
+        return f'<img src="{up}{it["src"]}" alt="" loading="lazy"{pos}>'
     if it["kind"] == "video":
-        return f'<video src="{up}{it["src"]}" autoplay muted loop playsinline preload="metadata"></video>'
+        return f'<video src="{up}{it["src"]}"{pos} autoplay muted loop playsinline preload="metadata"></video>'
     return yt(it["id"])
 
 
@@ -505,6 +526,9 @@ def write_pages(projects, lang):
             center.append('<div class="m full hero">%s</div>' % yt(p["trailer"]))
         elif rest:
             first = units(rest)[0]
+            lay0 = LAYOUT.get(p["slug"])
+            if isinstance(lay0, dict) and lay0.get("hero"):
+                apply_look(first, lay0["hero"])
             center.append(media_html(first, up).replace('class="m ', 'class="m hero ', 1))
             rest = rest[len(first):]
         lay = LAYOUT.get(p["slug"])

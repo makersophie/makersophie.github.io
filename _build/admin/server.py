@@ -128,7 +128,19 @@ def units(items):
 
 
 def mblock(unit):
-    return {"type": "media", "layout": unit[0]["layout"], "items": [{k: v for k, v in it.items() if k not in ("layout", "num")} for it in unit]}
+    b = {"type": "media", "layout": unit[0]["layout"], "items": [{k: v for k, v in it.items() if k not in ("layout", "num", "crop")} for it in unit]}
+    if unit[0].get("crop"):
+        b["crop"] = unit[0]["crop"]
+    return b
+
+
+def look(sel, e):
+    pos = e.get("pos") or []
+    for k, it in enumerate(sel):
+        if e.get("crop"):
+            it["crop"] = e["crop"]
+        if k < len(pos) and pos[k]:
+            it["pos"] = pos[k]
 
 
 def clean_text(lines):
@@ -177,6 +189,13 @@ def parse(slug):
     lay = load_layout().get(slug)
     if isinstance(lay, list):  # older format: image placements only
         lay = {"images": lay}
+    if hero and lay and lay.get("hero"):
+        h = lay["hero"]
+        if h.get("crop"):
+            hero["crop"] = h["crop"]
+        for k, it in enumerate(hero["items"]):
+            if k < len(h.get("pos") or []) and h["pos"][k]:
+                it["pos"] = h["pos"][k]
     order = section_order((lay or {}).get("sections"), [heading(x) for x in secs])
     secs = [secs[i] for i in order]
     if len(zsecs) == len(order):
@@ -191,6 +210,7 @@ def parse(slug):
         for e in lay.get("images", []):
             k = heads.index(e["heading"]) + 1 if e.get("heading") in heads else min(e.get("after", 0), len(secs))
             sel = [by_num[n] for n in e.get("nums", []) if n in by_num]
+            look(sel, e)
             used.update(it["num"] for it in sel)
             if sel:
                 slots.setdefault(k, []).append(sel)
@@ -286,6 +306,21 @@ def free_name(d, name):
     while cand.exists():
         cand = d / f"{stem}-{n}{ext}"; n += 1
     return cand
+
+
+CROP_RE = re.compile(r"^\d{1,2}/\d{1,2}$")
+POS_RE = re.compile(r"^\d{1,3}(?:\.\d+)?% \d{1,3}(?:\.\d+)?%$")
+
+
+def look_of(b):
+    """Crop ratio and per-image focus point of a block, as stored in layout.json."""
+    out = {}
+    if CROP_RE.match(b.get("crop") or ""):
+        out["crop"] = b["crop"]
+        pos = [it.get("pos") if POS_RE.match(it.get("pos") or "") else None for it in b.get("items", [])]
+        if any(pos):
+            out["pos"] = pos
+    return out
 
 
 def save_project(slug, data):
@@ -385,11 +420,15 @@ def save_project(slug, data):
         if b["type"] == "text":
             k += 1
         elif b.get("items"):
-            entries.append({"after": k, "heading": heads[k - 1] if k else None,
-                            "nums": list(range(n, n + len(b["items"])))})
+            e = {"after": k, "heading": heads[k - 1] if k else None, "nums": list(range(n, n + len(b["items"])))}
+            e.update(look_of(b))
+            entries.append(e)
             n += len(b["items"])
     sections = [{"i": b.get("i"), "heading": heading(b.get("en", ""))} for b in blocks if b["type"] == "text"]
-    save_layout(slug, {"sections": sections, "images": entries})
+    out = {"sections": sections, "images": entries}
+    if hero and hero.get("items") and look_of(hero):
+        out["hero"] = look_of(hero)
+    save_layout(slug, out)
     return build()
 
 

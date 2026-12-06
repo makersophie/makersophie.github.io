@@ -47,10 +47,18 @@ textarea.big { min-height: 120px; }
 .tool:hover { border-color: #aaa; }
 .tag-label { position: absolute; top: -22px; left: 0; color: var(--admin); display: none; pointer-events: none; }
 .blk:hover .tag-label { display: block; }
-.items { display: grid; gap: var(--s4); }
+.items { display: grid; gap: var(--s4); align-items: start; }
+.items.cropped .it img { aspect-ratio: var(--ar); width: 100%; max-height: none; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.it.panning { outline: 2px solid var(--admin); outline-offset: 2px; cursor: move; }
+.it.panning img { cursor: move; touch-action: none; }
+.it.panning .acts { display: flex; }
+.blk:has(.panning) .tools { display: none !important; }
+.pan-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,.6); color: #fff; border-radius: 6px; padding: 6px 10px; pointer-events: none; }
+.blk .tools { flex-wrap: wrap; justify-content: flex-end; max-width: 440px; }
+.tools .sep { width: 8px; }
 .items.half { grid-template-columns: 1fr 1fr; }
 .items.detail { width: 62%; margin: 0 auto; }
-.it { position: relative; margin: 0; background: #f2f2f2; min-height: 60px; }
+.it { position: relative; margin: 0; min-height: 60px; }
 .it img { display: block; width: 100%; height: auto; max-height: 85vh; object-fit: contain; }
 .it .badge { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,.6); color: #fff; border-radius: 4px; padding: 2px 6px; }
 .it .acts { position: absolute; right: 8px; bottom: 8px; display: none; gap: 4px; }
@@ -132,7 +140,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const KINDS = ['Physical', 'Spatial', 'Screen', 'Service'];
 const KIND_ZH = { Physical: '實體', Spatial: '空間', Screen: '螢幕', Service: '服務', Other: '其他' };
 const FIELD_ZH = { 'Space Design': '空間設計', 'Research': '研究', 'Physical Computing': '物理運算', 'Creative works': '創作', 'UX design': '使用者經驗設計', 'Spatial Interaction': '空間互動', 'Service Design': '服務設計' };
-let S = { slug: null, lang: 'en', projects: [], data: null, dirty: false, drag: null };
+let S = { pan: null, slug: null, lang: 'en', projects: [], data: null, dirty: false, drag: null };
 
 async function api(path, body) {
   const r = await fetch(path, body === undefined ? {} : { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });
@@ -180,7 +188,7 @@ async function loadNav() {
 $('#nav').addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) go(a.dataset.go); });
 async function go(slug, force) {
   if (S.dirty && !force && !confirm('有未儲存的變更，確定要離開這頁嗎？')) return;
-  S.slug = slug; dirty(false); location.hash = slug; status('載入中…');
+  S.slug = slug; S.pan = null; dirty(false); location.hash = slug; status('載入中…');
   try { S.data = await api('/api/project/' + slug); render(); loadNav(); status(''); }
   catch (e) { status(e.message, true); }
 }
@@ -225,14 +233,22 @@ function mediaBlock(b, i) {
   const L = b.layout || 'full';
   const lay = (i === 'hero' ? [['full', '滿版'], ['detail', '特寫']] : [['full', '滿版'], ['half', '兩張並排'], ['detail', '置中特寫']])
     .map(([k, n]) => `<button class="tool ${L === k ? 'on' : ''}" data-act="layout" data-l="${k}" data-b="${i}">${n}</button>`).join('');
-  const move = i === 'hero' ? '' : `<span style="width:8px"></span><span class="tool grip" draggable="true" data-blockdrag="${i}" title="拖動整個區塊">⠿ 拖動</span><button class="tool" data-act="up" data-b="${i}" title="往上移">↑</button><button class="tool" data-act="down" data-b="${i}" title="往下移">↓</button><button class="tool" data-act="del" data-b="${i}">刪除</button>`;
-  const items = b.items.map((it, j) => `<figure class="it" draggable="true" data-b="${i}" data-j="${j}">
-      <img src="${thumb(it)}" alt="" loading="lazy" draggable="false">${badge(it) ? `<span class="badge ui">${badge(it)}</span>` : ''}
-      <span class="name ui">${esc(it.name)}</span>
-      <span class="acts ui"><button class="tool" data-act="setcover" data-b="${i}" data-j="${j}">設為封面</button><button class="tool" data-act="rm" data-b="${i}" data-j="${j}">移除</button></span></figure>`).join('');
+  const RATIOS = [['3/2', '3:2'], ['4/3', '4:3'], ['1/1', '1:1'], ['4/5', '4:5'], ['16/9', '16:9']];
+  const fill = `<span class="sep"></span><button class="tool ${b.crop ? 'on' : ''}" data-act="crop" data-b="${i}" title="裁切成同一個比例，填滿框">填滿</button>` +
+    (b.crop ? RATIOS.map(([r, n]) => `<button class="tool ${b.crop === r ? 'on' : ''}" data-act="ratio" data-r="${r}" data-b="${i}">${n}</button>`).join('') : '');
+  const move = i === 'hero' ? '' : `<span class="sep"></span><span class="tool grip" draggable="true" data-blockdrag="${i}" title="拖動整個區塊">⠿ 拖動</span><button class="tool" data-act="up" data-b="${i}" title="往上移">↑</button><button class="tool" data-act="down" data-b="${i}" title="往下移">↓</button><button class="tool" data-act="del" data-b="${i}">刪除</button>`;
+  const items = b.items.map((it, j) => {
+    const pan = S.pan && String(S.pan.b) === String(i) && S.pan.j === j;
+    const acts = pan ? `<button class="tool on" data-act="pandone">完成</button><button class="tool" data-act="panreset" data-b="${i}" data-j="${j}">置中</button>`
+      : `${b.crop ? `<button class="tool" data-act="pan" data-b="${i}" data-j="${j}">調整位置</button>` : ''}<button class="tool" data-act="setcover" data-b="${i}" data-j="${j}">設為封面</button><button class="tool" data-act="rm" data-b="${i}" data-j="${j}">移除</button>`;
+    return `<figure class="it${pan ? ' panning' : ''}" ${pan ? '' : 'draggable="true"'} data-b="${i}" data-j="${j}">
+      <img src="${thumb(it)}" alt="" loading="lazy" draggable="false" style="${it.pos ? '--pos:' + it.pos : ''}">${badge(it) ? `<span class="badge ui">${badge(it)}</span>` : ''}
+      ${pan ? '<span class="pan-hint ui">拖動圖片調整要露出的位置</span>' : `<span class="name ui">${esc(it.name)}</span>`}
+      <span class="acts ui">${acts}</span></figure>`;
+  }).join('');
   const slotN = L === 'half' ? Math.max(0, 2 - b.items.length) : (b.items.length ? 0 : 1);
   const slots = Array.from({ length: slotN }, () => `<div class="slot ui">把圖片拖到這裡</div>`).join('');
-  return `<div class="blk" data-b="${i}" data-drop="block"><span class="tag-label ui">${i === 'hero' ? '主圖' : '圖片'}</span><div class="tools ui">${lay}${move}</div><div class="items ${L}">${items}${slots}</div></div>`;
+  return `<div class="blk" data-b="${i}" data-drop="block"><span class="tag-label ui">${i === 'hero' ? '主圖' : '圖片'}</span><div class="tools ui">${lay}${fill}${move}</div><div class="items ${L}${b.crop ? ' cropped' : ''}" style="${b.crop ? '--ar:' + b.crop : ''}">${items}${slots}</div></div>`;
 }
 function renderTray() {
   const groups = S.data.tray || [];
@@ -247,6 +263,7 @@ const blockAt = i => i === 'hero' ? (S.data.hero = S.data.hero || { type: 'media
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || !S.data) return;
   const act = b.dataset.act, bl = S.data.blocks, i = b.dataset.b;
+  if (['up', 'down', 'del', 'addmedia', 'rm'].includes(act)) S.pan = null;
   if (act === 'addmedia') bl.splice(+b.dataset.i, 0, { type: 'media', layout: 'full', items: [] });
   else if (act === 'up' && +i > 0) [bl[+i - 1], bl[+i]] = [bl[+i], bl[+i - 1]];
   else if (act === 'down' && +i < bl.length - 1) [bl[+i + 1], bl[+i]] = [bl[+i], bl[+i + 1]];
@@ -254,6 +271,11 @@ document.addEventListener('click', e => {
   else if (act === 'layout') blockAt(i).layout = b.dataset.l;
   else if (act === 'rm') backToTray(blockAt(i).items.splice(+b.dataset.j, 1)[0]);
   else if (act === 'setcover') S.data.cover = blockAt(i).items[+b.dataset.j];
+  else if (act === 'crop') { const blk = blockAt(i); if (blk.crop) delete blk.crop; else blk.crop = blk.layout === 'half' ? '4/5' : '3/2'; S.pan = null; }
+  else if (act === 'ratio') blockAt(i).crop = b.dataset.r;
+  else if (act === 'pan') S.pan = { b: i, j: +b.dataset.j };
+  else if (act === 'pandone') { S.pan = null; render(); return; }
+  else if (act === 'panreset') delete blockAt(i).items[+b.dataset.j].pos;
   else return;
   dirty(); render();
 });
@@ -263,6 +285,30 @@ function backToTray(it) {
   if (!g) { g = { dir: '未使用', items: [] }; S.data.tray.unshift(g); }
   g.items.unshift(it);
 }
+
+// ---------- focus point: drag inside a cropped image ----------
+document.addEventListener('pointerdown', e => {
+  const fig = e.target.closest && e.target.closest('.it.panning');
+  if (!fig || e.target.closest('.acts')) return;
+  e.preventDefault();
+  const img = fig.querySelector('img'), it = blockAt(fig.dataset.b).items[+fig.dataset.j];
+  let [x, y] = (it.pos || '50% 50%').split(' ').map(parseFloat);
+  const box = img.getBoundingClientRect();
+  // how far the photo overflows its frame, in px, sets the drag speed
+  const nw = img.naturalWidth || box.width, nh = img.naturalHeight || box.height;
+  const sc = Math.max(box.width / nw, box.height / nh);
+  const ox = Math.max(1, nw * sc - box.width), oy = Math.max(1, nh * sc - box.height);
+  const sx = e.clientX, sy = e.clientY, x0 = x, y0 = y;
+  img.setPointerCapture(e.pointerId);
+  const move = ev => {
+    x = Math.min(100, Math.max(0, x0 - (ev.clientX - sx) / ox * 100));
+    y = Math.min(100, Math.max(0, y0 - (ev.clientY - sy) / oy * 100));
+    it.pos = `${x.toFixed(1)}% ${y.toFixed(1)}%`;
+    img.style.setProperty('--pos', it.pos);
+  };
+  const up = () => { img.removeEventListener('pointermove', move); img.removeEventListener('pointerup', up); dirty(); };
+  img.addEventListener('pointermove', move); img.addEventListener('pointerup', up);
+});
 
 // ---------- drag & drop ----------
 document.addEventListener('dragstart', e => {
@@ -294,6 +340,7 @@ document.addEventListener('drop', async e => {
   if (!t) return;
   let items = [], src = null;
   const d = S.drag;
+  S.pan = null;
   if (d && d.from === 'block') {  // move a whole text or image block to a gap
     if (!t.classList.contains('ins')) return;
     const bl = S.data.blocks, to = +t.dataset.ins;
