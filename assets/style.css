@@ -199,6 +199,12 @@ html:lang(zh-Hant) { --font: "Newsreader", "Noto Serif TC", "PingFang TC", serif
 .feed.cv { margin-bottom: var(--s5); }
 .feed.cv li .muted + .muted { margin-top: 0; }
 
+/* ---------- homepage: the Kitchen Mice, playable ---------- */
+.mice { margin: var(--s5) auto 0; max-width: var(--measure); }
+.mice iframe { display: block; width: 100%; aspect-ratio: 3 / 2; height: auto; border: 0; }
+.mice figcaption { margin-top: var(--s2); text-align: center; }
+.mice figcaption .muted { margin-left: var(--s2); }
+
 /* ---------- tailored pages (/for/...) ---------- */
 .features { margin-top: var(--s6); display: grid; gap: var(--s6); }
 .feature { display: block; width: 100%; max-width: 520px; margin: 0 auto; } /* covers are 1000px wide: stays sharp on retina */

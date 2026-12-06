@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/style.css">
+<script>if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add('embed');</script>
 <style>
   .play { max-width: 960px; margin: 0 auto; padding: var(--s4) var(--margin) var(--s6); text-align: center; }
   .play h1 { font-size: var(--fs-l); line-height: var(--lh-tight); margin-bottom: var(--s1); }
@@ -27,6 +28,11 @@
   .meter b { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--muted); left: 0; }
   .controls button { color: var(--ink); user-select: none; -webkit-user-select: none; touch-action: none; }
   .back { display: inline-block; margin-top: var(--s5); }
+  /* embed mode: just the scene and its controls, for the homepage */
+  html.embed { scrollbar-gutter: auto; overflow: hidden; }
+  html.embed body { background: transparent; }
+  .embed .top, .embed .play h1, .embed .play .lede, .embed .back { display: none; }
+  .embed .play { max-width: none; padding: 0; }
   /* hover tools: knock the wall / clap your hands */
   .stage.on { cursor: none; }
   .stage:not(.on) .hand { display: none; }
@@ -225,23 +231,31 @@
     if (started) return; started = true;
     document.getElementById('gate').hidden = true;
     stage.classList.add('on');
-    var go = function () { ready.loading ? play('loading', CFG.loadFps, 1, 'loading') : toBase(); };
+    statusEl.textContent = 'Waking the mice up…';
+    var go = function () { gotManifest.then(loadRest).then(function () { play('loading', CFG.loadFps, 1, 'loading'); }); };
     if (withMic && navigator.mediaDevices) startMic().then(go, function () { statusEl.textContent = 'No microphone, so knock or clap instead'; go(); });
     else go();
   }
   document.getElementById('micBtn').addEventListener('click', function () { begin(true); });
   document.getElementById('noMicBtn').addEventListener('click', function () { begin(false); });
 
-  fetch(ROOT + 'manifest.json').then(function (r) { return r.json(); }).then(function (m) {
+  var gotManifest = fetch(ROOT + 'manifest.json').then(function (r) { return r.json(); }).then(function (m) {
     manifest = m;
-    return Promise.all([load('base', m.base), load('loading', m.loading)]);
-  }).then(function () {
-    draw(seqs.base[0]); statusEl.textContent = 'Ready';
-    // the rest loads in the background; a mouse is only picked once its photos are in
+    return load('base', m.base);
+  }).then(function () { draw(seqs.base[0]); statusEl.textContent = 'Ready'; });
+  // photos for the opening and the mice load only once the visitor presses start,
+  // so the homepage stays light; a mouse is only picked once its photos are in
+  function loadRest() {
     var rest = Object.keys(manifest).filter(function (k) { return k !== 'base' && k !== 'loading'; });
-    rest.reduce(function (p, k) { return p.then(function () { return load(k, manifest[k]); }); }, Promise.resolve());
-  });
+    return load('loading', manifest.loading).then(function () {
+      rest.reduce(function (p, k) { return p.then(function () { return load(k, manifest[k]); }); }, Promise.resolve());
+    });
+  }
   requestAnimationFrame(tick);
+  if (document.documentElement.classList.contains('embed') && window.parent !== window) {
+    var tell = function () { window.parent.postMessage({ kitchenMiceHeight: document.querySelector('.play').offsetHeight }, '*'); };
+    window.addEventListener('resize', tell); window.addEventListener('load', tell); tell();
+  }
 })();
 </script>
 </body></html>
