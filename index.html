@@ -27,54 +27,6 @@ document.querySelectorAll('.sel .pic video, .sk .pic video').forEach(function (v
     }); }, { threshold: 0.6 }).observe(a);
   }
 });
-</script><section class="roadmap"><p class="group">( Roadmap )</p><div class="rm-ctl"><button type="button" data-y="all" class="on">2025–2026</button><button type="button" data-y="2025">2025</button><button type="button" data-y="2026">2026</button></div><div class="rm-scroll"><div class="rm" data-y0="2025" data-n="24" data-today="23.161" data-lang="en"><div class="rm-lane rm-head"><span class="rm-lab"></span><div class="rm-track rm-months"></div></div><div class="rm-lane"><span class="rm-lab">Physical</span><div class="rm-track" style="--rows:1"><a class="rm-bar" href="work/voice-lamp/" data-s="10.000" data-e="12.000" data-row="0" data-t="Voice Lamp" data-d="Nov 2025 – Dec 2025" data-o="A reading lamp that reads medication labels aloud for older adults with low vision. One button, no screen.">Voice Lamp</a><a class="rm-bar" href="work/joogie/" data-s="20.677" data-e="23.065" data-row="0" data-t="Joogie - Robot" data-d="Sep 2026 – Dec 2026" data-o="A home robot that notices busy adults (between 40s-60s) resting too long after meals and invites them, with family, into a few minutes of movement.">Joogie - Robot</a></div></div><div class="rm-lane site"><span class="rm-lab">This site</span><div class="rm-track" style="--rows:1"><span class="rm-dot" tabindex="0" data-s="23.161" data-t="makersophie.github.io" data-d="Dec 2026 · 85 releases" data-o="Latest: Link cards and public-only pages; JuboDC shows the shipped screen only / Home: roadmap timeline, compact Selected rows; Experiment and Hackathon categories / Home: What I do as a bento collage with concrete skill lines; serif section titles"></span></div></div></div></div><div class="rm-tip" hidden></div></section><script>
-(function () {
-  var rm = document.querySelector('.rm'); if (!rm) return;
-  var y0 = +rm.dataset.y0, n = +rm.dataset.n, today = +rm.dataset.today, zh = rm.dataset.lang === 'zh';
-  var MON = zh ? ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'] : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var tip = document.querySelector('.rm-tip'), months = rm.querySelector('.rm-months');
-  function layout(a, b) {
-    var w = b - a, pct = function (x) { return (x - a) / w * 100; };
-    months.innerHTML = '';
-    for (var i = Math.ceil(a); i < b; i++) {
-      var s = document.createElement('span'), mo = ((i % 12) + 12) % 12;
-      s.style.left = pct(i) + '%'; s.textContent = w > 12 ? (mo === 0 ? MON[mo] + ' ' + (y0 + Math.floor(i / 12)) : (mo % 3 ? '' : MON[mo])) : MON[mo];
-      if (mo === 0) s.className = 'yr'; months.appendChild(s);
-    }
-    rm.querySelectorAll('.rm-bar').forEach(function (el) {
-      var s = Math.max(+el.dataset.s, a), e = Math.min(+el.dataset.e, b);
-      el.hidden = e <= a || s >= b;
-      el.style.left = pct(s) + '%'; el.style.width = Math.max(pct(e) - pct(s), 1.2) + '%'; el.style.top = (+el.dataset.row * 30) + 'px';
-    });
-    rm.querySelectorAll('.rm-dot').forEach(function (el) { var x = +el.dataset.s; el.hidden = x < a || x > b; el.style.left = pct(x) + '%'; });
-    rm.querySelectorAll('.rm-track').forEach(function (t) {
-      var l = t.querySelector('.rm-now') || t.appendChild(Object.assign(document.createElement('i'), { className: 'rm-now' }));
-      l.hidden = today < a || today > b; l.style.left = pct(today) + '%';
-    });
-  }
-  document.querySelectorAll('.rm-ctl button').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('.rm-ctl button').forEach(function (x) { x.classList.toggle('on', x === btn); });
-      var y = btn.dataset.y; if (y === 'all') layout(0, n); else { var k = (+y - y0) * 12; layout(k, k + 12); }
-      tip.hidden = true;
-    });
-  });
-  function show(el, ev) {
-    tip.innerHTML = '<b></b><span></span><p></p>';
-    tip.children[0].textContent = el.dataset.t; tip.children[1].textContent = el.dataset.d; tip.children[2].textContent = el.dataset.o || '';
-    tip.hidden = false;
-    var box = rm.closest('.roadmap').getBoundingClientRect(), r = el.getBoundingClientRect();
-    var x = Math.min(Math.max(r.left - box.left, 0), box.width - 280);
-    tip.style.left = x + 'px'; tip.style.top = (r.bottom - box.top + 8) + 'px';
-  }
-  rm.querySelectorAll('.rm-bar, .rm-dot').forEach(function (el) {
-    el.addEventListener('mouseenter', function (ev) { show(el, ev); });
-    el.addEventListener('focus', function (ev) { show(el, ev); });
-    el.addEventListener('mouseleave', function () { tip.hidden = true; });
-    el.addEventListener('blur', function () { tip.hidden = true; });
-  });
-  layout(0, n);
-})();
 </script></main>
 <aside class="right"><p class="group">( Currently )</p><ul class="feed cv"><li>MFA Interaction Design<span class="muted">School of Visual Arts, New York · 2025–2027</span></li><li>Studio Assistant<span class="muted">SVA MFA Interaction Design, New York · Present</span></li></ul><p class="group">( Experience )</p><ul class="feed cv"><li>Freelance UI/UX Designer<span class="muted">E-commerce clients · 2024–Present</span><span class="muted">Occasional projects · 6+ e-commerce websites</span></li><li>UX Designer<span class="muted">Jubo Health, Taipei · 2022–2023</span><span class="muted">Long-term care tool used by 3,500+ people</span></li><li>UI/UX Designer<span class="muted">3drens Inc., Taipei · 2022</span><span class="muted">0-to-1 driver app prototype in 3 months</span></li></ul><p class="group">( Education )</p><ul class="feed cv"><li>BA English Language and Literature<span class="muted">Soochow University, Taipei · 2019–2022</span></li></ul><p class="group">( Community )</p><ul class="feed cv"><li>Member<span class="muted">IxDA Taiwan · 2022–Present</span></li></ul></aside>
 </div>

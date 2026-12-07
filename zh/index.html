@@ -27,54 +27,6 @@ document.querySelectorAll('.sel .pic video, .sk .pic video').forEach(function (v
     }); }, { threshold: 0.6 }).observe(a);
   }
 });
-</script><section class="roadmap"><p class="group">( 路線圖 )</p><div class="rm-ctl"><button type="button" data-y="all" class="on">2025–2026</button><button type="button" data-y="2025">2025</button><button type="button" data-y="2026">2026</button></div><div class="rm-scroll"><div class="rm" data-y0="2025" data-n="24" data-today="23.161" data-lang="zh"><div class="rm-lane rm-head"><span class="rm-lab"></span><div class="rm-track rm-months"></div></div><div class="rm-lane"><span class="rm-lab">實體</span><div class="rm-track" style="--rows:1"><a class="rm-bar" href="../work/voice-lamp/" data-s="10.000" data-e="12.000" data-row="0" data-t="Voice Lamp" data-d="2025 年 11 月 – 12 月" data-o="一盞會把藥袋標籤念出來的檯燈，為低視力的長輩設計。一個按鈕，沒有螢幕。">Voice Lamp</a><a class="rm-bar" href="../work/joogie/" data-s="20.677" data-e="23.065" data-row="0" data-t="Joogie - Robot" data-d="2026 年 9 月 – 12 月" data-o="一台居家小機器人，會注意到忙碌的大人飯後躺太久，邀請他們和家人一起動幾分鐘。">Joogie - Robot</a></div></div><div class="rm-lane site"><span class="rm-lab">這個網站</span><div class="rm-track" style="--rows:1"><span class="rm-dot" tabindex="0" data-s="23.161" data-t="makersophie.github.io" data-d="2026 年 12 月 · 85 次更新" data-o="最新：Link cards and public-only pages; JuboDC shows the shipped screen only / Home: roadmap timeline, compact Selected rows; Experiment and Hackathon categories / Home: What I do as a bento collage with concrete skill lines; serif section titles"></span></div></div></div></div><div class="rm-tip" hidden></div></section><script>
-(function () {
-  var rm = document.querySelector('.rm'); if (!rm) return;
-  var y0 = +rm.dataset.y0, n = +rm.dataset.n, today = +rm.dataset.today, zh = rm.dataset.lang === 'zh';
-  var MON = zh ? ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'] : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var tip = document.querySelector('.rm-tip'), months = rm.querySelector('.rm-months');
-  function layout(a, b) {
-    var w = b - a, pct = function (x) { return (x - a) / w * 100; };
-    months.innerHTML = '';
-    for (var i = Math.ceil(a); i < b; i++) {
-      var s = document.createElement('span'), mo = ((i % 12) + 12) % 12;
-      s.style.left = pct(i) + '%'; s.textContent = w > 12 ? (mo === 0 ? MON[mo] + ' ' + (y0 + Math.floor(i / 12)) : (mo % 3 ? '' : MON[mo])) : MON[mo];
-      if (mo === 0) s.className = 'yr'; months.appendChild(s);
-    }
-    rm.querySelectorAll('.rm-bar').forEach(function (el) {
-      var s = Math.max(+el.dataset.s, a), e = Math.min(+el.dataset.e, b);
-      el.hidden = e <= a || s >= b;
-      el.style.left = pct(s) + '%'; el.style.width = Math.max(pct(e) - pct(s), 1.2) + '%'; el.style.top = (+el.dataset.row * 30) + 'px';
-    });
-    rm.querySelectorAll('.rm-dot').forEach(function (el) { var x = +el.dataset.s; el.hidden = x < a || x > b; el.style.left = pct(x) + '%'; });
-    rm.querySelectorAll('.rm-track').forEach(function (t) {
-      var l = t.querySelector('.rm-now') || t.appendChild(Object.assign(document.createElement('i'), { className: 'rm-now' }));
-      l.hidden = today < a || today > b; l.style.left = pct(today) + '%';
-    });
-  }
-  document.querySelectorAll('.rm-ctl button').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('.rm-ctl button').forEach(function (x) { x.classList.toggle('on', x === btn); });
-      var y = btn.dataset.y; if (y === 'all') layout(0, n); else { var k = (+y - y0) * 12; layout(k, k + 12); }
-      tip.hidden = true;
-    });
-  });
-  function show(el, ev) {
-    tip.innerHTML = '<b></b><span></span><p></p>';
-    tip.children[0].textContent = el.dataset.t; tip.children[1].textContent = el.dataset.d; tip.children[2].textContent = el.dataset.o || '';
-    tip.hidden = false;
-    var box = rm.closest('.roadmap').getBoundingClientRect(), r = el.getBoundingClientRect();
-    var x = Math.min(Math.max(r.left - box.left, 0), box.width - 280);
-    tip.style.left = x + 'px'; tip.style.top = (r.bottom - box.top + 8) + 'px';
-  }
-  rm.querySelectorAll('.rm-bar, .rm-dot').forEach(function (el) {
-    el.addEventListener('mouseenter', function (ev) { show(el, ev); });
-    el.addEventListener('focus', function (ev) { show(el, ev); });
-    el.addEventListener('mouseleave', function () { tip.hidden = true; });
-    el.addEventListener('blur', function () { tip.hidden = true; });
-  });
-  layout(0, n);
-})();
 </script></main>
 <aside class="right"><p class="group">( 現在 )</p><ul class="feed cv"><li>互動設計碩士<span class="muted">紐約視覺藝術學院（SVA）、紐約 · 2025–2027</span></li><li>工作室助理<span class="muted">SVA 互動設計碩士班、紐約 · 至今</span></li></ul><p class="group">( 經歷 )</p><ul class="feed cv"><li>自由接案 UI/UX 設計師<span class="muted">電商客戶 · 2024–至今</span><span class="muted">偶爾接案 · 6 個以上電商網站</span></li><li>UX 設計師<span class="muted">Jubo 智齡科技、台北 · 2022–2023</span><span class="muted">長照工具，使用者超過 3,500 人</span></li><li>UI/UX 設計師<span class="muted">3drens、台北 · 2022</span><span class="muted">三個月完成從零到一的司機 App 原型</span></li></ul><p class="group">( 學歷 )</p><ul class="feed cv"><li>英國語文學系學士<span class="muted">東吳大學、台北 · 2019–2022</span></li></ul><p class="group">( 社群 )</p><ul class="feed cv"><li>會員<span class="muted">IxDA Taiwan · 2022–至今</span></li></ul></aside>
 </div>

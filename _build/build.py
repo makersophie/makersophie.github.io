@@ -852,7 +852,9 @@ def write_pages(projects, lang):
         center += ('<section class="selected"><p class="group">( %s )</p>%s<a class="next" href="all/">%s</a></section>'
                    % ("精選作品" if lang == "zh" else "Selected Projects", "".join(rows), u["seeall"]))
         center += HOVER_JS
-    center += roadmap_html(projects, lang)
+    SHOW_ROADMAP = False  # hidden for now; set True to bring ( Roadmap ) back on the home page
+    if SHOW_ROADMAP:
+        center += roadmap_html(projects, lang)
     feed = [f for f in CONTENT["projects"] if f.get("type") in FEED_TYPES]
     feed.sort(key=lambda f: f.get("date") or "", reverse=True)
     lis = []
