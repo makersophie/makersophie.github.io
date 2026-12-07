@@ -876,7 +876,8 @@ def write_pages(projects, lang):
     # project cards under the mice: picture left; right: partner, headline (user + problem + benefit), role at the bottom.
     # Selected projects first (in the admin's order), then every other live project with a cover. The whole card is the link.
     seen = {p["slug"] for p in sel}
-    works = sel + sorted((p for p in projects if p["slug"] not in seen), key=lambda p: p.get("order") or 999)
+    HOME_ONLY_SELECTED = True  # home shows only the admin's Selected list; the rest stay in the index and View all
+    works = sel if HOME_ONLY_SELECTED else sel + sorted((p for p in projects if p["slug"] not in seen), key=lambda p: p.get("order") or 999)
     tiles = []
     for p in works:
         img = p.get("cover_l") or p.get("cover")
