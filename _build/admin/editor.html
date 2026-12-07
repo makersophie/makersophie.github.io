@@ -172,8 +172,8 @@ dialog input { display: block; width: 280px; margin: 4px 0 12px; padding: 6px; f
 <script>
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const KINDS = ['Physical', 'Spatial', 'Screen', 'Service'];
-const KIND_ZH = { Physical: '實體', Spatial: '空間', Screen: '螢幕', Service: '服務', Other: '其他' };
+const KINDS = ['Physical', 'Spatial', 'Screen', 'Service', 'Experiment', 'Hackathon'];
+const KIND_ZH = { Physical: '實體', Spatial: '空間', Screen: '螢幕', Service: '服務', Experiment: '實驗', Hackathon: '黑客松', Other: '其他' };
 const FIELD_ZH = { 'Space Design': '空間設計', 'Research': '研究', 'Physical Computing': '物理運算', 'Creative works': '創作', 'UX design': '使用者經驗設計', 'Spatial Interaction': '空間互動', 'Service Design': '服務設計' };
 const BOOT = Date.now();  // fresh thumbnail URLs per page load: file names are reused after renames
 let S = { pan: null, slug: null, lang: 'en', projects: [], data: null, dirty: false, drag: null };

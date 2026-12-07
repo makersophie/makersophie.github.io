@@ -493,8 +493,8 @@ def label(p, up, lang="en"):
     return '<div class="label">' + "".join(rows) + "</div>"
 
 
-INTERACTIONS = ["Physical", "Spatial", "Screen", "Service"]
-INTERACTION_ZH = {"Physical": "實體", "Spatial": "空間", "Screen": "螢幕", "Service": "服務"}
+INTERACTIONS = ["Physical", "Spatial", "Screen", "Service", "Experiment", "Hackathon"]
+INTERACTION_ZH = {"Physical": "實體", "Spatial": "空間", "Screen": "螢幕", "Service": "服務", "Experiment": "實驗", "Hackathon": "黑客松"}
 FILTER_JS = """<script>
 document.querySelectorAll('.filters button').forEach(function (b) {
   b.addEventListener('click', function () {
