@@ -247,7 +247,10 @@
    "oneliner_zh": "一個從零到一的物流 App，在大太陽和黑夜裡都能單手操作，一個月內設計並上線 MVP。",
    "role_zh": "UI/UX 設計實習生，與一位 PM、兩位工程師合作，2 個月。",
    "context_zh": "3drens，物流 SaaS，台北",
-   "link": "https://play.google.com/store/apps/details?id=com.threedrens.das"
+   "link": "https://play.google.com/store/apps/details?id=com.threedrens.das",
+   "more_links": "tms 司機 v2 | https://play.google.com/store/apps/details?id=com.threedrens.das.v2",
+   "link_note": "The MVP I designed; 3drens has since released a v2.",
+   "link_note_zh": "我設計的 MVP 版本；3drens 之後推出了 v2。"
   },
   {
    "title": "Social Impact Hackathon",

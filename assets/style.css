@@ -197,7 +197,9 @@ figcaption { font-family: var(--font-sans); font-size: var(--fs-meta); letter-sp
 @container (max-width: 603px) { .skills { padding: 0 12px; } }
 .skills > .group { text-align: left; margin-bottom: var(--s5); }
 /* project label: card linking to the live product (Notion "Link") */
-.linkcard { display: grid; grid-template-columns: 56px 1fr; gap: var(--s2); align-items: center; padding: 6px; margin: var(--s3) 0; border: 1px solid var(--line); text-decoration: none; transition: border-color var(--dur-s) var(--ease); }
+.links { margin: var(--s3) 0; }
+.links .muted { margin-top: var(--s1); }
+.linkcard { display: grid; grid-template-columns: 56px 1fr; gap: var(--s2); align-items: center; padding: 6px; margin: 0 0 var(--s1); border: 1px solid var(--line); text-decoration: none; transition: border-color var(--dur-s) var(--ease); }
 .linkcard:hover { border-color: var(--ink); color: var(--ink); }
 .linkcard img { width: 56px; height: 56px; object-fit: cover; background: var(--line); display: block; }
 .linkcard b { display: block; font-weight: var(--w-medium); line-height: 1.3; }

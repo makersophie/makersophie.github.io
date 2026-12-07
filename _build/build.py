@@ -488,16 +488,25 @@ def yt(i):
 def link_row(p, lang, up=""):
     """Notion "Link": a small card (thumbnail, name, store) to the live product, opened in a new tab.
     Thumbnail: 網站/00-link.* if there is one (set in the admin), else the project's cover."""
-    url = p.get("link") or ""
-    if not re.match(r"^https?://", url):
-        return ""
-    host = re.sub(r"^www\.", "", url.split("/")[2])
-    name = ("Google Play" if "play.google.com" in host else "App Store" if "apps.apple.com" in host else host)
+    links = [(T(p, "title", lang), p.get("link") or "")]
+    for line in (p.get("more_links") or "").splitlines():  # Notion "More links": Label | https://...
+        label, _, u = line.partition("|")
+        links.append((label.strip(), u.strip()))
     img = p.get("link_thumb") or p.get("cover")
     pic = '<img src="%s%s" alt="">' % (up, img) if img else ""
-    where = ("在 %s 查看 ↗" if lang == "zh" else "View on %s ↗") % name
-    return ('<a class="linkcard" href="%s" target="_blank" rel="noopener">%s<span><b>%s</b><span>%s</span></span></a>'
-            % (E(url), pic, E(T(p, "title", lang)), E(where)))
+    cards = []
+    for title, url in links:
+        if not re.match(r"^https?://", url):
+            continue
+        host = re.sub(r"^www\.", "", url.split("/")[2])
+        name = ("Google Play" if "play.google.com" in host else "App Store" if "apps.apple.com" in host else host)
+        where = ("在 %s 查看 ↗" if lang == "zh" else "View on %s ↗") % name
+        cards.append('<a class="linkcard" href="%s" target="_blank" rel="noopener">%s<span><b>%s</b><span>%s</span></span></a>'
+                     % (E(url), pic, E(title or name), E(where)))
+    if not cards:
+        return ""
+    note = T(p, "link_note", lang)
+    return '<div class="links">%s%s</div>' % ("".join(cards), '<p class="muted">%s</p>' % E(note) if note else "")
 
 
 def label(p, up, lang="en"):
