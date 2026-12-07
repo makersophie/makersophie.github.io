@@ -1,8 +1,8 @@
 {
  "site": {
   "email": "yihsuanlee98@gmail.com",
-  "intro": "Sophie Lee designs and builds products end to end: an MVP shipped in a month, a B2B module rolled out to 30+ institutions, robots and devices built by hand.",
-  "intro_zh": "李怡萱從頭到尾設計並打造產品：一個月內上線的 MVP、導入 30 多家機構的 B2B 模組，還有親手打造的機器人與裝置。"
+  "intro": "Sophie Lee designs and builds care technology end to end: daycare software used across 30+ institutions, a reading lamp for older adults with low vision, a robot that gets busy caregivers moving.",
+  "intro_zh": "李怡萱從頭到尾設計並打造照護科技：30 多家日照機構使用的系統、為低視力長輩做的讀藥檯燈，以及讓忙碌照顧者動起來的機器人。"
  },
  "about": {
   "bio": "I started my career at Jubo, designing digital products for healthcare, where I learned that the real design problem is rarely the interface itself. I spent two years designing scheduling and records tools for daycare staff, leading the work from research to handoff.\n\nI'm now pursuing an MFA in Interaction Design at SVA in New York, working on service design, assistive technology, and the spaces where design decisions have real human stakes. I like to break a problem down, build something, and test it with the people it's for.\n\nOutside of projects, I think about how physical spaces shape social behavior, why useful things often go unused, and how to make research feel less extractive.",
@@ -364,16 +364,21 @@
    "year": 2026
   },
   {
-   "title": "Jubo Care: Measurement",
+   "title": "Jubo Health App",
    "slug": "jubo-measure",
    "order": 16,
    "type": "Project",
    "status": "To Do",
    "site": "Hidden",
    "interaction": "Screen",
-   "context": "Jubo, Jubo Care (family caregivers)",
+   "context": "Jubo Health, Taipei",
    "link": "https://www.jubo-care.com/",
-   "doc": ""
+   "doc": "",
+   "title_zh": "Jubo 健康 APP",
+   "oneliner": "A health-record app where family caregivers log measurements for the person they care for.",
+   "oneliner_zh": "讓家庭照顧者為被照顧者記錄量測數值的健康紀錄 APP。",
+   "context_zh": "智齡科技 Jubo，台北",
+   "public_only": true
   },
   {
    "title": "Long-term Care Cost Calculator",
@@ -383,9 +388,14 @@
    "status": "To Do",
    "site": "Hidden",
    "interaction": "Screen",
-   "context": "Jubo, Jubo Care (family caregivers)",
+   "context": "Jubo Health, Taipei",
    "link": "https://www.jubo-care.com/prediction",
-   "doc": ""
+   "doc": "",
+   "title_zh": "長照費用計算機",
+   "oneliner": "A one-minute questionnaire that estimates a family's long-term care costs for the next five years, on Jubo Care.",
+   "oneliner_zh": "一分鐘問卷，預估家庭未來五年的長照支出，放在智齡照顧網上。",
+   "context_zh": "智齡科技 Jubo，台北",
+   "public_only": true
   }
  ],
  "audiences": [

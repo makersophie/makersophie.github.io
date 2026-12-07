@@ -606,6 +606,43 @@ def skills_html(projects, lang):
             % ("我會做的事" if lang == "zh" else "What I do", "".join(tiles)))
 
 
+# home collage filter: Digital Design (= Screen), Physical Design, Space Design, Service & Research, Experiment
+MEDIA_GROUPS = ["Digital", "Physical", "Spatial", "Service", "Experiment"]
+MEDIA_EN = {"Digital": "Digital Design", "Physical": "Physical Design", "Spatial": "Space Design", "Service": "Service & Research", "Experiment": "Experiment"}
+MEDIA_ZH = {"Digital": "數位設計", "Physical": "實體設計", "Spatial": "空間設計", "Service": "服務與研究", "Experiment": "實驗"}
+MEDIUM_OVERRIDE = {}  # slug -> group, when a project should sit in another group than its Interaction
+COLLAGE_SKIP = {"Hackathon"}  # Interaction types left out of the home collage
+
+
+def medium_of(p):
+    if p["slug"] in MEDIUM_OVERRIDE:
+        return MEDIUM_OVERRIDE[p["slug"]]
+    k = kind_of(p)
+    return {"Screen": "Digital"}.get(k, k)  # Physical, Spatial, Service, Experiment, Hackathon keep their name
+
+
+COLLAGE_JS = """<script>
+(function () {
+  var sec = document.querySelector('.collage'); if (!sec) return;
+  var cols = sec.querySelectorAll('.col'), tiles = [];
+  for (var i = 0; ; i++) {  // original order: left, right, left, right...
+    var t = cols[i % 2].children[Math.floor(i / 2)]; if (!t) break; tiles.push(t);
+  }
+  sec.querySelectorAll('.cfilter button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      sec.querySelectorAll('.cfilter button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      var g = b.dataset.g, n = 0;
+      tiles.forEach(function (t) {
+        var show = !g || t.dataset.g === g;
+        t.hidden = !show;
+        if (show) cols[n++ % 2].appendChild(t);
+      });
+    });
+  });
+})();
+</script>"""
+
+
 MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
@@ -841,7 +878,7 @@ def write_pages(projects, lang):
     tiles = []
     for p in works:
         img = p.get("cover_l") or p.get("cover")
-        if not img:
+        if not img or kind_of(p) in COLLAGE_SKIP:
             continue
         r = "../" if lang == "zh" else ""
         ratio = ((home.get("tile_ratio") or {}).get(p["slug"]) or "")  # layout.json _home.tile_ratio: crop a tile, e.g. "2/1"
@@ -850,13 +887,16 @@ def write_pages(projects, lang):
         if p.get("hover"):
             pic += '<video src="%s%s" muted loop playsinline preload="none"></video>' % (r, p["hover"])
         meta = " · ".join(x for x in [str(p["year"]) if p.get("year") else "", kind_name(kind_of(p), lang)] if x)
-        tiles.append('<a class="tile" href="work/%s/"><span class="pic">%s</span><span class="info"><b>%s</b>%s<span class="m">%s</span></span></a>' % (
-            p["slug"], pic, E(T(p, "title", lang)),
+        tiles.append('<a class="tile" data-g="%s" href="work/%s/"><span class="pic">%s</span><span class="info"><b>%s</b>%s<span class="m">%s</span></span></a>' % (
+            medium_of(p), p["slug"], pic, E(T(p, "title", lang)),
             '<span class="d">%s</span>' % E(T(p, "oneliner", lang)) if T(p, "oneliner", lang) else "", E(meta)))
     # two columns under the mice, filled left, right, left... so the order reads across; the right one starts lower
     cols = '<div class="col">%s</div><div class="col">%s</div>' % ("".join(tiles[0::2]), "".join(tiles[1::2]))
-    center += ('<section class="collage" aria-label="%s"><div class="cols">%s</div><a class="next" href="all/">%s</a></section>'
-               % ("作品" if lang == "zh" else "Works", cols, u["seeall"]) + HOVER_JS) if tiles else ""
+    present = [g for g in MEDIA_GROUPS if any('data-g="%s"' % g in t for t in tiles)]
+    btns = '<button type="button" data-g="" class="on">%s</button>' % ("全部" if lang == "zh" else "All") + "".join(
+        '<button type="button" data-g="%s">%s</button>' % (g, E(MEDIA_ZH[g] if lang == "zh" else MEDIA_EN.get(g, g))) for g in present)
+    center += ('<section class="collage" aria-label="%s"><div class="cfilter">%s</div><div class="cols">%s</div><a class="next" href="all/">%s</a></section>'
+               % ("作品" if lang == "zh" else "Works", btns, cols, u["seeall"]) + HOVER_JS + COLLAGE_JS) if tiles else ""
     SHOW_ROADMAP = False  # hidden for now; set True to bring ( Roadmap ) back on the home page
     if SHOW_ROADMAP:
         center += roadmap_html(projects, lang)
