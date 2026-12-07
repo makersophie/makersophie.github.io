@@ -196,6 +196,12 @@ figcaption { font-family: var(--font-sans); font-size: var(--fs-meta); letter-sp
 .skills { margin: var(--s6) calc(-1 * var(--gap)) 0; padding: 0 clamp(96px, calc(14% + 13.44px), 220px); }
 @container (max-width: 603px) { .skills { padding: 0 12px; } }
 .skills > .group { text-align: left; margin-bottom: var(--s5); }
+/* project label: card linking to the live product (Notion "Link") */
+.linkcard { display: grid; grid-template-columns: 56px 1fr; gap: var(--s2); align-items: center; padding: 6px; margin: var(--s3) 0; border: 1px solid var(--line); text-decoration: none; transition: border-color var(--dur-s) var(--ease); }
+.linkcard:hover { border-color: var(--ink); color: var(--ink); }
+.linkcard img { width: 56px; height: 56px; object-fit: cover; background: var(--line); display: block; }
+.linkcard b { display: block; font-weight: var(--w-medium); line-height: 1.3; }
+.linkcard span span { display: block; font-family: var(--font-sans); font-size: var(--fs-meta); color: var(--muted); }
 /* home: ( Roadmap ), projects by Notion Date in interaction lanes, this site's releases from git */
 .roadmap { position: relative; margin: var(--s6) calc(-1 * var(--gap)) 0; padding: 0 clamp(96px, calc(14% + 13.44px), 220px); }
 @container (max-width: 603px) { .roadmap { padding: 0 12px; } }

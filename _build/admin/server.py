@@ -166,7 +166,7 @@ def parse(slug):
     if p is None:
         raise KeyError(slug)
     folder = folder_of(slug)
-    cover, trailer, items, hover = None, None, [], None
+    cover, trailer, items, hover, linkthumb = None, None, [], None, None
     if folder and (folder / "網站").is_dir():
         for f in sorted((folder / "網站").iterdir()):
             m = NAME_RE.match(f.name)
@@ -178,6 +178,9 @@ def parse(slug):
                 continue
             if tag == "cover":
                 cover = item(folder, f)
+                continue
+            if tag == "link":  # thumbnail of the live-product link card
+                linkthumb = item(folder, f)
                 continue
             it = item(folder, f)
             it["num"] = int(m.group(1))
@@ -278,7 +281,7 @@ def parse(slug):
             texts[-1]["zh"] = (texts[-1]["zh"] + "\n\n" + extra_zh).strip()
 
     fields = {k: v for k, v in p.items() if k != "doc"}
-    return {"slug": slug, "fields": fields, "hero": hero, "blocks": blocks, "cover": cover, "hover": hover,
+    return {"slug": slug, "fields": fields, "hero": hero, "blocks": blocks, "cover": cover, "hover": hover, "linkthumb": linkthumb,
             "folder": folder.name if folder else None, "tray": tray(folder)}
 
 
@@ -395,6 +398,25 @@ def save_home(data):
     return build()
 
 
+def save_linkthumb(folder, lt):
+    """網站/00-link.<ext>: picture on the card that links to the live product. None = use the cover."""
+    site = folder / "網站"
+    site.mkdir(exist_ok=True)
+    old = [f for f in site.iterdir() if f.is_file() and (NAME_RE.match(f.name) or [0, 0, ""])[2] == "link"]
+    if not lt:
+        for f in old:
+            os.replace(f, free_name(site / UNUSED, f.name))
+        return
+    src = safe_path(folder, lt["ref"])
+    if any(src == f.resolve() for f in old):
+        return
+    tmp = site / (".link-tmp" + src.suffix.lower())
+    shutil.copy2(src, tmp)
+    for f in old:
+        os.replace(f, free_name(site / UNUSED, f.name))
+    os.replace(tmp, site / ("00-link" + src.suffix.lower()))
+
+
 def save_hover(folder, hv):
     """Write 網站/00-hover.mp4 from any video or GIF, trimmed to [start, end] seconds, no sound."""
     site = folder / "網站"
@@ -442,6 +464,8 @@ def make_preview(path):
 
 def save_project(slug, data):
     folder = folder_of(slug)
+    if "linkthumb" in data and folder:  # before renaming, while the picked file's name still points at it
+        save_linkthumb(folder, data["linkthumb"])
     blocks = [b for b in data.get("blocks", []) if b]
     media_list = []  # (block index or 'hero', item, layout)
     hero = data.get("hero")
@@ -513,7 +537,7 @@ def save_project(slug, data):
             m = NAME_RE.match(f.name)
             if not f.is_file() or not m:
                 continue
-            if (m.group(2) == "cover" and keep_cover) or m.group(2) == "hover":
+            if (m.group(2) == "cover" and keep_cover) or m.group(2) in ("hover", "link"):
                 continue
             os.replace(f, free_name(site / UNUSED, f.name))
         # 3) put everything in place under its new name

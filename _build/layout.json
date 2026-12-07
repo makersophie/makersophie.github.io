@@ -249,29 +249,15 @@
     "heading": "What I learned"
    }
   ],
-  "images": [
-   {
-    "after": 2,
-    "heading": "Four pain points",
-    "nums": [
-     2
-    ]
-   },
-   {
-    "after": 3,
-    "heading": "Research changed the scope",
-    "nums": [
-     3
-    ]
-   },
-   {
-    "after": 4,
-    "heading": "From recording to planning",
-    "nums": [
-     4
-    ]
-   }
-  ]
+  "images": [],
+  "hero": {
+   "captions": [
+    {
+     "en": "The daily records overview as shipped: every service is pre-checked from the plan, and staff batch-confirm only the exceptions.",
+     "zh": "上線後的日常紀錄總表：每項服務依排程預先打勾，員工只需批次確認例外。"
+    }
+   ]
+  }
  },
  "tms-app": {
   "sections": [

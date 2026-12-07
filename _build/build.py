@@ -49,7 +49,10 @@ def T(obj, key, lang):
 
 
 def doc_for(p, lang):
-    """Notion page body: English above a '# 中文' heading, Chinese below it."""
+    """Notion page body: English above a '# 中文' heading, Chinese below it.
+    Notion "Public only" (company work with private details): no text on the site, only pictures and the Link card."""
+    if p.get("public_only"):
+        return ""
     parts = ZH_SPLIT.split(p.get("doc") or "", maxsplit=1)
     if lang == "zh" and len(parts) == 2 and parts[1].strip():
         return parts[1]
@@ -151,6 +154,11 @@ def collect_media(p):
         if not m:
             continue
         num, tag, ext = m.group(1), (m.group(2) or ""), m.group(3).lower()
+        if tag == "link" and ext in IMG_EXT | {"gif"}:  # thumbnail for the live-product link card
+            dst = out / "link.webp"
+            img_out(f, dst, 600, done(f, dst))
+            p["link_thumb"] = f"media/{p['slug']}/link.webp" + ver(dst)
+            continue
         if tag == "cover" and ext in IMG_EXT | {"gif"}:
             dst = out / "cover.webp"
             img_out(f, dst, 1000, done(f, dst))
@@ -477,6 +485,21 @@ def yt(i):
             f'title="Video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>')
 
 
+def link_row(p, lang, up=""):
+    """Notion "Link": a small card (thumbnail, name, store) to the live product, opened in a new tab.
+    Thumbnail: 網站/00-link.* if there is one (set in the admin), else the project's cover."""
+    url = p.get("link") or ""
+    if not re.match(r"^https?://", url):
+        return ""
+    host = re.sub(r"^www\.", "", url.split("/")[2])
+    name = ("Google Play" if "play.google.com" in host else "App Store" if "apps.apple.com" in host else host)
+    img = p.get("link_thumb") or p.get("cover")
+    pic = '<img src="%s%s" alt="">' % (up, img) if img else ""
+    where = ("在 %s 查看 ↗" if lang == "zh" else "View on %s ↗") % name
+    return ('<a class="linkcard" href="%s" target="_blank" rel="noopener">%s<span><b>%s</b><span>%s</span></span></a>'
+            % (E(url), pic, E(T(p, "title", lang)), E(where)))
+
+
 def label(p, up, lang="en"):
     fields = [FIELD_ZH.get(f, f) for f in p.get("field") or []] if lang == "zh" else (p.get("field") or [])
     meta = (" · " if lang != "zh" else " · ").join(x for x in [str(p["year"]) if p.get("year") else "", ("、" if lang == "zh" else ", ").join(fields)] if x)
@@ -487,6 +510,7 @@ def label(p, up, lang="en"):
             f'<p>{E(role)}</p>' if role else "",
             f'<p class="muted">{E(meta)}</p>' if meta else "",
             f'<p class="muted">{E(ctx)}</p>' if ctx else "",
+            link_row(p, lang, up),
             '<p><a href="#documentation">%s</a></p>' % UI[lang]["doc"] if has_text(doc_for(p, lang)) else "",
             '<p><a href="%swork/%s/play/">%s</a></p>' % (up, p["slug"], "線上玩玩看 →" if lang == "zh" else "Play it online →")
             if (ROOT / "work" / p["slug"] / "play" / "index.html").exists() else ""]

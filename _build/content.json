@@ -221,7 +221,9 @@
    "subtitle_zh": "少一點行政，多一點照顧",
    "oneliner_zh": "重新設計一個 B2B 醫療照護平台最常用的模組，讓日照中心員工先排計畫、只處理例外，服務全台 30 多家機構。",
    "role_zh": "UX 設計師，與一位 PM、兩位工程師合作，5 個月。",
-   "context_zh": "Jubo 智齡科技，B2B 醫療照護平台，台北"
+   "context_zh": "Jubo 智齡科技，B2B 醫療照護平台，台北",
+   "link": "https://www.jubo-health.com/products/day-care",
+   "public_only": true
   },
   {
    "title": "TMS App",
@@ -244,7 +246,8 @@
    "subtitle_zh": "為停不下來的司機設計的配送 App",
    "oneliner_zh": "一個從零到一的物流 App，在大太陽和黑夜裡都能單手操作，一個月內設計並上線 MVP。",
    "role_zh": "UI/UX 設計實習生，與一位 PM、兩位工程師合作，2 個月。",
-   "context_zh": "3drens，物流 SaaS，台北"
+   "context_zh": "3drens，物流 SaaS，台北",
+   "link": "https://play.google.com/store/apps/details?id=com.threedrens.das"
   },
   {
    "title": "Social Impact Hackathon",
@@ -356,6 +359,30 @@
     "Service Design"
    ],
    "year": 2026
+  },
+  {
+   "title": "Jubo Care: Measurement",
+   "slug": "jubo-measure",
+   "order": 16,
+   "type": "Project",
+   "status": "To Do",
+   "site": "Hidden",
+   "interaction": "Screen",
+   "context": "Jubo, Jubo Care (family caregivers)",
+   "link": "https://www.jubo-care.com/",
+   "doc": ""
+  },
+  {
+   "title": "Long-term Care Cost Calculator",
+   "slug": "jubo-calculator",
+   "order": 17,
+   "type": "Project",
+   "status": "To Do",
+   "site": "Hidden",
+   "interaction": "Screen",
+   "context": "Jubo, Jubo Care (family caregivers)",
+   "link": "https://www.jubo-care.com/prediction",
+   "doc": ""
   }
  ],
  "audiences": [
