@@ -39,7 +39,7 @@
    "date_end": "2025-12-31",
    "headline": "Allow older adults with low vision to hear their medication labels",
    "headline_zh": "讓低視力長輩按一個鍵就能聽見藥袋上的字，不需要螢幕。",
-   "with": "SVA MFA Interaction Design",
+   "with": "SVA IxD",
    "card_title": "Voice Lamp: Text to speech Medicine Reading Lamp"
   },
   {
@@ -71,7 +71,7 @@
    "date_end": "2026-12-02",
    "headline": "Encourage Sandwich Generation to build small habits on exercising everyday.",
    "headline_zh": "讓上有老下有小的忙碌大人，晚餐後動幾分鐘，家人也能在家一起加入。",
-   "with": "Stanford Center on Longevity Design Challenge",
+   "with": "Stanford Longevity",
    "card_title": "Joogie: A Home Robot"
   },
   {
@@ -98,7 +98,8 @@
    "context_zh": "SVA 互動設計暑期研究員計畫，裝置在系上廚房。",
    "headline": "Turns an unused kitchen screen into knitted mice that come out when the room is quiet and run home when it gets loud.",
    "headline_zh": "把沒人看的廚房螢幕變成針織老鼠：房間安靜時出來，吵了就跑回家。",
-   "with": "SVA IxD Summer Fellowship"
+   "with": "SVA IxD",
+   "card_title": "The Kitchen Mice"
   },
   {
    "title": "Folk Computer",
@@ -119,7 +120,8 @@
    "year": 2026,
    "headline": "Lets people play with a computer that lives on the table, through printed paper and craft objects.",
    "headline_zh": "讓人透過紙張和手作物件，和一台住在桌上的電腦一起玩。",
-   "with": "Folk Computer"
+   "with": "SVA IxD + Folk Computer",
+   "card_title": "Folk Computer Station Redesign"
   },
   {
    "title": "Spatial Pixel Lab Redesign",
@@ -188,7 +190,8 @@
    "context_zh": "SVA 互動設計「研究方法」課程，與 Industrious 合作",
    "headline": "Helps coworking members who stay strangers find the in-between moments where connection begins.",
    "headline_zh": "幫共享辦公室裡彼此陌生的會員，找到開始連結的那些空檔時刻。",
-   "with": "Industrious"
+   "with": "Industrious",
+   "card_title": "Space Redesign"
   },
   {
    "title": "IHope",
@@ -216,7 +219,8 @@
    "context_zh": "SVA 互動設計「服務設計」課程，與 iHOPE 合作",
    "headline": "Keeps students with brain injuries using their assistive tech: volunteers handle repairs so the AT team can stay with students.",
    "headline_zh": "讓腦傷學生的輔具不再停擺：志工負責修理，輔具團隊得以留在學生身邊。",
-   "with": "iHOPE"
+   "with": "IHope",
+   "card_title": "AT Hacker Group"
   },
   {
    "title": "JuboDC",
@@ -246,7 +250,8 @@
    "public_only": true,
    "headline": "Helps daycare staff across 30+ centers spend less time on records: plan first, confirm only the exceptions.",
    "headline_zh": "讓 30 多家日照中心的員工少花時間在紀錄上：先排好，只確認例外。",
-   "with": "Jubo Health"
+   "with": "Jubo",
+   "card_title": "Jubo DayCare System"
   },
   {
    "title": "TMS App",
@@ -276,7 +281,8 @@
    "link_note_zh": "我設計的 MVP 版本；3drens 之後推出了 v2。",
    "headline": "Lets delivery drivers update orders one-handed, in sun or dark, shipped as an MVP in one month.",
    "headline_zh": "讓貨運司機單手、在烈日或夜裡都能更新訂單，一個月內上線 MVP。",
-   "with": "3drens"
+   "with": "3drens",
+   "card_title": "TMS Driver APP"
   },
   {
    "title": "Social Impact Hackathon",
@@ -325,7 +331,9 @@
    "site": "Live",
    "year": 2026,
    "headline": "Lets visitors grow a projected forest with the pitch of their voice.",
-   "headline_zh": "讓參觀者用聲音的高低長出一片投影森林。"
+   "headline_zh": "讓參觀者用聲音的高低長出一片投影森林。",
+   "card_title": "Forest",
+   "with": "SVA IxD"
   },
   {
    "title": "Workshop with Kelin",
@@ -392,7 +400,8 @@
    "year": 2026,
    "headline": "Helps a youth art studio tell its story without deficit language: six research insights became its publication's strategy.",
    "headline_zh": "幫青少年藝術工作室用不帶缺陷框架的語言說自己的故事：六條研究洞察成為出版品的策略。",
-   "with": "Artistic Noise × SVA Art Therapy"
+   "with": "Art and Care",
+   "card_title": "Beyond the Wall Publication"
   },
   {
    "title": "Jubo Health App",

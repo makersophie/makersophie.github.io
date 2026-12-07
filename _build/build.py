@@ -890,8 +890,9 @@ def write_pages(projects, lang):
         title = T(p, "card_title", lang) or T(p, "title", lang)
         line = T(p, "headline", lang) or T(p, "oneliner", lang)
         tiles.append('<a class="tile" data-g="%s" href="work/%s/"><span class="pic">%s</span>'
-                     '<span class="ov"><span class="ct">%s</span>%s</span></a>' % (
-            g, p["slug"], pic, E(title), '<span class="cl">%s</span>' % E(line) if line else ""))
+                     '<span class="ov">%s<span class="ct">%s</span>%s</span></a>' % (
+            g, p["slug"], pic, '<span class="cw">%s</span>' % E(T(p, "with", lang)) if T(p, "with", lang) else "",
+            E(title), '<span class="cl">%s</span>' % E(line) if line else ""))
     present = [g for g in MEDIA_GROUPS if any('data-g="%s"' % g in t for t in tiles)]
     btns = '<button type="button" data-g="" aria-pressed="true">%s</button>' % ("全部" if lang == "zh" else "All") + "".join(
         '<button type="button" data-g="%s" aria-pressed="false">%s</button>' % (g, E(MEDIA_ZH[g] if lang == "zh" else MEDIA_EN.get(g, g))) for g in present)
