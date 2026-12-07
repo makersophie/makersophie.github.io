@@ -257,7 +257,7 @@ def md(text):
 
 
 # ---------- layout ----------
-def page(title, body_class, center, right, path, lang="en", current=None, projects=()):
+def page(title, body_class, center, right, path, lang="en", current=None, projects=(), after=""):
     """path: page path inside a language tree, e.g. "work/joogie/" or ""."""
     depth = path.count("/") + (1 if lang == "zh" else 0)
     up = "../" * depth                       # to site root (assets, media)
@@ -296,6 +296,7 @@ def page(title, body_class, center, right, path, lang="en", current=None, projec
 <main class="center">{center}</main>
 <aside class="right">{right}</aside>
 </div>
+{after}
 </body></html>
 """
 
@@ -737,8 +738,8 @@ ROADMAP_JS = """<script>
 
 
 HOVER_JS = """<script>
-document.querySelectorAll('.sel .pic video, .sk .pic video').forEach(function (v) {
-  var a = v.closest('.sel, .sk');
+document.querySelectorAll('.sel .pic video, .sk .pic video, .tile .pic video').forEach(function (v) {
+  var a = v.closest('.sel, .sk, .tile');
   a.addEventListener('mouseenter', function () { v.play().then(function () { a.classList.add('moving'); }).catch(function () {}); });
   a.addEventListener('mouseleave', function () { a.classList.remove('moving'); setTimeout(function () { if (!a.classList.contains('moving')) { v.pause(); v.currentTime = 0; } }, 250); });
   if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {  // phones: play while on screen
@@ -833,25 +834,29 @@ def write_pages(projects, lang):
         sel = [by_slug[s] for s in home["selected"] if s in by_slug]
     else:
         sel = sorted((p for p in projects if p.get("tier") == "Feature"), key=lambda p: p.get("order") or 999)
-    if sel:
+    # works collage below the three columns: big pictures, tight gaps, words on hover.
+    # Selected projects first (in the admin's order), then every other live project with a cover.
+    seen = {p["slug"] for p in sel}
+    works = sel + sorted((p for p in projects if p["slug"] not in seen), key=lambda p: p.get("order") or 999)
+    tiles = []
+    for p in works:
+        img = p.get("cover_l") or p.get("cover")
+        if not img:
+            continue
         r = "../" if lang == "zh" else ""
-        rows = []
-        for p in sel:
-            fields = [FIELD_ZH.get(f, f) for f in p.get("field") or []] if lang == "zh" else (p.get("field") or [])
-            meta = " · ".join(x for x in [str(p["year"]) if p.get("year") else "", kind_name(kind_of(p), lang),
-                                          ("、" if lang == "zh" else ", ").join(fields)] if x)
-            img = p.get("cover_l") or p.get("cover")
-            pic = '<img src="%s%s" alt="" loading="lazy">' % (r, img) if img else ""
-            if pic and p.get("hover"):
-                pic += '<video src="%s%s" muted loop playsinline preload="none"></video>' % (r, p["hover"])
-            rows.append('<a class="sel" href="work/%s/">%s<h2>%s</h2>%s<p class="muted meta">%s</p>%s</a>' % (
-                p["slug"], '<span class="pic">%s</span>' % pic if pic else "", E(T(p, "title", lang)),
-                '<p class="desc">%s</p>' % E(T(p, "oneliner", lang)) if T(p, "oneliner", lang) else "",
-                E(meta),
-                '<p class="muted">%s</p>' % E(T(p, "context", lang)) if T(p, "context", lang) else ""))
-        center += ('<section class="selected"><p class="group">( %s )</p>%s<a class="next" href="all/">%s</a></section>'
-                   % ("精選作品" if lang == "zh" else "Selected Projects", "".join(rows), u["seeall"]))
-        center += HOVER_JS
+        ratio = ((home.get("tile_ratio") or {}).get(p["slug"]) or "")  # layout.json _home.tile_ratio: crop a tile, e.g. "2/1"
+        crop = ' style="aspect-ratio:%s"' % ratio if CROP_RE.match(ratio) else ""
+        pic = '<img src="%s%s" alt="" loading="lazy"%s>' % (r, img, crop)
+        if p.get("hover"):
+            pic += '<video src="%s%s" muted loop playsinline preload="none"></video>' % (r, p["hover"])
+        meta = " · ".join(x for x in [str(p["year"]) if p.get("year") else "", kind_name(kind_of(p), lang)] if x)
+        tiles.append('<a class="tile" href="work/%s/"><span class="pic">%s</span><span class="info"><b>%s</b>%s<span class="m">%s</span></span></a>' % (
+            p["slug"], pic, E(T(p, "title", lang)),
+            '<span class="d">%s</span>' % E(T(p, "oneliner", lang)) if T(p, "oneliner", lang) else "", E(meta)))
+    # two columns under the mice, filled left, right, left... so the order reads across; the right one starts lower
+    cols = '<div class="col">%s</div><div class="col">%s</div>' % ("".join(tiles[0::2]), "".join(tiles[1::2]))
+    center += ('<section class="collage" aria-label="%s"><div class="cols">%s</div><a class="next" href="all/">%s</a></section>'
+               % ("作品" if lang == "zh" else "Works", cols, u["seeall"]) + HOVER_JS) if tiles else ""
     SHOW_ROADMAP = False  # hidden for now; set True to bring ( Roadmap ) back on the home page
     if SHOW_ROADMAP:
         center += roadmap_html(projects, lang)

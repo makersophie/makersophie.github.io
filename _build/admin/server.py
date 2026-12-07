@@ -394,7 +394,8 @@ def save_home(data):
                 e["start"] = max(0.0, float(m.get("start") or 0))
                 e["end"] = float(m["end"]) if m.get("end") is not None else None
             skills[k] = e
-    save_layout("_home", {"selected": list(dict.fromkeys(sel)), "skills": skills})
+    keep = {k: v for k, v in (load_layout().get("_home") or {}).items() if k not in ("selected", "skills")}  # e.g. tile_ratio
+    save_layout("_home", dict(keep, selected=list(dict.fromkeys(sel)), skills=skills))
     return build()
 
 
