@@ -624,21 +624,23 @@ def medium_of(p):
 COLLAGE_JS = """<script>
 (function () {
   var sec = document.querySelector('.collage'); if (!sec) return;
-  var cols = sec.querySelectorAll('.col'), tiles = [];
-  for (var i = 0; ; i++) {  // original order: left, right, left, right...
-    var t = cols[i % 2].children[Math.floor(i / 2)]; if (!t) break; tiles.push(t);
-  }
+  var tiles = sec.querySelectorAll('.tile');
   sec.querySelectorAll('.cfilter button').forEach(function (b) {
     b.addEventListener('click', function () {
       sec.querySelectorAll('.cfilter button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      var g = b.dataset.g, n = 0;
-      tiles.forEach(function (t) {
-        var show = !g || t.dataset.g === g;
-        t.hidden = !show;
-        if (show) cols[n++ % 2].appendChild(t);
-      });
+      var g = b.dataset.g;
+      tiles.forEach(function (t) { t.hidden = !!g && t.dataset.g !== g; });
     });
   });
+  // "View project" tag that follows the pointer over a card (mouse and trackpad only)
+  var tag = sec.querySelector('.cursor-tag');
+  if (tag && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    tiles.forEach(function (t) {
+      t.addEventListener('mouseenter', function () { tag.classList.add('on'); });
+      t.addEventListener('mouseleave', function () { tag.classList.remove('on'); });
+      t.addEventListener('mousemove', function (e) { tag.style.transform = 'translate(' + (e.clientX + 14) + 'px,' + (e.clientY + 14) + 'px)'; });
+    });
+  }
 })();
 </script>"""
 
@@ -871,8 +873,8 @@ def write_pages(projects, lang):
         sel = [by_slug[s] for s in home["selected"] if s in by_slug]
     else:
         sel = sorted((p for p in projects if p.get("tier") == "Feature"), key=lambda p: p.get("order") or 999)
-    # works collage below the three columns: big pictures, tight gaps, words on hover.
-    # Selected projects first (in the admin's order), then every other live project with a cover.
+    # project cards under the mice: picture left; right: partner, headline (user + problem + benefit), role at the bottom.
+    # Selected projects first (in the admin's order), then every other live project with a cover. The whole card is the link.
     seen = {p["slug"] for p in sel}
     works = sel + sorted((p for p in projects if p["slug"] not in seen), key=lambda p: p.get("order") or 999)
     tiles = []
@@ -881,22 +883,21 @@ def write_pages(projects, lang):
         if not img or kind_of(p) in COLLAGE_SKIP:
             continue
         r = "../" if lang == "zh" else ""
-        ratio = ((home.get("tile_ratio") or {}).get(p["slug"]) or "")  # layout.json _home.tile_ratio: crop a tile, e.g. "2/1"
-        crop = ' style="aspect-ratio:%s"' % ratio if CROP_RE.match(ratio) else ""
-        pic = '<img src="%s%s" alt="" loading="lazy"%s>' % (r, img, crop)
+        pic = '<img src="%s%s" alt="" loading="lazy">' % (r, img)
         if p.get("hover"):
             pic += '<video src="%s%s" muted loop playsinline preload="none"></video>' % (r, p["hover"])
-        meta = " · ".join(x for x in [str(p["year"]) if p.get("year") else "", kind_name(kind_of(p), lang)] if x)
-        tiles.append('<a class="tile" data-g="%s" href="work/%s/"><span class="pic">%s</span><span class="info"><b>%s</b>%s<span class="m">%s</span></span></a>' % (
-            medium_of(p), p["slug"], pic, E(T(p, "title", lang)),
-            '<span class="d">%s</span>' % E(T(p, "oneliner", lang)) if T(p, "oneliner", lang) else "", E(meta)))
-    # two columns under the mice, filled left, right, left... so the order reads across; the right one starts lower
-    cols = '<div class="col">%s</div><div class="col">%s</div>' % ("".join(tiles[0::2]), "".join(tiles[1::2]))
+        g = medium_of(p)
+        title = T(p, "card_title", lang) or T(p, "title", lang)
+        line = T(p, "headline", lang) or T(p, "oneliner", lang)
+        tiles.append('<a class="tile" data-g="%s" href="work/%s/"><span class="pic">%s</span>'
+                     '<span class="ov"><span class="ct">%s</span>%s</span></a>' % (
+            g, p["slug"], pic, E(title), '<span class="cl">%s</span>' % E(line) if line else ""))
     present = [g for g in MEDIA_GROUPS if any('data-g="%s"' % g in t for t in tiles)]
     btns = '<button type="button" data-g="" aria-pressed="true">%s</button>' % ("全部" if lang == "zh" else "All") + "".join(
         '<button type="button" data-g="%s" aria-pressed="false">%s</button>' % (g, E(MEDIA_ZH[g] if lang == "zh" else MEDIA_EN.get(g, g))) for g in present)
-    center += ('<section class="collage" aria-label="%s"><div class="filters cfilter">%s</div><div class="cols">%s</div><a class="next" href="all/">%s</a></section>'
-               % ("作品" if lang == "zh" else "Works", btns, cols, u["seeall"]) + HOVER_JS + COLLAGE_JS) if tiles else ""
+    tag = '<div class="cursor-tag" aria-hidden="true"><i></i>%s</div>' % ("查看作品" if lang == "zh" else "View project")
+    center += ('<section class="collage cards" aria-label="%s"><div class="filters cfilter">%s</div><div class="list">%s</div><a class="next" href="all/">%s</a>%s</section>'
+               % ("作品" if lang == "zh" else "Works", btns, "".join(tiles), u["seeall"], tag) + HOVER_JS + COLLAGE_JS) if tiles else ""
     SHOW_ROADMAP = False  # hidden for now; set True to bring ( Roadmap ) back on the home page
     if SHOW_ROADMAP:
         center += roadmap_html(projects, lang)

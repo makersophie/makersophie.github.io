@@ -36,7 +36,11 @@
    "oneliner_zh": "一盞會把藥袋標籤念出來的檯燈，為低視力的長輩設計。一個按鈕，沒有螢幕。",
    "role_zh": "個人專案：研究、硬體、程式、3D 建模",
    "context_zh": "SVA 互動設計碩士。於 SVA Open Studio 展出。",
-   "date_end": "2025-12-31"
+   "date_end": "2025-12-31",
+   "headline": "Allow older adults with low vision to hear their medication labels",
+   "headline_zh": "讓低視力長輩按一個鍵就能聽見藥袋上的字，不需要螢幕。",
+   "with": "SVA MFA Interaction Design",
+   "card_title": "Voice Lamp: Text to speech Medicine Reading Lamp"
   },
   {
    "title": "Joogie - Robot",
@@ -64,7 +68,11 @@
    "subtitle_zh": "動動手腳，強壯晚年。",
    "role_zh": "桌面研究、用戶訪談、互動設計、3D模型製作、Robotics 製作",
    "context_zh": "史丹佛長壽中心設計挑戰賽（Stanford Center on Longevity Design Challenge）",
-   "date_end": "2026-12-02"
+   "date_end": "2026-12-02",
+   "headline": "Encourage Sandwich Generation to build small habits on exercising everyday.",
+   "headline_zh": "讓上有老下有小的忙碌大人，晚餐後動幾分鐘，家人也能在家一起加入。",
+   "with": "Stanford Center on Longevity Design Challenge",
+   "card_title": "Joogie: A Home Robot"
   },
   {
    "title": "Kitchen Mice",
@@ -87,7 +95,10 @@
    "oneliner_zh": "一件為沒人看的廚房螢幕做的定格動畫：房間安靜時，小老鼠會跑出來；一變吵，牠們就跑回家。",
    "subtitle_zh": "廚房裡的老鼠",
    "role_zh": "概念、Raspberry Pi 程式、聲音感測、場景製作。與 JuJu Kim 兩人團隊。",
-   "context_zh": "SVA 互動設計暑期研究員計畫，裝置在系上廚房。"
+   "context_zh": "SVA 互動設計暑期研究員計畫，裝置在系上廚房。",
+   "headline": "Turns an unused kitchen screen into knitted mice that come out when the room is quiet and run home when it gets loud.",
+   "headline_zh": "把沒人看的廚房螢幕變成針織老鼠：房間安靜時出來，吵了就跑回家。",
+   "with": "SVA IxD Summer Fellowship"
   },
   {
    "title": "Folk Computer",
@@ -105,7 +116,10 @@
    "subtitle_zh": "用紙與程式重新設計一個工作站",
    "oneliner_zh": "用 Folk Computer 的程式重新設計整個 station，並以紙與手作材料做互動設計，讓人在桌面上直接和電腦玩。",
    "site": "Live",
-   "year": 2026
+   "year": 2026,
+   "headline": "Lets people play with a computer that lives on the table, through printed paper and craft objects.",
+   "headline_zh": "讓人透過紙張和手作物件，和一台住在桌上的電腦一起玩。",
+   "with": "Folk Computer"
   },
   {
    "title": "Spatial Pixel Lab Redesign",
@@ -171,7 +185,10 @@
    "subtitle_zh": "共享辦公空間裡的連結",
    "oneliner_zh": "一項研究：為什麼共享辦公的會員一直是陌生人，以及三個從「轉換空檔」開始建立連結的設計方向。",
    "role_zh": "使用者研究員。與 Feifey、Seren 三人團隊。",
-   "context_zh": "SVA 互動設計「研究方法」課程，與 Industrious 合作"
+   "context_zh": "SVA 互動設計「研究方法」課程，與 Industrious 合作",
+   "headline": "Helps coworking members who stay strangers find the in-between moments where connection begins.",
+   "headline_zh": "幫共享辦公室裡彼此陌生的會員，找到開始連結的那些空檔時刻。",
+   "with": "Industrious"
   },
   {
    "title": "IHope",
@@ -196,7 +213,10 @@
    "subtitle_zh": "AT Hacker Group 輔具維修小組",
    "oneliner_zh": "一個由志工支撐的輔具維修服務，服務紐約一所腦傷學生學校 iHOPE，讓輔具團隊能把時間留給學生。",
    "role_zh": "服務設計、研究與洞察整理。與 JuJu、Yuxuan 三人團隊，15 週。",
-   "context_zh": "SVA 互動設計「服務設計」課程，與 iHOPE 合作"
+   "context_zh": "SVA 互動設計「服務設計」課程，與 iHOPE 合作",
+   "headline": "Keeps students with brain injuries using their assistive tech: volunteers handle repairs so the AT team can stay with students.",
+   "headline_zh": "讓腦傷學生的輔具不再停擺：志工負責修理，輔具團隊得以留在學生身邊。",
+   "with": "iHOPE"
   },
   {
    "title": "JuboDC",
@@ -223,7 +243,10 @@
    "role_zh": "UX 設計師，與一位 PM、兩位工程師合作，5 個月。",
    "context_zh": "Jubo 智齡科技，B2B 醫療照護平台，台北",
    "link": "https://www.jubo-health.com/products/day-care",
-   "public_only": true
+   "public_only": true,
+   "headline": "Helps daycare staff across 30+ centers spend less time on records: plan first, confirm only the exceptions.",
+   "headline_zh": "讓 30 多家日照中心的員工少花時間在紀錄上：先排好，只確認例外。",
+   "with": "Jubo Health"
   },
   {
    "title": "TMS App",
@@ -250,7 +273,10 @@
    "link": "https://play.google.com/store/apps/details?id=com.threedrens.das",
    "more_links": "tms 司機 v2 | https://play.google.com/store/apps/details?id=com.threedrens.das.v2",
    "link_note": "The MVP I designed; 3drens has since released a v2.",
-   "link_note_zh": "我設計的 MVP 版本；3drens 之後推出了 v2。"
+   "link_note_zh": "我設計的 MVP 版本；3drens 之後推出了 v2。",
+   "headline": "Lets delivery drivers update orders one-handed, in sun or dark, shipped as an MVP in one month.",
+   "headline_zh": "讓貨運司機單手、在烈日或夜裡都能更新訂單，一個月內上線 MVP。",
+   "with": "3drens"
   },
   {
    "title": "Social Impact Hackathon",
@@ -297,7 +323,9 @@
    "subtitle_zh": "用聲音長出的森林",
    "oneliner_zh": "一個用聲音音調產生森林的互動裝置：哼、唱或說話，投影裡的植物就會隨之生長。",
    "site": "Live",
-   "year": 2026
+   "year": 2026,
+   "headline": "Lets visitors grow a projected forest with the pitch of their voice.",
+   "headline_zh": "讓參觀者用聲音的高低長出一片投影森林。"
   },
   {
    "title": "Workshop with Kelin",
@@ -361,7 +389,10 @@
     "Research",
     "Service Design"
    ],
-   "year": 2026
+   "year": 2026,
+   "headline": "Helps a youth art studio tell its story without deficit language: six research insights became its publication's strategy.",
+   "headline_zh": "幫青少年藝術工作室用不帶缺陷框架的語言說自己的故事：六條研究洞察成為出版品的策略。",
+   "with": "Artistic Noise × SVA Art Therapy"
   },
   {
    "title": "Jubo Health App",

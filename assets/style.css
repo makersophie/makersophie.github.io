@@ -202,26 +202,35 @@ figcaption { font-family: var(--font-sans); font-size: var(--fs-meta); letter-sp
 @container (max-width: 603px) { .collage { padding: 0 12px; } }
 .collage .filters { margin-bottom: var(--s3); } /* same look as the View all filters */
 .tile[hidden] { display: none; }
-.collage .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
-.tile { position: relative; display: block; margin-bottom: 8px; overflow: hidden; background: var(--line); }
-.tile .pic { position: relative; display: block; }
-.tile img { display: block; width: 100%; height: auto; object-fit: cover; transition: transform var(--dur-m) var(--ease); }
-.tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--dur-m) var(--ease); }
+/* project cards: wide picture; on hover a dark fade rises from the bottom with the title and one line */
+.collage .list { display: flex; flex-direction: column; gap: var(--s5); }
+.tile { position: relative; display: block; overflow: hidden; aspect-ratio: 860 / 336; background: var(--line); color: #fff; text-decoration: none; }
+.tile[hidden] { display: none; }
+.tile:hover { color: #fff; }
+.tile .pic, .tile .pic img, .tile .pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile video { opacity: 0; transition: opacity var(--dur-m) var(--ease); }
 .tile.moving video { opacity: 1; }
-.tile .info { position: absolute; left: 12px; bottom: 12px; max-width: min(360px, calc(100% - 24px)); padding: 10px 12px 11px;
-  background: rgba(251, 250, 247, .92); color: var(--ink); opacity: 0; transform: translateY(4px); transition: opacity var(--dur-s) var(--ease), transform var(--dur-s) var(--ease); }
-.tile:hover .info, .tile:focus-visible .info { opacity: 1; transform: none; }
-.tile:hover { color: var(--ink); }
-.tile .info b { display: block; font-weight: var(--w-medium); line-height: 1.3; }
-.tile .info .d { display: block; font-size: 14px; line-height: 1.4; margin-top: 2px; }
-.tile .info .m { display: block; font-family: var(--font-sans); font-size: var(--fs-meta); color: var(--muted); margin-top: 4px; }
-.collage .next { display: block; text-align: center; margin-top: var(--s4); }
-@media (max-width: 600px) {
-  .collage .cols { grid-template-columns: 1fr; }
-  .tile .info { position: static; opacity: 1; transform: none; max-width: none; background: var(--bg); padding: 8px 0 12px; }
-  .tile .info .d { display: none; }
+.tile .ov { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px;
+  min-height: 42%; padding: 20px; background: linear-gradient(to top, rgba(0, 0, 0, .85), rgba(0, 0, 0, 0));
+  opacity: 0; transform: translateY(8px); transition: opacity var(--dur-m) var(--ease), transform var(--dur-m) var(--ease); }
+.tile:hover .ov, .tile:focus-visible .ov { opacity: 1; transform: none; }
+.tile .ct { font-family: var(--font); font-weight: 500; font-size: 32px; line-height: 1; }
+.tile .cl { font-family: var(--font-sans); font-size: 16px; line-height: 1.2; }
+.collage .next { display: block; text-align: center; margin-top: var(--s5); }
+/* the "View project" tag next to the pointer */
+.cursor-tag { position: fixed; left: 0; top: 0; z-index: 20; pointer-events: none; display: flex; align-items: center; gap: 8px;
+  padding: 6px 12px 6px 10px; background: rgba(251, 250, 247, .92); color: var(--ink); border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(28, 27, 25, .12), 0 4px 14px rgba(28, 27, 25, .10);
+  font-family: var(--font-sans); font-size: 13px; line-height: 1; white-space: nowrap; opacity: 0; transition: opacity var(--dur-s) var(--ease); }
+.cursor-tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+.cursor-tag.on { opacity: 1; }
+@media (hover: none) {  /* phones: no hover, so the words stay on */
+  .tile .ov { opacity: 1; transform: none; min-height: 55%; padding: 14px; }
+  .tile .ct { font-size: 22px; }
+  .tile .cl { font-size: 13px; }
+  .cursor-tag { display: none; }
 }
-@media (hover: none) { .tile .info { position: static; opacity: 1; transform: none; max-width: none; background: var(--bg); padding: 8px 2px 10px; } .tile .info .d { display: none; } }
+@media (max-width: 600px) { .tile { aspect-ratio: 3 / 2; } }
 /* project label: card linking to the live product (Notion "Link") */
 .links { margin: var(--s3) 0; }
 .links .muted { margin-top: var(--s1); }
