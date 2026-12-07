@@ -858,10 +858,11 @@ def write_pages(projects, lang):
 
     # home
     center = f'<p class="intro">{E(T(CONTENT["site"], "intro", lang))}</p>'
+    mice = ""  # the Kitchen Mice scene now sits under the selected projects
     if any(p["slug"] == "mouse" for p in projects) and (ROOT / "work" / "mouse" / "play" / "index.html").exists():
         r = "../" if lang == "zh" else ""
         v = int((ROOT / "work" / "mouse" / "play" / "index.html").stat().st_mtime)
-        center += (f'<figure class="mice"><iframe src="{r}work/mouse/play/?embed{"&amp;lang=zh" if lang == "zh" else ""}&amp;v={v}" '
+        mice = (f'<figure class="mice"><iframe src="{r}work/mouse/play/?embed{"&amp;lang=zh" if lang == "zh" else ""}&amp;v={v}" '
                    f'title="The Kitchen Mice" loading="lazy"></iframe></figure>'
                    '<script>addEventListener("message",function(e){var h=e.data&&e.data.kitchenMiceHeight;'
                    'if(h)document.querySelector(".mice iframe").style.height=h+"px";});</script>')
@@ -898,8 +899,9 @@ def write_pages(projects, lang):
     btns = '<button type="button" data-g="" aria-pressed="true">%s</button>' % ("全部" if lang == "zh" else "All") + "".join(
         '<button type="button" data-g="%s" aria-pressed="false">%s</button>' % (g, E(MEDIA_ZH[g] if lang == "zh" else MEDIA_EN.get(g, g))) for g in present)
     tag = '<div class="cursor-tag" aria-hidden="true"><i></i>%s</div>' % ("查看作品" if lang == "zh" else "View project")
-    center += ('<section class="collage cards" aria-label="%s"><div class="filters cfilter">%s</div><div class="list">%s</div><a class="next" href="all/">%s</a>%s</section>'
-               % ("作品" if lang == "zh" else "Works", btns, "".join(tiles), u["seeall"], tag) + HOVER_JS + COLLAGE_JS) if tiles else ""
+    center += ('<section class="collage cards" aria-label="%s"><p class="group">( %s )</p><div class="filters cfilter">%s</div><div class="list">%s</div><a class="next" href="all/">%s</a>%s</section>'
+               % ("作品" if lang == "zh" else "Works", "精選作品" if lang == "zh" else "Selected Projects", btns, "".join(tiles), u["seeall"], tag) + HOVER_JS + COLLAGE_JS) if tiles else ""
+    center += mice
     SHOW_ROADMAP = False  # hidden for now; set True to bring ( Roadmap ) back on the home page
     if SHOW_ROADMAP:
         center += roadmap_html(projects, lang)

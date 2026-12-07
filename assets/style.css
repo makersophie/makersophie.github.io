@@ -198,9 +198,11 @@ figcaption { font-family: var(--font-sans); font-size: var(--fs-meta); letter-sp
 .skills > .group { text-align: left; margin-bottom: var(--s5); }
 /* home: works collage under the columns, edge to edge with the page margins */
 /* home: works collage under the mice, same width; two staggered columns */
-.collage { margin: var(--s3) calc(-1 * var(--gap)) 0; padding: 0 clamp(96px, calc(14% + 13.44px), 220px); }
+.collage { margin: var(--s5) calc(-1 * var(--gap)) 0; padding: 0 clamp(96px, calc(14% + 13.44px), 220px); }
 @container (max-width: 603px) { .collage { padding: 0 12px; } }
-.collage .filters { margin-bottom: var(--s3); } /* same look as the View all filters */
+.collage .filters { margin-bottom: var(--s3); }
+.collage > .group { text-align: center; margin: 0 0 var(--s2); }
+.home .collage ~ .mice { margin-top: var(--s6); } /* same look as the View all filters */
 .tile[hidden] { display: none; }
 /* project cards: wide picture; on hover a dark fade rises from the bottom with the title and one line */
 .collage .list { display: flex; flex-direction: column; gap: var(--s5); }
@@ -377,7 +379,7 @@ figcaption { font-family: var(--font-sans); font-size: var(--fs-meta); letter-sp
 .project h1 { font-size: var(--fs-h1); line-height: 1.15; }
 .project h1 .sub { font-size: var(--fs-h3); line-height: 1.35; color: var(--ink); display: inline-block; margin-top: var(--s2); }
 .doc h3 { font-size: var(--fs-h4); line-height: 1.4; font-weight: var(--w-medium); }
-.selected > .group, .skills > .group, .roadmap > .group { font-family: var(--font); font-size: var(--fs-h3); letter-spacing: 0; line-height: 1.3; color: var(--ink); } /* serif section titles on the home page */
+.selected > .group, .skills > .group, .roadmap > .group, .collage > .group { font-family: var(--font); font-size: var(--fs-h3); letter-spacing: 0; line-height: 1.3; color: var(--ink); } /* serif section titles on the home page */
 .sel h2 { font-size: var(--fs-h5); line-height: 1.5; font-weight: var(--w-medium); }
 /* H6: the only sans-serif level. Serif carries the content, sans carries the labels, like a museum wall label */
 .group, .viewall, .muted, .tag, .filters button, .feed li .muted, .card .muted {
