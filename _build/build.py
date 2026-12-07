@@ -606,10 +606,10 @@ def skills_html(projects, lang):
             % ("我會做的事" if lang == "zh" else "What I do", "".join(tiles)))
 
 
-# home collage filter: Digital Design (= Screen), Physical Design, Space Design, Service & Research, Experiment
-MEDIA_GROUPS = ["Digital", "Physical", "Spatial", "Service", "Experiment"]
-MEDIA_EN = {"Digital": "Digital Design", "Physical": "Physical Design", "Spatial": "Space Design", "Service": "Service & Research", "Experiment": "Experiment"}
-MEDIA_ZH = {"Digital": "數位設計", "Physical": "實體設計", "Spatial": "空間設計", "Service": "服務與研究", "Experiment": "實驗"}
+# home collage filter: Digital Design (= Screen), Tangible Design (= Physical + Spatial), Service & Research, Experiment
+MEDIA_GROUPS = ["Digital", "Tangible", "Service", "Experiment"]
+MEDIA_EN = {"Digital": "Digital Design", "Tangible": "Tangible Design", "Service": "Service & Research", "Experiment": "Experiment"}
+MEDIA_ZH = {"Digital": "數位設計", "Tangible": "實體與空間設計", "Service": "服務與研究", "Experiment": "實驗"}
 MEDIUM_OVERRIDE = {}  # slug -> group, when a project should sit in another group than its Interaction
 COLLAGE_SKIP = {"Hackathon"}  # Interaction types left out of the home collage
 
@@ -618,7 +618,7 @@ def medium_of(p):
     if p["slug"] in MEDIUM_OVERRIDE:
         return MEDIUM_OVERRIDE[p["slug"]]
     k = kind_of(p)
-    return {"Screen": "Digital"}.get(k, k)  # Physical, Spatial, Service, Experiment, Hackathon keep their name
+    return {"Screen": "Digital", "Physical": "Tangible", "Spatial": "Tangible"}.get(k, k)  # Service, Experiment, Hackathon keep their name
 
 
 COLLAGE_JS = """<script>
@@ -630,7 +630,7 @@ COLLAGE_JS = """<script>
   }
   sec.querySelectorAll('.cfilter button').forEach(function (b) {
     b.addEventListener('click', function () {
-      sec.querySelectorAll('.cfilter button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      sec.querySelectorAll('.cfilter button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
       var g = b.dataset.g, n = 0;
       tiles.forEach(function (t) {
         var show = !g || t.dataset.g === g;
@@ -893,9 +893,9 @@ def write_pages(projects, lang):
     # two columns under the mice, filled left, right, left... so the order reads across; the right one starts lower
     cols = '<div class="col">%s</div><div class="col">%s</div>' % ("".join(tiles[0::2]), "".join(tiles[1::2]))
     present = [g for g in MEDIA_GROUPS if any('data-g="%s"' % g in t for t in tiles)]
-    btns = '<button type="button" data-g="" class="on">%s</button>' % ("全部" if lang == "zh" else "All") + "".join(
-        '<button type="button" data-g="%s">%s</button>' % (g, E(MEDIA_ZH[g] if lang == "zh" else MEDIA_EN.get(g, g))) for g in present)
-    center += ('<section class="collage" aria-label="%s"><div class="cfilter">%s</div><div class="cols">%s</div><a class="next" href="all/">%s</a></section>'
+    btns = '<button type="button" data-g="" aria-pressed="true">%s</button>' % ("全部" if lang == "zh" else "All") + "".join(
+        '<button type="button" data-g="%s" aria-pressed="false">%s</button>' % (g, E(MEDIA_ZH[g] if lang == "zh" else MEDIA_EN.get(g, g))) for g in present)
+    center += ('<section class="collage" aria-label="%s"><div class="filters cfilter">%s</div><div class="cols">%s</div><a class="next" href="all/">%s</a></section>'
                % ("作品" if lang == "zh" else "Works", btns, cols, u["seeall"]) + HOVER_JS + COLLAGE_JS) if tiles else ""
     SHOW_ROADMAP = False  # hidden for now; set True to bring ( Roadmap ) back on the home page
     if SHOW_ROADMAP:
