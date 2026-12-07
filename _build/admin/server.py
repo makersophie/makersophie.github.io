@@ -672,7 +672,7 @@ class H(BaseHTTPRequestHandler):
                 src = safe_path(folder, q["ref"][0])
                 w = min(int(q.get("w", ["800"])[0]), 2000)
                 if src.suffix.lower() == ".gif" and q.get("anim") and src.stat().st_size < 20e6:
-                    return self.send(200, src.read_bytes(), "image/gif", {"Cache-Control": "max-age=3600"})
+                    return self.send(200, src.read_bytes(), "image/gif", {"Cache-Control": "no-cache"})
                 t = make_thumb(src, w)
                 if not t:
                     return self.send(404, "no preview", "text/plain")
@@ -680,7 +680,7 @@ class H(BaseHTTPRequestHandler):
                 self.send_response(200)
                 self.send_header("Content-Type", "image/jpeg")
                 self.send_header("Content-Length", str(len(data)))
-                self.send_header("Cache-Control", "max-age=86400")
+                self.send_header("Cache-Control", "no-cache")  # file names get reused after renames, so never trust a cached thumbnail
                 self.end_headers()
                 self.wfile.write(data)
                 return

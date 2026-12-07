@@ -321,7 +321,10 @@
     ],
     "fit": "text"
    }
-  ]
+  ],
+  "hero": {
+   "crop": "16/9"
+  }
  },
  "ihope": {
   "sections": [
@@ -507,5 +510,14 @@
   "hero": {
    "crop": "16/9"
   }
+ },
+ "_home": {
+  "selected": [
+   "joogie",
+   "voice-lamp",
+   "jubodc",
+   "ihope"
+  ],
+  "skills": {}
  }
 }

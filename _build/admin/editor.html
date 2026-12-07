@@ -175,6 +175,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const KINDS = ['Physical', 'Spatial', 'Screen', 'Service'];
 const KIND_ZH = { Physical: '實體', Spatial: '空間', Screen: '螢幕', Service: '服務', Other: '其他' };
 const FIELD_ZH = { 'Space Design': '空間設計', 'Research': '研究', 'Physical Computing': '物理運算', 'Creative works': '創作', 'UX design': '使用者經驗設計', 'Spatial Interaction': '空間互動', 'Service Design': '服務設計' };
+const BOOT = Date.now();  // fresh thumbnail URLs per page load: file names are reused after renames
 let S = { pan: null, slug: null, lang: 'en', projects: [], data: null, dirty: false, drag: null };
 
 async function api(path, body) {
@@ -188,7 +189,7 @@ function dirty(v = true) { S.dirty = v; document.body.classList.toggle('dirty', 
 addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
 
 const thumb = (it, w = 1400) => it.kind === 'youtube' ? (it.yt ? `https://img.youtube.com/vi/${it.yt}/hqdefault.jpg` : '')
-  : `/thumb?slug=${encodeURIComponent(S.slug)}&ref=${encodeURIComponent(it.ref)}&w=${w}${it.kind === 'gif' && w > 400 ? '&anim=1' : ''}`;
+  : `/thumb?slug=${encodeURIComponent(S.slug)}&ref=${encodeURIComponent(it.ref)}&w=${w}${it.kind === 'gif' && w > 400 ? '&anim=1' : ''}&b=${BOOT}`;
 const badge = it => ({ video: '影片', gif: 'GIF', youtube: 'YouTube' }[it.kind] || '');
 const T = k => (S.lang === 'zh' && S.data.fields[k + '_zh']) || S.data.fields[k] || '';
 
@@ -248,17 +249,6 @@ function renderHome() {
   const pic = p => p.cover ? `<img src="${p.cover}" alt="" draggable="false">` : '<span class="ph"></span>';
   let h = `<h1>${zh ? '首頁' : 'Home'}</h1>`;
   h += `<p class="home-intro">${esc((zh && H.intro_zh) || H.intro || '')}</p><p class="doc-hint ui" style="text-align:left;margin:0">自我介紹在 Notion 的 Portfolio Redesign 頁修改。下面是老鼠互動，再下面是精選作品。</p>`;
-  h += `<p class="group home-sec">( ${zh ? '我會做的事' : 'What I do'} )　<span class="ui" style="color:var(--muted)">把照片、影片或 GIF 從 Finder 拖到格子上替換；文字在 Notion 改</span></p><div class="skg">`;
-  h += (H.skills || []).map(s => {
-    const m = s.media, src = m && `/preview?slug=_home&ref=${encodeURIComponent(m.ref)}`;
-    const vis = m ? (m.kind === 'image' ? `<img src="/thumb?slug=_home&ref=${encodeURIComponent(m.ref)}&w=800" alt="">` : `<video data-sk="${s.key}" src="${src}" muted autoplay loop playsinline></video>`)
-      : (s.fallback ? `<img src="${s.fallback}" alt="">` : '') + (s.fallback_hover ? `<video src="${s.fallback_hover}" muted autoplay loop playsinline></video>` : '');
-    const tag = m ? '自訂' : `預設：${esc(s.project || '作品')}的封面`;
-    const trim = m && m.kind !== 'image' ? `<div class="trim ui"><span>開始</span><input type="range" data-sks="${s.key}" min="0" max="1" step="0.1" value="${m.start || 0}"><span data-sksv="${s.key}"></span><span>結束</span><input type="range" data-ske="${s.key}" min="0" max="1" step="0.1" value="${m.end ?? 1}"><span data-skev="${s.key}"></span></div>` : '';
-    return `<div class="skt"><div class="box" data-skdrop="${s.key}">${vis}<span class="k ui">${tag}</span><span class="drophint ui">拖照片或影片到這裡替換</span></div>${trim}
-      <h3>${esc((zh && s.title_zh) || s.title)}</h3><p>${esc((zh && s.line_zh) || s.line || '')}</p>
-      ${m ? `<button class="tool ui" data-skrm="${s.key}" style="margin-top:6px">回到預設</button>` : ''}</div>`;
-  }).join('') + '</div>';
   h += `<p class="group home-sec">( ${zh ? '精選作品' : 'Selected Projects'} )　<span class="ui" style="color:var(--muted)">拖動排序，順序就是首頁上的順序</span></p>`;
   h += H.selected.length ? H.selected.map((s, i) => { const p = by[s]; return `<div class="hrow" draggable="true" data-hs="${i}"><span class="num">${String(i + 1).padStart(2, '0')}</span>${pic(p)}<span class="t"><b>${name(p)}</b><span>${line(p)}</span>${p.hover ? '' : `<span class="ui" style="display:block;color:#b0b0b0">還沒有首頁動態，可在作品頁右欄加入</span>`}</span><span class="ui"><button class="tool" data-hact="up" data-i="${i}">↑</button><button class="tool" data-hact="down" data-i="${i}">↓</button><button class="tool" data-hact="rm" data-i="${i}">移出</button><button class="tool" data-go-p="${s}">編輯作品</button></span></div>`; }).join('')
     : '<div class="slot ui">還沒有精選作品，從下面加入</div>';
@@ -541,6 +531,11 @@ document.addEventListener('drop', async e => {
   }
   else if (t.dataset.drop === 'cover') S.data.cover = items[0];
   else if (t.classList.contains('ins')) S.data.blocks.splice(+t.dataset.ins, 0, { type: 'media', layout: items.length === 2 ? 'half' : 'full', items });
+  else if (t.dataset.drop === 'block' && t.dataset.b === 'hero') {  // the hero holds one picture: a new one replaces it
+    const h = blockAt('hero'), [first, ...extra] = items;
+    h.items.filter(x => x !== first).forEach(backToTray); extra.forEach(backToTray);
+    h.items = [first];
+  }
   else if (t.dataset.drop === 'block') blockAt(t.dataset.b).items.push(...items);
   // the block an image was moved out of disappears when it is left empty (the hero stays)
   if (src && !src.items.length && src !== S.data.hero) S.data.blocks = S.data.blocks.filter(b => b !== src);

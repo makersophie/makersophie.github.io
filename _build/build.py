@@ -572,6 +572,137 @@ def skills_html(projects, lang):
             % ("我會做的事" if lang == "zh" else "What I do", "".join(tiles)))
 
 
+MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def roadmap_html(projects, lang):
+    """( Roadmap ): projects as bars by Notion Date (start to end) in interaction lanes, plus this site's releases from git."""
+    import datetime
+    today = datetime.date.today()
+    def d(s):
+        try:
+            return datetime.date.fromisoformat(str(s)[:10])
+        except Exception:
+            return None
+    bars = []
+    for p in projects:
+        s, e = d(p.get("date")), d(p.get("date_end"))
+        if not s:
+            continue
+        wip = p.get("status") in ("To Do", "In Progress")
+        e = e or (today if wip else s + datetime.timedelta(days=30))
+        bars.append((p, s, e, wip or e > today))
+    commits = {}
+    try:
+        out = subprocess.run(["git", "-C", str(ROOT), "log", "--date=short", "--format=%ad\t%s"], capture_output=True, text=True).stdout
+        for line in out.splitlines():
+            day, _, msg = line.partition("\t")
+            if d(day) and not msg.startswith("Update site from admin"):  # one dot per month of releases
+                commits.setdefault(day[:7] + "-01", []).append((day, msg))
+    except Exception:
+        pass
+    if not bars and not commits:
+        return ""
+    y0 = min([2025] + [s.year for _, s, _, _ in bars])
+    y1 = max([today.year] + [e.year for _, _, e, _ in bars] + [d(k).year for k in commits])
+    def m(x):  # months since Jan of the first year
+        return (x.year - y0) * 12 + x.month - 1 + (x.day - 1) / 31
+    n = (y1 - y0 + 1) * 12
+    def span(s, e):
+        if lang == "zh":
+            a = f"{s.year} 年 {s.month} 月"
+            return a + (" – " + (f"{e.month} 月" if e.year == s.year else f"{e.year} 年 {e.month} 月") if (e.year, e.month) != (s.year, s.month) else "")
+        a = f"{MON_EN[s.month - 1]} {s.year}"
+        return a + (f" – {MON_EN[e.month - 1]} {e.year}" if (e.year, e.month) != (s.year, s.month) else "")
+    r = "../" if lang == "zh" else ""
+    lanes = []
+    for k in INTERACTIONS:
+        rows, items = [], []
+        for p, s, e, wip in sorted((b for b in bars if kind_of(b[0]) == k), key=lambda b: b[1]):
+            row = next((i for i, last in enumerate(rows) if last < s), None)
+            if row is None:
+                rows.append(e); row = len(rows) - 1
+            else:
+                rows[row] = e
+            note = " · ".join(x for x in [T(p, "oneliner", lang)] if x)
+            items.append('<a class="rm-bar%s" href="%swork/%s/" data-s="%.3f" data-e="%.3f" data-row="%d" data-t="%s" data-d="%s" data-o="%s">%s</a>' % (
+                " wip" if wip else "", r, p["slug"], m(s), m(e) + 1 / 31, row, E(T(p, "title", lang)),
+                E(span(s, e) + (" · " + ("進行中" if lang == "zh" else "in progress") if wip else "")), E(note), E(T(p, "title", lang))))
+        if items:
+            lanes.append('<div class="rm-lane"><span class="rm-lab">%s</span><div class="rm-track" style="--rows:%d">%s</div></div>'
+                         % (E(kind_name(k, lang)), len(rows), "".join(items)))
+    if commits:
+        dots = []
+        for month, ms in sorted(commits.items()):
+            x = d(month)
+            days = sorted({dd for dd, _ in ms})
+            mid = d(days[len(days) // 2])
+            label = (f"{x.year} 年 {x.month} 月 · {len(ms)} 次更新") if lang == "zh" else (f"{MON_EN[x.month - 1]} {x.year} · {len(ms)} release{'s' if len(ms) > 1 else ''}")
+            latest = [msg for _, msg in ms[:3]]  # git log is newest first
+            dots.append('<span class="rm-dot" tabindex="0" data-s="%.3f" data-t="%s" data-d="%s" data-o="%s"></span>' % (
+                m(mid), E("makersophie.github.io"), E(label), E(("最新：" if lang == "zh" else "Latest: ") + " / ".join(latest))))
+        lanes.append('<div class="rm-lane site"><span class="rm-lab">%s</span><div class="rm-track" style="--rows:1">%s</div></div>'
+                     % ("這個網站" if lang == "zh" else "This site", "".join(dots)))
+    years = list(range(y0, y1 + 1))
+    ctl = "".join('<button type="button" data-y="%s"%s>%s</button>' % (y, ' class="on"' if y == "all" else "", f"{y0}–{y1}" if y == "all" else y)
+                  for y in ["all"] + years)
+    return ('<section class="roadmap"><p class="group">( %s )</p><div class="rm-ctl">%s</div>'
+            '<div class="rm-scroll"><div class="rm" data-y0="%d" data-n="%d" data-today="%.3f" data-lang="%s">'
+            '<div class="rm-lane rm-head"><span class="rm-lab"></span><div class="rm-track rm-months"></div></div>%s</div></div>'
+            '<div class="rm-tip" hidden></div></section>' % ("路線圖" if lang == "zh" else "Roadmap", ctl, y0, n, m(today), lang, "".join(lanes))) + ROADMAP_JS
+
+
+ROADMAP_JS = """<script>
+(function () {
+  var rm = document.querySelector('.rm'); if (!rm) return;
+  var y0 = +rm.dataset.y0, n = +rm.dataset.n, today = +rm.dataset.today, zh = rm.dataset.lang === 'zh';
+  var MON = zh ? ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'] : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var tip = document.querySelector('.rm-tip'), months = rm.querySelector('.rm-months');
+  function layout(a, b) {
+    var w = b - a, pct = function (x) { return (x - a) / w * 100; };
+    months.innerHTML = '';
+    for (var i = Math.ceil(a); i < b; i++) {
+      var s = document.createElement('span'), mo = ((i % 12) + 12) % 12;
+      s.style.left = pct(i) + '%'; s.textContent = w > 12 ? (mo === 0 ? MON[mo] + ' ' + (y0 + Math.floor(i / 12)) : (mo % 3 ? '' : MON[mo])) : MON[mo];
+      if (mo === 0) s.className = 'yr'; months.appendChild(s);
+    }
+    rm.querySelectorAll('.rm-bar').forEach(function (el) {
+      var s = Math.max(+el.dataset.s, a), e = Math.min(+el.dataset.e, b);
+      el.hidden = e <= a || s >= b;
+      el.style.left = pct(s) + '%'; el.style.width = Math.max(pct(e) - pct(s), 1.2) + '%'; el.style.top = (+el.dataset.row * 30) + 'px';
+    });
+    rm.querySelectorAll('.rm-dot').forEach(function (el) { var x = +el.dataset.s; el.hidden = x < a || x > b; el.style.left = pct(x) + '%'; });
+    rm.querySelectorAll('.rm-track').forEach(function (t) {
+      var l = t.querySelector('.rm-now') || t.appendChild(Object.assign(document.createElement('i'), { className: 'rm-now' }));
+      l.hidden = today < a || today > b; l.style.left = pct(today) + '%';
+    });
+  }
+  document.querySelectorAll('.rm-ctl button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.rm-ctl button').forEach(function (x) { x.classList.toggle('on', x === btn); });
+      var y = btn.dataset.y; if (y === 'all') layout(0, n); else { var k = (+y - y0) * 12; layout(k, k + 12); }
+      tip.hidden = true;
+    });
+  });
+  function show(el, ev) {
+    tip.innerHTML = '<b></b><span></span><p></p>';
+    tip.children[0].textContent = el.dataset.t; tip.children[1].textContent = el.dataset.d; tip.children[2].textContent = el.dataset.o || '';
+    tip.hidden = false;
+    var box = rm.closest('.roadmap').getBoundingClientRect(), r = el.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left - box.left, 0), box.width - 280);
+    tip.style.left = x + 'px'; tip.style.top = (r.bottom - box.top + 8) + 'px';
+  }
+  rm.querySelectorAll('.rm-bar, .rm-dot').forEach(function (el) {
+    el.addEventListener('mouseenter', function (ev) { show(el, ev); });
+    el.addEventListener('focus', function (ev) { show(el, ev); });
+    el.addEventListener('mouseleave', function () { tip.hidden = true; });
+    el.addEventListener('blur', function () { tip.hidden = true; });
+  });
+  layout(0, n);
+})();
+</script>"""
+
+
 HOVER_JS = """<script>
 document.querySelectorAll('.sel .pic video, .sk .pic video').forEach(function (v) {
   var a = v.closest('.sel, .sk');
@@ -661,7 +792,6 @@ def write_pages(projects, lang):
                    f'title="The Kitchen Mice" loading="lazy"></iframe></figure>'
                    '<script>addEventListener("message",function(e){var h=e.data&&e.data.kitchenMiceHeight;'
                    'if(h)document.querySelector(".mice iframe").style.height=h+"px";});</script>')
-    center += skills_html(projects, lang)
     # selected projects: chosen and ordered in the admin's home view (layout.json "_home");
     # until that exists, Tier = Feature in Notion, in Notion's Order
     home = LAYOUT.get("_home") if isinstance(LAYOUT.get("_home"), dict) else {}
@@ -689,6 +819,7 @@ def write_pages(projects, lang):
         center += ('<section class="selected"><p class="group">( %s )</p>%s<a class="next" href="all/">%s</a></section>'
                    % ("精選作品" if lang == "zh" else "Selected Projects", "".join(rows), u["seeall"]))
         center += HOVER_JS
+    center += roadmap_html(projects, lang)
     feed = [f for f in CONTENT["projects"] if f.get("type") in FEED_TYPES]
     feed.sort(key=lambda f: f.get("date") or "", reverse=True)
     lis = []
