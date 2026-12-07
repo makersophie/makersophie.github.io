@@ -896,11 +896,12 @@ def write_pages(projects, lang):
             g, p["slug"], pic, '<span class="cw">%s</span>' % E(T(p, "with", lang)) if T(p, "with", lang) else "",
             E(title), '<span class="cl">%s</span>' % E(line) if line else ""))
     present = [g for g in MEDIA_GROUPS if any('data-g="%s"' % g in t for t in tiles)]
+    SHOW_FILTERS = False  # the Digital / Tangible / Service filter above the cards; True brings it back
     btns = '<button type="button" data-g="" aria-pressed="true">%s</button>' % ("全部" if lang == "zh" else "All") + "".join(
         '<button type="button" data-g="%s" aria-pressed="false">%s</button>' % (g, E(MEDIA_ZH[g] if lang == "zh" else MEDIA_EN.get(g, g))) for g in present)
     tag = '<div class="cursor-tag" aria-hidden="true"><i></i>%s</div>' % ("查看作品" if lang == "zh" else "View project")
-    center += ('<section class="collage cards" aria-label="%s"><p class="group">( %s )</p><div class="filters cfilter">%s</div><div class="list">%s</div><a class="next" href="all/">%s</a>%s</section>'
-               % ("作品" if lang == "zh" else "Works", "精選作品" if lang == "zh" else "Selected Projects", btns, "".join(tiles), u["seeall"], tag) + HOVER_JS + COLLAGE_JS) if tiles else ""
+    center += ('<section class="collage cards" aria-label="%s"><p class="group">( %s )</p>%s<div class="list">%s</div><a class="next" href="all/">%s</a>%s</section>'
+               % ("作品" if lang == "zh" else "Works", "精選作品" if lang == "zh" else "Selected Projects", '<div class="filters cfilter">%s</div>' % btns if SHOW_FILTERS else "", "".join(tiles), u["seeall"], tag) + HOVER_JS + COLLAGE_JS) if tiles else ""
     center += mice
     SHOW_ROADMAP = False  # hidden for now; set True to bring ( Roadmap ) back on the home page
     if SHOW_ROADMAP:

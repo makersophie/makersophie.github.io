@@ -201,7 +201,7 @@ figcaption { font-family: var(--font-sans); font-size: var(--fs-meta); letter-sp
 .collage { margin: var(--s5) calc(-1 * var(--gap)) 0; padding: 0 clamp(96px, calc(14% + 13.44px), 220px); }
 @container (max-width: 603px) { .collage { padding: 0 12px; } }
 .collage .filters { margin-bottom: var(--s3); }
-.collage > .group { text-align: center; margin: 0 0 var(--s2); }
+.collage > .group { text-align: center; margin: 0 0 var(--s4); }
 .home .collage ~ .mice { margin-top: var(--s6); } /* same look as the View all filters */
 .tile[hidden] { display: none; }
 /* project cards: wide picture; on hover a dark fade rises from the bottom with the title and one line */
