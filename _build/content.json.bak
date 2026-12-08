@@ -1,0 +1,831 @@
+{
+ "site": {
+  "email": "yihsuanlee98@gmail.com",
+  "intro": "Sophie Lee designs care and assistive technology that supports both the people who need care and the people who give it.",
+  "intro_zh": "李怡萱設計照護與輔助科技，同時支持需要照顧的人，以及給予照顧的人。"
+ },
+ "about": {
+  "bio": "I started my career at Jubo, designing digital products for healthcare, where I learned that the real design problem is rarely the interface itself. I spent two years designing scheduling and records tools for daycare staff, leading the work from research to handoff.\n\nI'm now pursuing an MFA in Interaction Design at SVA in New York, working on service design, assistive technology, and the spaces where design decisions have real human stakes. I like to break a problem down, build something, and test it with the people it's for.\n\nOutside of projects, I think about how physical spaces shape social behavior, why useful things often go unused, and how to make research feel less extractive.",
+  "side": "### Currently\n\nMFA Interaction Design, School of Visual Arts, New York\n\n### Open to\n\nFull-time product and interaction design roles, 2027\n\n### Experience\n\nUX Designer, Jubo, Taipei, 2022 to 2023\n\nUX Design Intern, 3drens Inc., Taipei, 2023",
+  "bio_zh": "我的職涯從 Jubo 開始，為醫療照護設計數位產品，也在那裡學到：真正的設計問題，很少是介面本身。我花了兩年為日照中心員工設計排班和紀錄工具，從研究一路帶到交付開發。\n\n我現在在紐約 SVA 攻讀互動設計碩士，專注在服務設計、輔具科技，以及那些設計決定會真正影響人的場域。我喜歡把問題拆開、動手做出東西，再和真正會使用的人一起測試。\n\n專案之外，我常思考實體空間如何影響人的社交行為、為什麼有用的東西常常沒人用，以及怎麼讓研究不那麼像在「索取」。",
+  "side_zh": "### 現在\n\n互動設計碩士，紐約視覺藝術學院（SVA）\n\n### 尋找\n\n2027 年全職產品與互動設計職位\n\n### 經歷\n\nUX 設計師，Jubo 智齡科技，台北，2022 至 2023\n\nUX 設計實習生，3drens，台北，2023"
+ },
+ "projects": [
+  {
+   "title": "Voice Lamp",
+   "slug": "voice-lamp",
+   "order": 1,
+   "room": "Objects",
+   "type": "Project",
+   "status": "Published",
+   "year": 2025,
+   "field": [
+    "Research",
+    "Physical Computing"
+   ],
+   "subtitle": "A reading lamp that reads aloud",
+   "oneliner": "A reading lamp that reads medication labels aloud for older adults with low vision. One button, no screen.",
+   "role": "Solo project: research, hardware, programming, 3D modeling",
+   "context": "SVA MFA Interaction Design. Exhibited at SVA Open Studio.",
+   "date": "2025-11-01",
+   "doc": "### It started with my mom\n\nEvery morning she faced a row of medicine bottles printed in tiny type. She was never quite sure she had the right pill. What she needed wasn't a new device to learn. She needed to read the label in front of her, the way she always had, under the lamp already on her table.\n\n### Put the technology inside something familiar\n\nReading already needs light, and a lamp already belongs on the table. Before committing, I tested a paper concept with 10 people about their own vision difficulties. Research showed vision was only part of the problem: memory, cognition, and hearing all shaped the design. The pattern: anything unfamiliar gets abandoned.\n\n### It worked technically. It didn't work for people.\n\nMy first prototype used a laptop camera with local OCR and text-to-speech. It worked, but testers didn't know when it would trigger, and the voice felt mechanical. The barrier wasn't vision. It was familiarity.\n\n### Three changes\n\nA more natural voice, so the response sounds like a person. A glowing button, so users know the lamp heard them. A louder speaker, so no one wonders whether it worked. Testing also surfaced a new problem: English drug names were hard to understand even when read aloud.\n\n### Final prototype\n\nRaspberry Pi Zero 2 W, camera module, high-volume speaker, one physical button, 3D-printed base. Place a label or letter under the light, press the button, and the lamp reads it aloud. Shown at SVA Open Studio for live demos.\n\n### What I learned\n\nPragmatic hardware choices: I started on ESP32 and switched to Raspberry Pi when the connection proved unreliable. One person, two months, from research to manufacturing. And design problems expand as you build: it began with vision and ended with familiarity, language, and autonomy.\n\n# 中文\n\n### 從我媽媽開始\n\n每天早上，她都要面對一整排印著小字的藥罐，從來不太確定自己拿對了藥。她需要的不是一台要重新學的新裝置，而是像平常一樣，在桌上那盞燈下，讀懂眼前的標籤。\n\n### 把科技放進熟悉的東西裡\n\n閱讀本來就需要光，檯燈本來就在桌上。在決定方向之前，我先拿紙本概念，和 10 位受訪者聊他們自己的視力困擾。研究發現，視力只是問題的一部分：記憶、認知和聽力都會影響設計。共同的規律是：任何陌生的東西，最後都會被放棄。\n\n### 技術上可行，對人卻不可行\n\n第一個原型用筆電鏡頭搭配本機 OCR 和語音合成。它能運作，但測試者不知道什麼時候會觸發，聲音也太像機器。真正的障礙不是視力，而是熟悉感。\n\n### 三個改變\n\n更自然的聲音，讓回應聽起來像人。會發光的按鈕，讓使用者知道檯燈聽到了。更大聲的喇叭，讓人不用懷疑有沒有成功。測試也發現新問題：英文藥名就算念出來，還是很難聽懂。\n\n### 最終原型\n\nRaspberry Pi Zero 2 W、相機模組、高音量喇叭、一顆實體按鈕和 3D 列印底座。把標籤或信件放在燈下、按下按鈕，檯燈就會念出來。在 SVA Open Studio 現場展示。\n\n### 我學到的事\n\n務實地選擇硬體：我從 ESP32 開始，連線不穩定時就改用 Raspberry Pi。一個人、兩個月，從研究做到製作。設計問題也會在動手的過程中擴大：一開始是視力，最後變成熟悉感、語言和自主。\n",
+   "interaction": "Physical",
+   "site": "Live",
+   "tier": "Feature",
+   "subtitle_zh": "會把字念出來的檯燈",
+   "oneliner_zh": "一盞會把藥袋標籤念出來的檯燈，為低視力的長輩設計。一個按鈕，沒有螢幕。",
+   "role_zh": "個人專案：研究、硬體、程式、3D 建模",
+   "context_zh": "SVA 互動設計碩士。於 SVA Open Studio 展出。",
+   "date_end": "2025-12-31",
+   "headline": "A reading lamp that reads medication labels aloud, so older adults with low vision can manage their medicine on their own, and their families have one less thing to check.",
+   "headline_zh": "一盞會把藥袋標籤唸出來的檯燈，讓低視力長輩能自己管理用藥，家人也少一件要確認的事。",
+   "with": "Products · SVA IxD",
+   "card_title": "Voice Lamp: Reading Medicine Independently",
+   "with_zh": "產品 · SVA 互動設計",
+   "card_title_zh": "Voice Lamp：自己讀懂藥袋"
+  },
+  {
+   "title": "Joogie - Robot",
+   "slug": "joogie",
+   "order": 2,
+   "room": "Objects",
+   "type": "Project",
+   "status": "Published",
+   "year": 2026,
+   "field": [
+    "Research",
+    "Physical Computing"
+   ],
+   "tag": "New",
+   "subtitle": "Small moves. Stronger years.",
+   "oneliner": "A home robot that notices busy adults (between 40s-60s) resting too long after meals and invites them, with family, into a few minutes of movement.",
+   "role": "Research, interaction design, prototyping, within team of 2 person.",
+   "context": "Stanford Center on Longevity Design Challenge",
+   "date": "2026-09-22",
+   "doc": "## Documentation\n\n### Problem\n\nAdults in their 40s to 60s, the \"sandwich generation,\" care for aging parents and support children while still working full time. It is also when health starts to slip: 53% of adults aged 35 to 64 live with two or more chronic conditions, often unmanaged. A small habit would help, since even 2 to 5 minutes of light walking after a meal lowers the blood-sugar spike. But after dinner, most people sink into the sofa.\n\n### Insights\n\nWe interviewed eight people in Taiwan and South Korea and ran a co-design workshop with four of them.\n\n- **Time and energy, not motivation.** They know exercise matters. 88% of carers who want to exercise more say they don't have the time.\n- **Advice feels like nagging.** When people are exhausted, being told to move makes them tune out. A gentle invitation lands better.\n- **Setup kills the habit.** Our earlier ideas, a light-up floor mat and a small exercise machine, felt like too much. \"It should be simpler.\"\n- **Together keeps it going.** \"Feeling belonged and doing it together boosts execution power.\"\n\n### Solution\n\nJoogie is a small home robot that comes to you at the right moment. When someone has rested on the sofa for 30 minutes after dinner, it rolls over, wakes them with soft light and music, acknowledges that they're tired, and projects the first step on the floor. Sessions run from a warm-up to a slow jog in place, with nothing to hold or wear. Family can join from their own homes, their steps projected beside yours, so every session adds to a shared path.\n\nNext comes a Wizard-of-Oz test at home with a robot car, projector, and speaker, then a functional prototype with on-device pose detection, so video never leaves the device. A robotics professor reviewed feasibility, and an occupational therapist is helping us design safe sessions.\n\n# 中文\n\n### 問題\n\n40 到 60 歲的「三明治世代」，一邊照顧年邁父母、一邊撐起孩子，還要全職工作。這也是健康開始走下坡的時候：35 到 64 歲的成年人中，有 53% 同時有兩種以上慢性病，而且常常沒有好好控制。其實一個很小的習慣就有幫助：飯後走 2 到 5 分鐘，就能壓低血糖高峰。但晚餐後，大多數人直接陷進沙發。\n\n### 洞察\n\n我們在台灣和南韓訪談了八位受訪者，並和其中四位進行共創工作坊。\n\n- **缺的是時間和力氣，不是動機。** 他們知道運動很重要；想多運動的照顧者中，有 88% 表示沒有時間。\n- **建議聽起來像嘮叨。** 人累的時候，被叫去運動只會讓人關掉耳朵；溫柔的邀請比較容易接受。\n- **準備越多，越難持續。** 我們早期的發光地墊和小型運動器材都太麻煩。「應該要更簡單。」\n- **一起做，才走得久。** 「有歸屬感、大家一起做，會更有執行力。」\n\n### 解法\n\nJoogie 是一台會在對的時刻主動靠近的居家小機器人。當有人晚餐後在沙發上躺了 30 分鐘，它會滾過去，用柔和的燈光和音樂叫醒對方，先體諒對方的疲累，再把第一步投影在地上。每次練習從暖身到原地慢跑，不需要拿任何東西，也不用穿戴裝置。家人可以在自己家裡加入，他們的腳步會投影在你身旁，每一次練習都累積成一起走過的路。\n\n接下來，我們會先用遙控小車、投影機和喇叭在家中做綠野仙蹤測試，再做出搭載裝置端姿勢辨識的可運作原型，讓影像不會離開裝置。一位機器人學教授協助評估了可行性，一位職能治療師正協助我們設計安全的練習內容。\n",
+   "interaction": "Physical",
+   "site": "Live",
+   "tier": "Feature",
+   "oneliner_zh": "一台居家小機器人，會注意到忙碌的大人飯後躺太久，邀請他們和家人一起動幾分鐘。",
+   "subtitle_zh": "動動手腳，強壯晚年。",
+   "role_zh": "桌面研究、用戶訪談、互動設計、3D模型製作、Robotics 製作",
+   "context_zh": "史丹佛長壽中心設計挑戰賽（Stanford Center on Longevity Design Challenge）",
+   "date_end": "2026-12-02",
+   "headline": "A home robot that helps caregivers of both kids and aging parents fit small moments of movement into days spent caring for others.",
+   "headline_zh": "一台居家機器人，幫同時照顧孩子和年邁父母的人，在忙著照顧別人的日子裡，擠出一點點活動身體的時間。",
+   "with": "Products · Stanford Longevity",
+   "card_title": "Joogie: Self-Care for Sandwich Caregivers",
+   "with_zh": "產品 · 史丹佛長壽中心",
+   "card_title_zh": "Joogie：給三明治照顧者的自我照顧"
+  },
+  {
+   "title": "Kitchen Mice",
+   "slug": "mouse",
+   "order": 3,
+   "room": "Objects",
+   "type": "Project",
+   "status": "Published",
+   "field": [
+    "Physical Computing"
+   ],
+   "subtitle": "The Kitchen Mice",
+   "year": 2026,
+   "oneliner": "A sound-reactive stop-motion piece for an unused kitchen screen: tiny knitted mice come out when the room is quiet and run home when people get loud.",
+   "role": "Concept, Raspberry Pi programming, sound sensing, set building. Team of 2 with JuJu Kim.",
+   "context": "SVA IxD Summer Fellowship. Installed in the department kitchen.",
+   "doc": "## Documentation\n\n### Problem\n\nOur department's shared kitchen had a screen on the wall that nobody looked at, and the brief was to do something with it. Showing more information, like weather, menus, or events, would only make it one more screen to ignore.\n\n### Insights\n\n- **A kitchen is for waiting.** People wait for food, eat alone or together, and make awkward small talk. They don't need more data; they need a small reason to look up.\n- **Flip a reaction.** A real mouse makes people shout \"Ew!\" or \"Go away!\" What if spotting one became the nicest moment of the day?\n- **Quiet is the reward.** If the mice only come out when the room is calm, people get a reason to lower their voices and wait for them together.\n- **Test the vibe before the build.** Playing Cat TV videos on the screen showed how a mouse should run, how people react, and that we needed a more powerful Raspberry Pi.\n\n### Solution\n\nThe Kitchen Mice is a sound-reactive stop-motion piece. Mice come out of a tiny vintage-dollhouse wall when the room is quiet and scurry home when it gets loud. To make the mice less like mice and the screen less like a screen, we used cat toys and a handmade set, then shot every movement frame by frame for its vintage feel and smooth transitions. Pseudocode for five sequences (base, appear, loop, flee, plus an easter egg and a loading screen) kept the two of us and our AI coding tools working from one plan, and Python switches frames based on how loud the room is.\n\nInstalling it in a real kitchen added a physical reset button, a live sound dashboard to set the threshold on site, and an event log for debugging. The microphone only measures volume; nothing is recorded. The project led to a sequel, Bat Altar, and a talk on staying creative in the age of AI. You can play with the mice on this site's home page.\n\n# 中文\n\n### 問題\n\n系上共用廚房的牆上有一台螢幕，卻沒有人在看，題目就是用它做點什麼。再多放天氣、菜單或活動資訊，只會讓它變成另一個被忽略的螢幕。\n\n### 洞察\n\n- **廚房是用來等待的地方。** 大家在這裡等食物、一個人或一群人吃飯、尷尬地閒聊。他們需要的不是更多資訊，而是一個抬頭的小理由。\n- **翻轉一種反應。** 看到真的老鼠，大家會大叫「噁！」或「走開！」如果看到老鼠，反而成為今天最可愛的片刻呢？\n- **安靜就是獎勵。** 如果老鼠只在房間安靜時出來，大家就有理由壓低聲音，一起等牠們出現。\n- **先測氛圍，再動手做。** 在螢幕上播放給貓看的影片，讓我們知道老鼠該怎麼跑、人會怎麼反應，也發現需要效能更好的 Raspberry Pi。\n\n### 解法\n\nThe Kitchen Mice 是一件會對聲音反應的定格動畫作品。房間安靜時，老鼠會從一面復古娃娃屋風格的小牆裡跑出來；一旦變吵，牠們就躲回家。為了讓老鼠不那麼像真的老鼠、螢幕不那麼像螢幕，我們用貓玩具和手作場景，一格一格拍下每個動作，保留復古質感，也讓段落之間轉換得更順。我們先寫好虛擬碼，規劃出五段動畫（待機、出現、停留、逃跑，加上彩蛋和讀取畫面），讓兩個人和 AI 寫程式工具都照同一份計畫工作；Python 依照房間音量切換畫面。\n\n真正裝進廚房後，我們加了實體重置按鈕、可以在現場設定音量門檻的即時聲音面板，以及方便除錯的事件紀錄。麥克風只量測音量，不會錄下任何聲音。這件作品延伸出續作 Bat Altar，也成為一場「在 AI 時代保持創意」的演講。你可以在網站首頁和這群老鼠玩。\n",
+   "interaction": "Experiment",
+   "site": "Live",
+   "oneliner_zh": "一件為沒人看的廚房螢幕做的定格動畫：房間安靜時，小老鼠會跑出來；一變吵，牠們就跑回家。",
+   "subtitle_zh": "廚房裡的老鼠",
+   "role_zh": "概念、Raspberry Pi 程式、聲音感測、場景製作。與 JuJu Kim 兩人團隊。",
+   "context_zh": "SVA 互動設計暑期研究員計畫，裝置在系上廚房。",
+   "headline": "Turns an unused kitchen screen into knitted mice that come out when the room is quiet and run home when it gets loud.",
+   "headline_zh": "把沒人看的廚房螢幕變成針織老鼠：房間安靜時出來，吵了就跑回家。",
+   "with": "SVA IxD",
+   "card_title": "The Kitchen Mice"
+  },
+  {
+   "title": "Folk Computer",
+   "slug": "folk-computer",
+   "order": 4,
+   "room": "Spaces",
+   "type": "Project",
+   "status": "To Do",
+   "field": [
+    "Space Design"
+   ],
+   "interaction": "Spatial",
+   "subtitle": "Redesigning a station, in paper and code",
+   "oneliner": "A full redesign of a Folk Computer station: using its program to make printed paper and craft objects interactive, so people can play with a computer that lives on the table.",
+   "subtitle_zh": "用紙與程式重新設計一個工作站",
+   "oneliner_zh": "用 Folk Computer 的程式重新設計整個 station，並以紙與手作材料做互動設計，讓人在桌面上直接和電腦玩。",
+   "site": "Live",
+   "year": 2026,
+   "headline": "Lets people play with a computer that lives on the table, through printed paper and craft objects.",
+   "headline_zh": "讓人透過紙張和手作物件，和一台住在桌上的電腦一起玩。",
+   "with": "SVA IxD + Folk Computer",
+   "card_title": "Folk Computer Station Redesign"
+  },
+  {
+   "title": "Spatial Pixel Lab Redesign",
+   "slug": "spatial-pixel-lab",
+   "order": 5,
+   "room": "Spaces",
+   "type": "Project",
+   "status": "To Do",
+   "field": [
+    "Space Design"
+   ],
+   "interaction": "Spatial",
+   "site": "Hidden",
+   "year": 2026
+  },
+  {
+   "title": "Miss You<3",
+   "slug": "miss-you",
+   "order": 6,
+   "room": "Spaces",
+   "type": "Project",
+   "status": "To Do",
+   "field": [
+    "Spatial Interaction"
+   ],
+   "interaction": "Spatial",
+   "site": "Hidden",
+   "year": 2026
+  },
+  {
+   "title": "Procession Redesign",
+   "slug": "procession-redesign",
+   "order": 7,
+   "room": "Spaces",
+   "type": "Project",
+   "status": "To Do",
+   "field": [
+    "UX design"
+   ],
+   "interaction": "Screen",
+   "site": "Hidden",
+   "year": 2026
+  },
+  {
+   "title": "Industrious",
+   "slug": "industrious",
+   "order": 8,
+   "room": "Client / Company Works",
+   "type": "Project",
+   "status": "Published",
+   "year": 2024,
+   "field": [
+    "Research",
+    "Space Design"
+   ],
+   "subtitle": "Connection in shared workspaces",
+   "oneliner": "A research study on why coworking members stay strangers, and three design directions for the in-between moments where connection begins.",
+   "role": "UX researcher. Team of 3 with Feifey and Seren.",
+   "context": "SVA IxD Research Methods, with Industrious",
+   "doc": "### Great spaces, no connection\n\nIndustrious runs premium coworking spaces with strong offices, events, and a member app. Yet events were sparsely attended and members described working next to each other as transactional. Our brief: why aren't people connecting, and what would change that?\n\n### Nine conversations\n\nWe interviewed 3 members, 5 workers, and 1 expert about their routines and how shared spaces felt, then clustered their quotes through affinity mapping.\n\n### Three findings\n\nConnection happens in the in-between: the coffee queue, the hallway, the end of a call. Members feel watched, so starting a conversation feels like a professional risk; the glass walls that signal quality also create a fishbowl. And events fail on relevance, not execution: wine nights don't match why people chose a coworking space.\n\n### Three directions\n\nLow-stakes conversation starters that lower the effort of a first word. Peer-driven events that only happen once enough members signal interest. Spatial zones that are neither fully private nor fully open, made for the in-between.\n\n### What I learned\n\nInfrastructure alone doesn't create community. The spaces, events, and app all existed; the problem was the social conditions they created.\n\n# 中文\n\n### 很棒的空間，卻沒有連結\n\nIndustrious 經營高端共享辦公空間，有好的辦公室、活動和會員 App。但活動參加的人很少，會員形容彼此只是「交易式」地在隔壁工作。我們的題目是：為什麼大家沒有建立連結？什麼能改變這件事？\n\n### 九場對話\n\n我們訪談了 3 位會員、5 位上班族和 1 位專家，聊他們的日常，以及在共享空間裡的感受，再用親和圖把引言分群。\n\n### 三個發現\n\n連結發生在轉換的空檔：排隊等咖啡、走廊上、講完電話的那一刻。會員覺得被看著，所以主動開啟對話像是一種職場風險；象徵品質的玻璃牆，也造出了一個魚缸。活動失敗的原因不是執行，而是不相關：品酒之夜和大家選擇共享辦公的理由對不上。\n\n### 三個方向\n\n低壓力的開場話題，降低說出第一句話的門檻。由會員發起的活動，只有在足夠多人表示有興趣時才舉辦。既不完全私密、也不完全開放的空間分區，為轉換的空檔而設計。\n\n### 我學到的事\n\n光有基礎設施不會產生社群。空間、活動和 App 都在，問題出在它們營造出的社交條件。\n",
+   "interaction": "Service",
+   "site": "Live",
+   "subtitle_zh": "共享辦公空間裡的連結",
+   "oneliner_zh": "一項研究：為什麼共享辦公的會員一直是陌生人，以及三個從「轉換空檔」開始建立連結的設計方向。",
+   "role_zh": "使用者研究員。與 Feifey、Seren 三人團隊。",
+   "context_zh": "SVA 互動設計「研究方法」課程，與 Industrious 合作",
+   "headline": "Helps coworking members who stay strangers find the in-between moments where connection begins.",
+   "headline_zh": "幫共享辦公室裡彼此陌生的會員，找到開始連結的那些空檔時刻。",
+   "with": "Industrious",
+   "card_title": "Space Redesign"
+  },
+  {
+   "title": "IHope",
+   "slug": "ihope",
+   "order": 9,
+   "room": "Client / Company Works",
+   "type": "Project",
+   "status": "Published",
+   "field": [
+    "Research",
+    "Service Design"
+   ],
+   "subtitle": "AT Hacker Group",
+   "oneliner": "A volunteer-powered repair service for broken assistive technology at iHOPE, a NYC school for students with brain injuries, so the AT team can spend its time with students.",
+   "role": "Service design, research and synthesis. Team of 3 with JuJu and Yuxuan. 15 weeks.",
+   "context": "SVA IxD Service Design, with iHOPE",
+   "doc": "### A broken bin that never empties\n\niHOPE is a NYC school for students ages 5 to 21 with brain injuries. Its assistive technology team gives students voice, movement, and independence. But broken devices pile up at 4 to 5 a week, up to 10 at peak, and only the AT team can fix them. A device that misses the weekly repair round can sit in the cabinet forever.\n\n### The wrong people were doing the soldering\n\nShadowing the team showed that of their eight responsibilities, fixing was the one that helped students least. Past volunteer programs had failed on structure, not willingness. And the AT director already knew her dream hire: a retired engineer. Engineering undergraduates fit that profile.\n\n### AT Hacker Group\n\nA repair service in four stages. Partnering: recruit students through university programs with paid, portfolio-worthy work. Onboarding: a guidebook and a tester kit of common devices with video guides. Workshops: regular repair sessions with devices sorted by type, each with a QR code to a tutorial. Evaluating: a tracker for every device, with the AT team signing off each fix.\n\n### What I learned\n\nThe stated problem was broken devices. The real problem was how the team's time was spent, and shadowing revealed it where a survey never would have. What iHOPE needed wasn't technology, but better human infrastructure.\n\n# 中文\n\n### 永遠清不完的維修箱\n\niHOPE 是紐約一所為 5 到 21 歲腦傷學生設立的學校。學校的輔具團隊讓學生能說話、移動、獨立生活。但壞掉的裝置每週累積 4 到 5 台，高峰時多達 10 台，而且只有輔具團隊能修。錯過每週維修時段的裝置，可能就永遠躺在櫃子裡。\n\n### 做焊接的是錯的人\n\n跟著團隊觀察後發現，在他們的八項職責裡，修理是對學生幫助最小的一項。過去的志工計畫失敗，是因為缺乏架構，而不是沒人願意幫忙。輔具主任心中早有理想人選：一位退休工程師。工程系大學生正好符合這個樣貌。\n\n### AT Hacker Group\n\n一個分成四個階段的維修服務。合作：透過大學課程招募學生，提供有酬、可以放進作品集的工作。上手：一本指南，加上常見裝置的測試套件和影片教學。工作坊：定期的維修時段，裝置依類型分類，每台都有連到教學的 QR code。評估：每台裝置都有追蹤紀錄，由輔具團隊確認每一次修理。\n\n### 我學到的事\n\n表面上的問題是壞掉的裝置，真正的問題是團隊的時間花在哪裡；這是跟著觀察才看得到、問卷永遠問不出來的事。iHOPE 需要的不是科技，而是更好的人力架構。\n",
+   "interaction": "Service",
+   "site": "Live",
+   "tier": "Feature",
+   "year": 2025,
+   "subtitle_zh": "AT Hacker Group 輔具維修小組",
+   "oneliner_zh": "一個由志工支撐的輔具維修服務，服務紐約一所腦傷學生學校 iHOPE，讓輔具團隊能把時間留給學生。",
+   "role_zh": "服務設計、研究與洞察整理。與 JuJu、Yuxuan 三人團隊，15 週。",
+   "context_zh": "SVA 互動設計「服務設計」課程，與 iHOPE 合作",
+   "headline": "A volunteer repair service for students with brain injuries, so the AT team can stay with students instead of fixing devices.",
+   "headline_zh": "為腦傷學生打造的志工輔具維修服務，讓輔具團隊能留在學生身邊，而不是忙著修理設備。",
+   "with": "Services · AT Hacker Group",
+   "card_title": "IHope: Keeping Assistive Tech Working",
+   "with_zh": "服務 · AT Hacker Group",
+   "card_title_zh": "IHope：讓輔具持續運作"
+  },
+  {
+   "title": "JuboDC",
+   "slug": "jubodc",
+   "order": 10,
+   "room": "Client / Company Works",
+   "type": "Project",
+   "status": "Published",
+   "year": 2024,
+   "field": [
+    "UX design",
+    "Research"
+   ],
+   "subtitle": "Less admin, more care",
+   "oneliner": "Redesigned the most-used module of a B2B healthcare platform so daycare staff plan first and confirm by exception, across 30+ institutions in Taiwan.",
+   "role": "UX designer, with a PM and two engineers. 5 months.",
+   "context": "Jubo, B2B healthcare platform, Taipei",
+   "doc": "### The most-used feature was the most painful\n\nThe Daily Record Table serves 30+ daycare institutions in Taiwan. Staff use it every day to log care and prepare for government reimbursement audits. As audits got stricter, scheduling and manual entry ate the time meant for patients. Verification week was the most stressful week of the month.\n\n### Four pain points\n\nNo monthly view. Every record built from scratch, even when it matched the plan. The 1:8 care ratio invisible until audit week. A single leave meant rework across several screens.\n\n### Research changed the scope\n\nI mapped the full service flow, analyzed customer service records, interviewed managers and caregivers, and benchmarked three competitors. Paper prototype testing showed our priorities were wrong: managers most wanted a monthly schedule view and a staffing ratio checker. We changed the release scope.\n\n### From recording to planning\n\nThe core shift: plan the month, let records default to the plan, and have staff confirm or adjust by exception. Four features followed: a monthly master table that surfaces anomalies, one-click schedule copy, records linked to the pre-schedule, and a live 1:8 headcount check.\n\n### What I learned\n\nRethinking the workflow mattered more than redesigning the screen. And prototype testing will challenge your assumptions. Let it.\n\n# 中文\n\n### 最常用的功能，也是最痛苦的\n\n「每日紀錄表」服務全台 30 多家日照機構。員工每天用它記錄照護內容，準備政府給付的稽核。隨著稽核越來越嚴格，排班和手動輸入吃掉了原本該留給個案的時間。查核週是每個月壓力最大的一週。\n\n### 四個痛點\n\n沒有月檢視。每一筆紀錄都要從頭建立，即使內容和計畫一模一樣。1:8 的照顧比例要到稽核週才看得到。一個人請假，就要在好幾個畫面重工。\n\n### 研究改變了範圍\n\n我畫出完整的服務流程、分析客服紀錄、訪談主管和照服員，並比較了三家競品。紙本原型測試顯示我們排錯了優先順序：主管最想要的是月排班檢視和人力比例檢查。我們因此調整了上線範圍。\n\n### 從「記錄」到「計畫」\n\n核心的轉變是：先排好整個月，讓紀錄預設跟著計畫走，員工只需要確認或調整例外。由此發展出四個功能：會標出異常的月總表、一鍵複製排班、與預排連動的紀錄，以及即時的 1:8 人力檢查。\n\n### 我學到的事\n\n重新思考工作流程，比重新設計畫面更重要。原型測試會挑戰你的假設，就讓它挑戰吧。\n",
+   "interaction": "Screen",
+   "site": "Live",
+   "tier": "Feature",
+   "subtitle_zh": "少一點行政，多一點照顧",
+   "oneliner_zh": "重新設計一個 B2B 醫療照護平台最常用的模組，讓日照中心員工先排計畫、只處理例外，服務全台 30 多家機構。",
+   "role_zh": "UX 設計師，與一位 PM、兩位工程師合作，5 個月。",
+   "context_zh": "Jubo 智齡科技，B2B 醫療照護平台，台北",
+   "link": "https://www.jubo-health.com/products/day-care",
+   "public_only": true,
+   "headline": "Redesigned the Jubo Adult Day Care Solution used across 30+ centers. Staff plan ahead and confirm only the exceptions, spending less time on records and more time with older adults.",
+   "headline_zh": "重新設計 Jubo 日照照護系統，服務 30 多家中心。員工事先排好，只確認例外，少花時間在紀錄上，多花時間陪伴長輩。",
+   "with": "Systems · Jubo Health",
+   "card_title": "JuboDC: Lightening the Caregiver Workload",
+   "with_zh": "系統 · 智齡科技 Jubo",
+   "card_title_zh": "JuboDC：減輕照顧者的工作負擔"
+  },
+  {
+   "title": "TMS App",
+   "slug": "tms-app",
+   "order": 11,
+   "room": "Client / Company Works",
+   "type": "Project",
+   "status": "Published",
+   "year": 2023,
+   "field": [
+    "UX design"
+   ],
+   "subtitle": "A delivery app for drivers who can't stop",
+   "oneliner": "A 0-to-1 logistics app for one-handed use in sun and dark, designed and shipped as an MVP in one month.",
+   "role": "UI/UX design intern, with a PM and two engineers. 2 months.",
+   "context": "3drens Inc., logistics SaaS, Taipei",
+   "doc": "### From paper to real time\n\nSmall logistics companies in Taiwan tracked deliveries on paper, collected at the end of each shift. Managers couldn't see status, exceptions, or failed deliveries until hours later. The goal: design and ship an MVP in one month.\n\n### Designing for the moment of use\n\nDrivers rarely have a free hand. Screens wash out in sunlight and blind them at night. And if the app took more effort than paper in the first week, drivers would drop it.\n\n### Structure before screens\n\nLow-fidelity wireframes kept early debate on concepts. With nearly 50 states and edge cases, I built the full information architecture before any screen, so naming and flows stayed consistent. Medium-fidelity sketches let engineers start in parallel.\n\n### Three core flows\n\nVehicle check-in before pickup. Routes as a map or a list, with a direct call button. Confirming each delivery, photographing proof, and flagging exceptions from one screen.\n\n### What I learned\n\nSimplicity comes from iteration, not the first draft. Shipping in a month took discipline: IA first, paper before Figma, parallel work.\n\n# 中文\n\n### 從紙本到即時\n\n台灣的小型物流公司用紙本追蹤配送，每班結束才收回。主管要等好幾個小時後，才看得到配送狀態、異常和失敗的件。目標是：一個月內設計並上線 MVP。\n\n### 為使用的那一刻設計\n\n司機很少有空出來的手。螢幕在陽光下看不清楚，晚上又太刺眼。如果第一週用起來比紙本還麻煩，司機就會放棄。\n\n### 先有架構，再有畫面\n\n低擬真線框讓早期的討論停在概念上。面對將近 50 種狀態和例外情況，我在畫任何畫面之前，先建立完整的資訊架構，讓命名和流程保持一致。中擬真草圖讓工程師可以同步開工。\n\n### 三個核心流程\n\n取貨前的車輛報到。用地圖或清單檢視路線，並有直接撥號按鈕。在同一個畫面確認每件配送、拍照存證和回報異常。\n\n### 我學到的事\n\n簡單來自反覆修改，而不是第一版。一個月上線需要紀律：先做資訊架構、先紙本再 Figma、同步並行。\n",
+   "interaction": "Screen",
+   "site": "Live",
+   "subtitle_zh": "為停不下來的司機設計的配送 App",
+   "oneliner_zh": "一個從零到一的物流 App，在大太陽和黑夜裡都能單手操作，一個月內設計並上線 MVP。",
+   "role_zh": "UI/UX 設計實習生，與一位 PM、兩位工程師合作，2 個月。",
+   "context_zh": "3drens，物流 SaaS，台北",
+   "link": "https://play.google.com/store/apps/details?id=com.threedrens.das",
+   "more_links": "tms 司機 v2 | https://play.google.com/store/apps/details?id=com.threedrens.das.v2",
+   "link_note": "The MVP I designed; 3drens has since released a v2.",
+   "link_note_zh": "我設計的 MVP 版本；3drens 之後推出了 v2。",
+   "headline": "Lets delivery drivers update orders one-handed, in sun or dark, shipped as an MVP in one month.",
+   "headline_zh": "讓貨運司機單手、在烈日或夜裡都能更新訂單，一個月內上線 MVP。",
+   "with": "3drens",
+   "card_title": "TMS Driver APP"
+  },
+  {
+   "title": "Social Impact Hackathon",
+   "slug": "social-impact-hackathon",
+   "order": 12,
+   "room": "Hackathon",
+   "type": "Hackathon",
+   "status": "Published",
+   "field": [
+    "Research",
+    "UX design"
+   ],
+   "interaction": "Hackathon",
+   "site": "Live",
+   "title_zh": "社會影響力黑客松"
+  },
+  {
+   "title": "Music Hackathon",
+   "slug": "music-hackathon",
+   "order": 13,
+   "room": "Hackathon",
+   "type": "Hackathon",
+   "status": "Published",
+   "field": [
+    "UX design"
+   ],
+   "interaction": "Hackathon",
+   "site": "Hidden",
+   "title_zh": "音樂黑客松"
+  },
+  {
+   "title": "Forest",
+   "slug": "forest",
+   "order": 14,
+   "room": "Spaces",
+   "type": "Project",
+   "status": "Published",
+   "field": [
+    "Spatial Interaction"
+   ],
+   "subtitle": "A forest grown by your voice",
+   "oneliner": "An interactive installation where the pitch of your voice grows a projected forest: hum, sing, or speak, and plants rise to meet you.",
+   "interaction": "Experiment",
+   "subtitle_zh": "用聲音長出的森林",
+   "oneliner_zh": "一個用聲音音調產生森林的互動裝置：哼、唱或說話，投影裡的植物就會隨之生長。",
+   "site": "Live",
+   "year": 2026,
+   "headline": "Lets visitors grow a projected forest with the pitch of their voice.",
+   "headline_zh": "讓參觀者用聲音的高低長出一片投影森林。",
+   "card_title": "Forest",
+   "with": "SVA IxD"
+  },
+  {
+   "title": "Workshop with Kelin",
+   "type": "Workshop",
+   "status": "To Do",
+   "title_zh": "與 Kelin 的工作坊"
+  },
+  {
+   "title": "LED Workshop",
+   "type": "Workshop",
+   "status": "To Do",
+   "title_zh": "LED 工作坊"
+  },
+  {
+   "title": "Volunteer for DTPR",
+   "type": "Volunteer",
+   "status": "To Do"
+  },
+  {
+   "title": "Volunteer for Smol Garden",
+   "type": "Volunteer",
+   "status": "To Do"
+  },
+  {
+   "title": "Volunteer for OSL",
+   "type": "Volunteer",
+   "status": "To Do"
+  },
+  {
+   "title": "Volunteer for Service Design Conference",
+   "type": "Volunteer",
+   "status": "To Do"
+  },
+  {
+   "title": "Summer Fellowship",
+   "type": "Fellowship",
+   "status": "To Do",
+   "title_zh": "暑期研究員計畫"
+  },
+  {
+   "title": "Art and Care",
+   "slug": "artistic-noise",
+   "order": 15,
+   "room": "Client / Company Works",
+   "type": "Project",
+   "status": "Published",
+   "doc": "## Documentation\n\n### Problem\n\nArt & Care is a Monday drop-in studio in New York, run by Artistic Noise with the SVA Art Therapy department, for youth who have been through foster care, juvenile justice, or alternative schools. Most programs start from what a young person's record says is broken. Art & Care does the opposite: no intake form, no treatment goals, just a room to make art in. The team wanted a publication to carry that approach to funders, partners, and the public. The risk was telling their story in the same deficit language they were trying to leave behind.\n\n### Insights\n\nI led our team's research: a studio tour and interview with Liz DelliCarpini, who started the program; an interview with Victoria Christophe, Director of Art Therapy & Youth Services; observing a Monday session; and a fishbowl co-ideation session I facilitated, where staff talked with each other while we listened. Six insights came out of it, and each became a design question for the publication.\n\n- **Lead with people, not deficits.** Letting go of intake and evaluation is what lets youth show up as full people rather than cases.\n- **Relationship changes the picture.** Sustained conversation makes the labels fall away. Trust follows when youth feel met as a person, not a record.\n- **Art is the mechanism.** Every artwork is a series of choices. For youth who have had most decisions made for them, the studio is where self-determination gets practiced.\n- **Agency is practiced, not given.** Being asked what you want, without an agenda, builds the imagination to see other futures.\n- **Legacy grows from within.** Participants come back, bring others, and become the teaching artists who run the room.\n- **Consent shapes the story.** Visibility that centers trauma deepens harm. Youth decide how, and whether, their stories are told.\n\n### Solution\n\nThe insights became the publication's strategy. Beyond the Wall, named after the program's mural roots, moves from context (who gets access to art and to care), into everyday life in the studio, to youth leadership, and finally to what support makes possible. Impact is told through stories and youth work rather than metrics, quotes come from the people who run the room, and youth-authored pages follow a consent process agreed with Art & Care. We also ran a co-design session in the Monday studio, so youth voices shape their own pages.\n\n# 中文\n\n### 問題\n\nArt & Care 是 Artistic Noise 與 SVA 藝術治療系在紐約合辦的週一開放工作室，服務經歷過寄養、少年司法或替代教育體系的青少年。多數計畫從一個人的紀錄「哪裡有問題」開始；Art & Care 正好相反：沒有入案表格、沒有治療目標，只有一個可以創作的空間。團隊希望用一本刊物，把這種做法傳達給資助者、合作夥伴和大眾。最大的風險是：用他們想擺脫的那套缺陷語言，來說他們的故事。\n\n### 洞察\n\n我負責團隊的研究：參訪工作室並訪談計畫發起人 Liz DelliCarpini、訪談藝術治療與青少年服務總監 Victoria Christophe、觀察週一的工作坊，並主持一場「魚缸式」共創會議，讓工作人員彼此對話、我們在外圈聆聽。最後整理出六個洞察，每一個都轉成刊物的設計問題。\n\n- **先看見人，而不是缺陷。** 放下入案和評估，青少年才能以完整的人、而不是一個案子出現。\n- **關係會改變看見的樣子。** 持續的對話讓標籤慢慢消失；當青少年感覺被當成人、而不是一份紀錄時，信任才會出現。\n- **藝術就是機制。** 每件作品都是一連串選擇。對大多數決定都被別人做掉的青少年來說，工作室是練習自己做決定的地方。\n- **主導權是練出來的，不是給出來的。** 被不帶目的地問「你想要什麼」，會長出想像其他未來的能力。\n- **傳承從內部長出來。** 參與者會回來、帶朋友來，最後成為帶領工作室的教學藝術家。\n- **同意權決定故事怎麼說。** 以創傷為中心的曝光只會加深傷害；青少年決定自己的故事怎麼被說、要不要被說。\n\n### 解法\n\n這些洞察成為刊物的設計策略。刊物名為《Beyond the Wall》，取自計畫從壁畫開始的起源，內容從背景（誰能接觸到藝術與照顧）走進工作室的日常，再到青少年的領導力，最後談支持能帶來什麼。影響力用故事和青少年的作品來呈現，而不是數字；引言來自真正帶領這個空間的人；青少年自己創作的頁面，依照與 Art & Care 共同確認的同意流程製作。我們也在週一工作室舉辦共創工作坊，讓青少年的聲音直接參與他們自己的頁面。\n",
+   "site": "Live",
+   "interaction": "Service",
+   "subtitle": "Research for Beyond the Wall",
+   "subtitle_zh": "《Beyond the Wall》刊物研究",
+   "oneliner": "Research for a publication about Art & Care, an NYC studio where system-impacted youth are met as artists before they are met as case files.",
+   "oneliner_zh": "為 Art & Care 刊物所做的研究。在這個紐約工作室裡，經歷過寄養與司法體系的青少年，先被當成藝術家，而不是一份檔案。",
+   "context": "Art & Care, a program of Artistic Noise and SVA Art Therapy. Spring 2026.",
+   "context_zh": "Artistic Noise 與 SVA 藝術治療系合辦的 Art & Care 計畫，2026 春季。",
+   "role": "Research lead: interviews, studio observation, co-ideation facilitation, synthesis. With the ARK design team.",
+   "role_zh": "研究負責人：訪談、工作室觀察、主持共創會議、整理洞察。與 ARK 設計團隊合作。",
+   "outcome": "Six research insights that became the publication's design strategy.",
+   "outcome_zh": "六個研究洞察，成為刊物的設計策略。",
+   "field": [
+    "Research",
+    "Service Design"
+   ],
+   "year": 2026,
+   "headline": "Helps a youth studio co-run with SVA Art Therapy show funders its impact without deficit language: I found the story in the studio and turned it into a publication strategy told through youth voices, not metrics.",
+   "headline_zh": "協助一間與 SVA 藝術治療系合辦的青少年工作室，不用缺陷語言向資助者展現影響力：我從工作室現場找出故事，轉化成以青少年聲音、而非數字來說話的刊物策略。",
+   "with": "Research · Artistic Noise × SVA Art Therapy",
+   "card_title": "Beyond the Wall: Youth Met as Artists, Not Case Files",
+   "with_zh": "研究 · Artistic Noise × SVA 藝術治療",
+   "card_title_zh": "Beyond the Wall：先是藝術家，不是個案"
+  },
+  {
+   "title": "Jubo Health App",
+   "slug": "jubo-measure",
+   "order": 16,
+   "type": "Project",
+   "status": "To Do",
+   "site": "Hidden",
+   "interaction": "Screen",
+   "context": "Jubo Health, Taipei",
+   "link": "https://www.jubo-health.com/ecosystem/jubo-health-app",
+   "doc": "",
+   "title_zh": "Jubo 健康 APP",
+   "oneliner": "A health app where family caregivers log an older relative's blood pressure, heart rate and blood oxygen, by phone camera or by hand, and follow the trends together.",
+   "oneliner_zh": "讓家庭照顧者記錄長輩血壓、心率與血氧的健康 APP，可以用手機鏡頭量測或手動填寫，全家一起看趨勢。",
+   "context_zh": "智齡科技 Jubo，台北",
+   "public_only": true,
+   "with": "Products · Jubo Health",
+   "with_zh": "產品 · 智齡科技 Jubo",
+   "card_title": "Jubo Health App: Measurement Entry Flow",
+   "card_title_zh": "Jubo 健康 APP：量測數值輸入流程",
+   "headline": "For family caregivers tracking an older relative's blood pressure, heart rate and blood oxygen, I designed the measurement entry flow: the step every daily health log goes through.",
+   "headline_zh": "為記錄長輩血壓、心率與血氧的家庭照顧者，設計量測數值的輸入流程：每一筆每日健康紀錄都會經過的那一步。",
+   "role": "Designed the measurement input flow, one part of the app.",
+   "role_zh": "負責 APP 中的一部分：量測數值的輸入流程。",
+   "link_note": "Product page on Jubo Health",
+   "link_note_zh": "智齡科技 Jubo 官方產品頁"
+  },
+  {
+   "title": "Long-term Care Cost Calculator",
+   "slug": "jubo-calculator",
+   "order": 17,
+   "type": "Project",
+   "status": "To Do",
+   "site": "Hidden",
+   "interaction": "Screen",
+   "context": "Jubo Health, Taipei",
+   "link": "https://www.jubo-care.com/prediction",
+   "doc": "",
+   "title_zh": "長照費用計算機",
+   "oneliner": "A one-minute questionnaire that estimates a family's long-term care costs for the next five years, on Jubo Care.",
+   "oneliner_zh": "一分鐘問卷，預估家庭未來五年的長照支出，放在智齡照顧網上。",
+   "context_zh": "智齡科技 Jubo，台北",
+   "public_only": true
+  }
+ ],
+ "audiences": [
+  {
+   "name": "Hardware / robotics",
+   "slug": "hardware",
+   "status": "Active",
+   "features": [
+    "joogie",
+    "voice-lamp",
+    "mouse"
+   ]
+  },
+  {
+   "name": "AI product / SaaS",
+   "slug": "ai-product",
+   "status": "Active",
+   "features": [
+    "ihope",
+    "jubodc",
+    "joogie"
+   ]
+  },
+  {
+   "name": "Spatial / XR / experience",
+   "slug": "spatial",
+   "status": "Active",
+   "features": [
+    "folk-computer",
+    "spatial-pixel-lab",
+    "mouse",
+    "forest"
+   ]
+  },
+  {
+   "name": "Creative tech studio",
+   "slug": "creative-tech",
+   "status": "Active",
+   "features": [
+    "mouse",
+    "voice-lamp",
+    "miss-you",
+    "forest"
+   ]
+  }
+ ],
+ "cv": [
+  {
+   "role": "MFA Interaction Design",
+   "org": "School of Visual Arts",
+   "section": "Currently",
+   "start": "2025",
+   "end": "2027",
+   "location": "New York",
+   "note": "",
+   "order": 1,
+   "show": true,
+   "role_zh": "互動設計碩士",
+   "org_zh": "紐約視覺藝術學院（SVA）",
+   "location_zh": "紐約"
+  },
+  {
+   "role": "Studio Assistant",
+   "org": "SVA MFA Interaction Design",
+   "section": "Currently",
+   "start": "",
+   "end": "Present",
+   "location": "New York",
+   "note": "",
+   "order": 2,
+   "show": true,
+   "role_zh": "工作室助理",
+   "org_zh": "SVA 互動設計碩士班",
+   "location_zh": "紐約"
+  },
+  {
+   "role": "Freelance UI/UX Designer",
+   "org": "E-commerce clients",
+   "section": "Experience",
+   "start": "2024",
+   "end": "Present",
+   "location": "",
+   "note": "Occasional projects · 6+ e-commerce websites",
+   "order": 1,
+   "show": true,
+   "role_zh": "自由接案 UI/UX 設計師",
+   "org_zh": "電商客戶",
+   "note_zh": "偶爾接案 · 6 個以上電商網站"
+  },
+  {
+   "role": "UX Designer",
+   "org": "Jubo Health",
+   "section": "Experience",
+   "start": "2022",
+   "end": "2023",
+   "location": "Taipei",
+   "note": "Long-term care tool used by 3,500+ people",
+   "order": 2,
+   "show": true,
+   "role_zh": "UX 設計師",
+   "org_zh": "Jubo 智齡科技",
+   "location_zh": "台北",
+   "note_zh": "長照工具，使用者超過 3,500 人"
+  },
+  {
+   "role": "UI/UX Designer",
+   "org": "3drens Inc.",
+   "section": "Experience",
+   "start": "2022",
+   "end": "2022",
+   "location": "Taipei",
+   "note": "0-to-1 driver app prototype in 3 months",
+   "order": 3,
+   "show": true,
+   "role_zh": "UI/UX 設計師",
+   "org_zh": "3drens",
+   "location_zh": "台北",
+   "note_zh": "三個月完成從零到一的司機 App 原型"
+  },
+  {
+   "role": "BA English Language and Literature",
+   "org": "Soochow University",
+   "section": "Education",
+   "start": "2019",
+   "end": "2022",
+   "location": "Taipei",
+   "note": "",
+   "order": 1,
+   "show": true,
+   "role_zh": "英國語文學系學士",
+   "org_zh": "東吳大學",
+   "location_zh": "台北"
+  },
+  {
+   "role": "AA English Language (double major German)",
+   "org": "Wenzao Ursuline University of Languages",
+   "section": "Education",
+   "start": "2015",
+   "end": "2019",
+   "location": "Kaohsiung",
+   "note": "",
+   "order": 2,
+   "show": false
+  },
+  {
+   "role": "Exchange student",
+   "org": "Busan University of Foreign Studies",
+   "section": "Education",
+   "start": "2018",
+   "end": "",
+   "location": "Busan",
+   "note": "",
+   "order": 3,
+   "show": false
+  },
+  {
+   "role": "Top 10 of 100 teams",
+   "org": "ASUS Think Next",
+   "section": "Awards",
+   "start": "2022",
+   "end": "",
+   "location": "",
+   "note": "",
+   "order": 1,
+   "show": false
+  },
+  {
+   "role": "2nd Place",
+   "org": "ST-Trans Action Award",
+   "section": "Awards",
+   "start": "2022",
+   "end": "",
+   "location": "",
+   "note": "",
+   "order": 2,
+   "show": false
+  },
+  {
+   "role": "1st Place",
+   "org": "Social Innovation Design-a-thon",
+   "section": "Awards",
+   "start": "2021",
+   "end": "",
+   "location": "",
+   "note": "",
+   "order": 3,
+   "show": false
+  },
+  {
+   "role": "1st Place",
+   "org": "Problem Solving for Better Health (PSBH)",
+   "section": "Awards",
+   "start": "2020",
+   "end": "",
+   "location": "",
+   "note": "",
+   "order": 4,
+   "show": false
+  },
+  {
+   "role": "Volunteer, organized 8 UX workshops",
+   "org": "XChange Education Team",
+   "section": "Community",
+   "start": "2022",
+   "end": "2024",
+   "location": "",
+   "note": "",
+   "order": 1,
+   "show": false
+  },
+  {
+   "role": "Member",
+   "org": "IxDA Taiwan",
+   "section": "Community",
+   "start": "2022",
+   "end": "Present",
+   "location": "",
+   "note": "",
+   "order": 2,
+   "show": true,
+   "role_zh": "會員",
+   "org_zh": "IxDA Taiwan"
+  }
+ ],
+ "mice_lines": [
+  {
+   "name": "Taro",
+   "key": "taro",
+   "out": "tiptoes out…",
+   "loop": "“Finally, my armchair.”",
+   "rewind": "“Nope, nope.”",
+   "in": "“Too loud. I’m going home.”",
+   "out_zh": "躡手躡腳地走出來…",
+   "loop_zh": "「終於，我的扶手椅。」",
+   "rewind_zh": "「不行不行。」",
+   "in_zh": "「好吵，我回家了。」"
+  },
+  {
+   "name": "Tequila",
+   "key": "tequila",
+   "out": "dashes out…",
+   "loop": "“Just passing through.”",
+   "rewind": "“Spotted!”",
+   "in": "“Bye!”",
+   "out_zh": "一溜煙衝出來…",
+   "loop_zh": "「我只是路過。」",
+   "rewind_zh": "「啊，被發現了！」",
+   "in_zh": "「掰！」"
+  },
+  {
+   "name": "Jerry",
+   "key": "jerry",
+   "out": "smells bread…",
+   "loop": "“Bread! Is that for me?”",
+   "rewind": "“Wait, not yet.”",
+   "in": "“I’m taking this with me.”",
+   "out_zh": "聞到麵包的味道…",
+   "loop_zh": "「麵包！是給我的嗎？」",
+   "rewind_zh": "「等等，先不要。」",
+   "in_zh": "「這塊我帶走囉。」"
+  },
+  {
+   "name": "Sam & Ham",
+   "key": "sam_and_ham",
+   "out": "head out together…",
+   "loop": "“Shh, we’re napping.”",
+   "rewind": "“Run, Ham!”",
+   "in": "“Home is quieter.”",
+   "out_zh": "兩個一起出門…",
+   "loop_zh": "「噓，我們在午睡。」",
+   "rewind_zh": "「快跑，Ham！」",
+   "in_zh": "「回家睡比較安靜。」"
+  },
+  {
+   "name": "Shrek",
+   "key": "shrek",
+   "out": "peeks out slowly…",
+   "loop": "“This wall is mine.”",
+   "rewind": "“Hmph. Fine.”",
+   "in": "“Don’t bother me.”",
+   "out_zh": "慢慢探出頭…",
+   "loop_zh": "「這面牆是我的。」",
+   "rewind_zh": "「哼，算了。」",
+   "in_zh": "「不准吵我。」"
+  },
+  {
+   "name": "Gus Gus",
+   "key": "gusgus",
+   "out": "peeks from the hole…",
+   "loop": "“…is it safe now?”",
+   "rewind": "“I knew it.”",
+   "in": "“Maybe next time.”",
+   "out_zh": "從洞口偷看…",
+   "loop_zh": "「…現在安全嗎？」",
+   "rewind_zh": "「我就知道。」",
+   "in_zh": "「下次再說。」"
+  },
+  {
+   "name": "Marshmallow",
+   "key": "marshmallow",
+   "out": "rolls out softly…",
+   "loop": "“Best seat in the kitchen.”",
+   "rewind": "“You scared me!”",
+   "in": "“Squishing away.”",
+   "out_zh": "輕輕地滾出來…",
+   "loop_zh": "「廚房最好的位子。」",
+   "rewind_zh": "「嚇死我了！」",
+   "in_zh": "「軟軟地逃走。」"
+  },
+  {
+   "name": "Dog",
+   "key": "dog",
+   "out": "Woof! (The dog doesn’t mind noise.)",
+   "loop": "",
+   "rewind": "",
+   "in": "",
+   "out_zh": "汪！（狗狗才不怕吵）",
+   "loop_zh": "",
+   "rewind_zh": "",
+   "in_zh": ""
+  }
+ ],
+ "skills": [
+  {
+   "key": "research",
+   "title": "Research",
+   "title_zh": "研究",
+   "line": "Led interviews and studio observation for Art & Care; six insights became the publication's design strategy.",
+   "line_zh": "為 Art & Care 主導訪談與工作室觀察，得出 6 條洞察，成為出版品的設計策略。",
+   "slug": "artistic-noise"
+  },
+  {
+   "key": "cocreation",
+   "title": "Co-creation",
+   "title_zh": "共創",
+   "line": "Interviewed 8 people and co-designed with 4 for Joogie, turning two rejected concepts into a robot direction.",
+   "line_zh": "為 Joogie 訪談 8 人、與 4 人共創，從兩個被否決的概念找到機器人的方向。",
+   "slug": "joogie"
+  },
+  {
+   "key": "product",
+   "title": "Product & UI",
+   "title_zh": "產品與介面",
+   "line": "Redesigned Jubo's most-used module so daycare staff plan first and confirm by exception, rolled out to 30+ institutions.",
+   "line_zh": "為 Jubo 重新設計最常用的模組，讓日照員工先排好、例外才確認，導入 30 多家機構。",
+   "slug": "jubodc"
+  },
+  {
+   "key": "3d",
+   "title": "3D modeling",
+   "title_zh": "3D 建模",
+   "line": "Self-taught Fusion 360 to design the bodies of Voice Lamp and the Joogie robot, from sketch to print.",
+   "line_zh": "自學 Fusion 360，為 Voice Lamp 和 Joogie 機器人設計外型，從草圖一路做到列印。",
+   "slug": "voice-lamp"
+  },
+  {
+   "key": "hardware",
+   "title": "Hardware",
+   "title_zh": "硬體",
+   "line": "Built Voice Lamp solo: a one-button lamp that reads medication labels aloud for older adults with low vision, shown at SVA Open Studio.",
+   "line_zh": "獨立打造 Voice Lamp：一顆按鈕的檯燈，為低視力長輩把藥袋標籤唸出來，在 SVA Open Studio 展出。",
+   "slug": "voice-lamp"
+  },
+  {
+   "key": "software",
+   "title": "Software",
+   "title_zh": "軟體",
+   "line": "Programmed sound sensing on a Raspberry Pi for the Kitchen Mice: they come out when it's quiet and run home when it's loud, installed in the SVA IxD kitchen.",
+   "line_zh": "為 Kitchen Mice 寫 Raspberry Pi 聲音感測程式，房間安靜時老鼠出來、吵了就跑回家，裝在 SVA 系上廚房。",
+   "slug": "mouse"
+  }
+ ]
+}

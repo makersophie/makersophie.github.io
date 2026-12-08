@@ -15,6 +15,9 @@ import hashlib, json, mimetypes, os, plistlib, re, shutil, subprocess, sys, thre
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import notion_sync  # noqa: E402  (_build/notion_sync.py)
+
 CODE_VER = int(Path(__file__).stat().st_mtime)  # lets a newer launch replace an outdated running admin
 
 ADMIN = Path(__file__).resolve().parent
@@ -781,6 +784,16 @@ class H(BaseHTTPRequestHandler):
                     return self.send(200, item(folder, dst))
                 if path == "/api/build":
                     return self.send(200, {"ok": True, "log": build()})
+                if path == "/api/notion-token":
+                    notion_sync.save_token(json.loads(self.body()).get("token"))
+                    return self.send(200, {"ok": True})
+                if path == "/api/notion-sync":
+                    try:
+                        changed = notion_sync.sync()
+                    except LookupError:
+                        return self.send(200, {"ok": False, "need_token": True})
+                    log = build()
+                    return self.send(200, {"ok": True, "changed": changed, "log": log})
                 if path == "/api/quit":  # only from this machine: a newer launch asks the old admin to step aside
                     self.send(200, {"ok": True})
                     threading.Thread(target=self.server.shutdown, daemon=True).start()

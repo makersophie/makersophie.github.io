@@ -159,7 +159,7 @@ dialog input { display: block; width: 280px; margin: 4px 0 12px; padding: 6px; f
 <div class="bar ui">
   <span class="status" id="status">載入中…</span>
   <span class="mid"><button class="btn on" data-lang="en">EN</button><button class="btn" data-lang="zh">中文</button></span>
-  <span class="end"><button class="btn" id="preview">預覽</button><button class="btn" id="save">儲存</button><button class="btn primary" id="publish">上架</button></span>
+  <span class="end"><button class="btn" id="nsync" title="從 Notion 拉最新的文字和欄位，並重新產生網站">同步 Notion</button><button class="btn" id="preview">預覽</button><button class="btn" id="save">儲存</button><button class="btn primary" id="publish">上架</button></span>
 </div>
 <div class="frame">
   <nav class="index" id="nav"></nav>
@@ -588,6 +588,24 @@ $('#save').onclick = doSave;
 $('#preview').onclick = async () => {
   if (S.dirty && !(await doSave())) return;
   window.open(S.slug === '_home' ? `/${S.lang === 'zh' ? 'zh/' : ''}?t=${Date.now()}` : `/${S.lang === 'zh' ? 'zh/' : ''}work/${S.slug}/?t=${Date.now()}`, 'preview');
+};
+$('#nsync').onclick = async () => {
+  if (S.dirty && !confirm('這頁有未儲存的排版，同步後會重新載入。先按取消去儲存，或按確定直接同步？')) return;
+  const b = $('#nsync'); b.disabled = true; status('從 Notion 同步中…');
+  try {
+    let r = await api('/api/notion-sync', {});
+    if (r.need_token) {
+      const t = prompt('第一次使用要連接 Notion：\n1. 到 notion.so/profile/integrations 建一個 Internal integration，複製它的 token（ntn_ 開頭）\n2. 在 Notion 打開 Portfolio Redesign 頁，右上「⋯」→ Connections，加入這個 integration\n3. 把 token 貼在下面（只存在這台電腦，不會進 GitHub）');
+      if (!t) { status(''); return; }
+      await api('/api/notion-token', { token: t });
+      r = await api('/api/notion-sync', {});
+    }
+    const ch = r.changed || [];
+    status(ch.length ? `已同步，${ch.length} 項有變更，可以預覽` : '已同步，Notion 沒有新的變更');
+    if (ch.length) alert('從 Notion 更新了：\n' + ch.map(([s, k]) => `${s}：${k.join(', ')}`).join('\n') + '\n\n網站已在本機重新產生，按「預覽」看，確認後按「上架」。');
+    S.home = null; await loadNav(); go(S.slug || '_home', true);
+  } catch (e) { status(e.message, true); alert(e.message); }
+  finally { b.disabled = false; }
 };
 $('#publish').onclick = async () => {
   if (S.dirty && !(await doSave())) return;
