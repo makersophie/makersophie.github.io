@@ -1,8 +1,8 @@
 {
  "site": {
   "email": "yihsuanlee98@gmail.com",
-  "intro": "Sophie Lee designs and builds care technology end to end: daycare software used across 30+ institutions, a reading lamp for older adults with low vision, a robot that gets busy caregivers moving.",
-  "intro_zh": "李怡萱從頭到尾設計並打造照護科技：30 多家日照機構使用的系統、為低視力長輩做的讀藥檯燈，以及讓忙碌照顧者動起來的機器人。"
+  "intro": "Sophie Lee designs care and assistive technology that supports both the people who need care and the people who give it.",
+  "intro_zh": "李怡萱設計照護與輔助科技，同時支持需要照顧的人，以及給予照顧的人。"
  },
  "about": {
   "bio": "I started my career at Jubo, designing digital products for healthcare, where I learned that the real design problem is rarely the interface itself. I spent two years designing scheduling and records tools for daycare staff, leading the work from research to handoff.\n\nI'm now pursuing an MFA in Interaction Design at SVA in New York, working on service design, assistive technology, and the spaces where design decisions have real human stakes. I like to break a problem down, build something, and test it with the people it's for.\n\nOutside of projects, I think about how physical spaces shape social behavior, why useful things often go unused, and how to make research feel less extractive.",
@@ -37,10 +37,12 @@
    "role_zh": "個人專案：研究、硬體、程式、3D 建模",
    "context_zh": "SVA 互動設計碩士。於 SVA Open Studio 展出。",
    "date_end": "2025-12-31",
-   "headline": "Allow older adults with low vision to hear their medication labels",
-   "headline_zh": "讓低視力長輩按一個鍵就能聽見藥袋上的字，不需要螢幕。",
-   "with": "SVA IxD",
-   "card_title": "Voice Lamp: Text to speech Medicine Reading Lamp"
+   "headline": "A reading lamp that reads medication labels aloud, so older adults with low vision can manage their medicine on their own, and their families have one less thing to check.",
+   "headline_zh": "一盞會把藥袋標籤唸出來的檯燈，讓低視力長輩能自己管理用藥，家人也少一件要確認的事。",
+   "with": "Products · SVA IxD",
+   "card_title": "Voice Lamp: Reading Medicine Independently",
+   "with_zh": "產品 · SVA 互動設計",
+   "card_title_zh": "Voice Lamp：自己讀懂藥袋"
   },
   {
    "title": "Joogie - Robot",
@@ -69,10 +71,12 @@
    "role_zh": "桌面研究、用戶訪談、互動設計、3D模型製作、Robotics 製作",
    "context_zh": "史丹佛長壽中心設計挑戰賽（Stanford Center on Longevity Design Challenge）",
    "date_end": "2026-12-02",
-   "headline": "Encourage Sandwich Generation to build small habits on exercising everyday.",
-   "headline_zh": "讓上有老下有小的忙碌大人，晚餐後動幾分鐘，家人也能在家一起加入。",
-   "with": "Stanford Longevity",
-   "card_title": "Joogie: A Home Robot"
+   "headline": "A home robot that helps caregivers of both kids and aging parents fit small moments of movement into days spent caring for others.",
+   "headline_zh": "一台居家機器人，幫同時照顧孩子和年邁父母的人，在忙著照顧別人的日子裡，擠出一點點活動身體的時間。",
+   "with": "Products · Stanford Longevity",
+   "card_title": "Joogie: Self-Care for Sandwich Caregivers",
+   "with_zh": "產品 · 史丹佛長壽中心",
+   "card_title_zh": "Joogie：給三明治照顧者的自我照顧"
   },
   {
    "title": "Kitchen Mice",
@@ -217,10 +221,12 @@
    "oneliner_zh": "一個由志工支撐的輔具維修服務，服務紐約一所腦傷學生學校 iHOPE，讓輔具團隊能把時間留給學生。",
    "role_zh": "服務設計、研究與洞察整理。與 JuJu、Yuxuan 三人團隊，15 週。",
    "context_zh": "SVA 互動設計「服務設計」課程，與 iHOPE 合作",
-   "headline": "Keeps students with brain injuries using their assistive tech: volunteers handle repairs so the AT team can stay with students.",
-   "headline_zh": "讓腦傷學生的輔具不再停擺：志工負責修理，輔具團隊得以留在學生身邊。",
-   "with": "IHope",
-   "card_title": "AT Hacker Group"
+   "headline": "A volunteer repair service for students with brain injuries, so the AT team can stay with students instead of fixing devices.",
+   "headline_zh": "為腦傷學生打造的志工輔具維修服務，讓輔具團隊能留在學生身邊，而不是忙著修理設備。",
+   "with": "Services · AT Hacker Group",
+   "card_title": "IHope: Keeping Assistive Tech Working",
+   "with_zh": "服務 · AT Hacker Group",
+   "card_title_zh": "IHope：讓輔具持續運作"
   },
   {
    "title": "JuboDC",
@@ -248,10 +254,12 @@
    "context_zh": "Jubo 智齡科技，B2B 醫療照護平台，台北",
    "link": "https://www.jubo-health.com/products/day-care",
    "public_only": true,
-   "headline": "Helps daycare staff across 30+ centers spend less time on records: plan first, confirm only the exceptions.",
-   "headline_zh": "讓 30 多家日照中心的員工少花時間在紀錄上：先排好，只確認例外。",
-   "with": "Jubo",
-   "card_title": "Jubo DayCare System"
+   "headline": "Redesigned the Jubo Adult Day Care Solution used across 30+ centers. Staff plan ahead and confirm only the exceptions, spending less time on records and more time with older adults.",
+   "headline_zh": "重新設計 Jubo 日照照護系統，服務 30 多家中心。員工事先排好，只確認例外，少花時間在紀錄上，多花時間陪伴長輩。",
+   "with": "Systems · Jubo Health",
+   "card_title": "JuboDC: Lightening the Caregiver Workload",
+   "with_zh": "系統 · 智齡科技 Jubo",
+   "card_title_zh": "JuboDC：減輕照顧者的工作負擔"
   },
   {
    "title": "TMS App",

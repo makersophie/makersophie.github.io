@@ -900,8 +900,15 @@ def write_pages(projects, lang):
     btns = '<button type="button" data-g="" aria-pressed="true">%s</button>' % ("全部" if lang == "zh" else "All") + "".join(
         '<button type="button" data-g="%s" aria-pressed="false">%s</button>' % (g, E(MEDIA_ZH[g] if lang == "zh" else MEDIA_EN.get(g, g))) for g in present)
     tag = '<div class="cursor-tag" aria-hidden="true"><i></i>%s</div>' % ("查看作品" if lang == "zh" else "View project")
-    center += ('<section class="collage cards" aria-label="%s"><p class="group">( %s )</p>%s<div class="list">%s</div><a class="next" href="all/">%s</a>%s</section>'
-               % ("作品" if lang == "zh" else "Works", "精選作品" if lang == "zh" else "Selected Projects", '<div class="filters cfilter">%s</div>' % btns if SHOW_FILTERS else "", "".join(tiles), u["seeall"], tag) + HOVER_JS + COLLAGE_JS) if tiles else ""
+    # ( More ): a short text list under the cards, chosen in layout.json _home.more
+    by_slug_all = {p["slug"]: p for p in projects}
+    more = [by_slug_all[s] for s in (home.get("more") or []) if s in by_slug_all]
+    more_html = ('<div class="more"><p class="group">( %s )</p>%s</div>' % ("更多" if lang == "zh" else "More", "".join(
+        '<a href="work/%s/"><span>%s</span><span class="m">%s</span></a>' % (
+            p["slug"], E(T(p, "card_title", lang) or T(p, "title", lang)),
+            E(" · ".join(x for x in [T(p, "with", lang), str(p["year"]) if p.get("year") else ""] if x))) for p in more))) if more else ""
+    center += ('<section class="collage cards" aria-label="%s"><p class="group">( %s )</p>%s<div class="list">%s</div>%s<a class="next" href="all/">%s</a>%s</section>'
+               % ("作品" if lang == "zh" else "Works", "精選作品" if lang == "zh" else "Selected Projects", '<div class="filters cfilter">%s</div>' % btns if SHOW_FILTERS else "", "".join(tiles), more_html, u["seeall"], tag) + HOVER_JS + COLLAGE_JS) if tiles else ""
     center += mice
     SHOW_ROADMAP = False  # hidden for now; set True to bring ( Roadmap ) back on the home page
     if SHOW_ROADMAP:

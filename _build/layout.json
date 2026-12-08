@@ -502,12 +502,14 @@
    "joogie",
    "voice-lamp",
    "jubodc",
-   "tms-app",
    "ihope"
   ],
   "skills": {},
   "tile_ratio": {
    "joogie": "2/1"
-  }
+  },
+  "more": [
+   "tms-app"
+  ]
  }
 }
