@@ -5,14 +5,17 @@ Run:  python3 _build/admin/server.py   (or double-click 作品集後台 on the D
 Opens http://localhost:8765/_admin/ — arrange the images of each project page.
 Save rebuilds the site, Publish commits and pushes to GitHub.
 
-Text and 上架／下架 stay in Notion (synced into _build/content.json); this admin never
-changes them. Media lives in Documents/作品/<NN-slug>/網站/ (01.jpg, 02-half.jpg,
+Text stays in Notion (synced into _build/content.json). 上架／下架 starts from Notion's
+Site column; switching it in the admin's home view stores an override in layout.json
+(_home.site) that wins over Notion. Media lives in Documents/作品/<NN-slug>/網站/ (01.jpg, 02-half.jpg,
 03-detail.jpg, 00-cover.jpg ...). Saving renames those files to match the order on the
 page and records after which text section each image goes in _build/layout.json.
 """
 import hashlib, json, mimetypes, os, plistlib, re, shutil, subprocess, sys, threading, time, urllib.parse, webbrowser
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
+
+CODE_VER = int(Path(__file__).stat().st_mtime)  # lets a newer launch replace an outdated running admin
 
 ADMIN = Path(__file__).resolve().parent
 ROOT = ADMIN.parent.parent
@@ -37,6 +40,16 @@ LOCK = threading.Lock()
 # ---------- content.json ----------
 def load():
     return json.loads(CONTENT_F.read_text(encoding="utf-8"))
+
+
+def site_over():
+    h = load_layout().get("_home")
+    return (h.get("site") or {}) if isinstance(h, dict) else {}
+
+
+def site_of(p, over=None):
+    """Live / Hidden as the site will build it: the admin's switch, else Notion."""
+    return (site_over() if over is None else over).get(p.get("slug"), p.get("site")) or "Hidden"
 
 
 def load_layout():
@@ -355,10 +368,20 @@ def look_of(b):
     return out
 
 
+def draft_cover(slug):
+    """A taken-down project has no built media yet: show its 網站/00-cover.* from the works folder."""
+    folder = folder_of(slug)
+    for x in sorted(folder.glob("網站/00-cover.*")) if folder else []:
+        return f"/thumb?slug={urllib.parse.quote(slug)}&ref={urllib.parse.quote(str(x.relative_to(folder)))}&w=300"
+    return None
+
+
 def home_state():
     """Home page as the admin edits it: the intro (read-only, from Notion) and the Selected Projects list."""
     c, lay = load(), load_layout()
-    live = sorted((p for p in c["projects"] if p.get("slug") and p.get("site") == "Live"), key=lambda p: p.get("order") or 999)
+    over = site_over()
+    allp = sorted((p for p in c["projects"] if p.get("slug")), key=lambda p: p.get("order") or 999)
+    live = [p for p in allp if site_of(p, over) == "Live"]
     slugs = {p["slug"] for p in live}
     sel = (lay.get("_home") or {}).get("selected")
     if not isinstance(sel, list):  # never arranged in the admin yet: start from Tier = Feature
@@ -376,14 +399,26 @@ def home_state():
                            fallback_hover=media(s.get("slug") or "", "hover.mp4")))
     return {"intro": c["site"].get("intro"), "intro_zh": c["site"].get("intro_zh"), "skills": skills,
             "selected": [s for s in sel if s in slugs],
+            "site": {p["slug"]: site_of(p, over) for p in allp},
+            "notion_site": {p["slug"]: p.get("site") or "Hidden" for p in allp},
             "projects": [{"slug": p["slug"], "title": p.get("title"), "title_zh": p.get("title_zh"), "year": p.get("year"),
                           "oneliner": p.get("oneliner"), "oneliner_zh": p.get("oneliner_zh"),
-                          "cover": media(p["slug"], "cover-l.webp") or media(p["slug"], "cover.webp"),
-                          "hover": bool(media(p["slug"], "hover.mp4"))} for p in live]}
+                          "cover": media(p["slug"], "cover-l.webp") or media(p["slug"], "cover.webp")
+                                   or draft_cover(p["slug"]),
+                          "hover": bool(media(p["slug"], "hover.mp4"))} for p in allp]}
 
 
 def save_home(data):
-    live = {p["slug"] for p in load()["projects"] if p.get("site") == "Live"}
+    c = load()
+    notion = {p["slug"]: p.get("site") or "Hidden" for p in c["projects"] if p.get("slug")}
+    over = dict(site_over())
+    for s, v in (data.get("site") or {}).items():
+        if s in notion and v in ("Live", "Hidden"):
+            if v == notion[s]:
+                over.pop(s, None)  # same as Notion: no override needed
+            else:
+                over[s] = v
+    live = {s for s in notion if over.get(s, notion[s]) == "Live"}
     sel = [s for s in data.get("selected") or [] if isinstance(s, str) and s in live]
     keys = {s["key"] for s in load().get("skills") or []}
     folder, skills = folder_of("_home"), {}
@@ -394,8 +429,8 @@ def save_home(data):
                 e["start"] = max(0.0, float(m.get("start") or 0))
                 e["end"] = float(m["end"]) if m.get("end") is not None else None
             skills[k] = e
-    keep = {k: v for k, v in (load_layout().get("_home") or {}).items() if k not in ("selected", "skills")}  # e.g. tile_ratio
-    save_layout("_home", dict(keep, selected=list(dict.fromkeys(sel)), skills=skills))
+    keep = {k: v for k, v in (load_layout().get("_home") or {}).items() if k not in ("selected", "skills", "site")}  # e.g. tile_ratio
+    save_layout("_home", dict(keep, selected=list(dict.fromkeys(sel)), skills=skills, site=over))
     return build()
 
 
@@ -661,10 +696,10 @@ class H(BaseHTTPRequestHandler):
         path = urllib.parse.unquote(u.path)
         try:
             if path == "/api/ping":
-                return self.send(200, {"ok": True})
+                return self.send(200, {"ok": True, "ver": CODE_VER})
             if path == "/api/projects":
-                c = load()
-                return self.send(200, [{k: p.get(k) for k in ("slug", "title", "interaction", "site", "order", "status")}
+                c, over = load(), site_over()
+                return self.send(200, [dict({k: p.get(k) for k in ("slug", "title", "interaction", "order", "status")}, site=site_of(p, over))
                                        for p in c["projects"] if p.get("slug")])
             if path == "/api/home":
                 return self.send(200, home_state())
@@ -746,6 +781,10 @@ class H(BaseHTTPRequestHandler):
                     return self.send(200, item(folder, dst))
                 if path == "/api/build":
                     return self.send(200, {"ok": True, "log": build()})
+                if path == "/api/quit":  # only from this machine: a newer launch asks the old admin to step aside
+                    self.send(200, {"ok": True})
+                    threading.Thread(target=self.server.shutdown, daemon=True).start()
+                    return
                 if path == "/api/publish":
                     return self.send(200, {"ok": True, "message": publish()})
             return self.send(404, {"error": "unknown"})
@@ -755,12 +794,28 @@ class H(BaseHTTPRequestHandler):
 
 def main():
     url = f"http://localhost:{PORT}/_admin/"
-    try:
-        srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
-    except OSError:
-        print("後台已經在執行了：", url)
-        webbrowser.open(url)
-        return
+    import urllib.request
+    srv = None
+    for attempt in range(2):
+        try:
+            srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
+            break
+        except OSError:
+            # already running: keep it if it runs this same code, else ask it to quit and take over
+            try:
+                ver = json.loads(urllib.request.urlopen(f"http://localhost:{PORT}/api/ping", timeout=2).read()).get("ver")
+            except Exception:
+                ver = None
+            if attempt or ver == CODE_VER:
+                print("後台已經在執行了：", url)
+                webbrowser.open(url)
+                return
+            print("後台程式有更新，重新啟動…")
+            try:
+                urllib.request.urlopen(urllib.request.Request(f"http://localhost:{PORT}/api/quit", data=b"{}", method="POST"), timeout=2)
+            except Exception:
+                pass
+            time.sleep(1.5)
     print("作品集後台：", url)
     print("關掉這個視窗就會停止後台。")
     if "--no-browser" not in sys.argv:

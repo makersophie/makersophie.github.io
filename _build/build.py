@@ -984,7 +984,9 @@ def build():
     CSS_VER = ver(ROOT / "assets" / "style.css")
     # every project with a Room is listed and has a page; unfinished ones get a (wip) tag
     # Notion "Site" decides what is on the website: Live = shown, Hidden (or empty) = taken down
-    projects = [p for p in CONTENT["projects"] if p.get("slug") and p.get("site") == "Live"]
+    # the admin's 上架／下架 switch (layout.json _home.site) wins over Notion when set
+    over = (LAYOUT.get("_home") or {}).get("site") or {} if isinstance(LAYOUT.get("_home"), dict) else {}
+    projects = [p for p in CONTENT["projects"] if p.get("slug") and over.get(p["slug"], p.get("site")) == "Live"]
     live = {p["slug"] for p in projects}
     for p in CONTENT["projects"]:
         if p.get("slug") and p["slug"] not in live:

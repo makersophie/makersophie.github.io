@@ -503,13 +503,17 @@
   },
   "more": [],
   "selected": [
-   "jubodc",
    "joogie",
    "voice-lamp",
+   "jubodc",
+   "jubo-measure",
    "artistic-noise",
    "ihope"
   ],
-  "skills": {}
+  "skills": {},
+  "site": {
+   "jubo-measure": "Live"
+  }
  },
  "jubo-measure": {
   "sections": [],
