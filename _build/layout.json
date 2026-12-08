@@ -498,17 +498,17 @@
   }
  },
  "_home": {
-  "selected": [
-   "joogie",
-   "voice-lamp",
-   "jubodc",
-   "ihope",
-   "artistic-noise"
-  ],
-  "skills": {},
   "tile_ratio": {
    "joogie": "2/1"
   },
-  "more": []
+  "more": [],
+  "selected": [
+   "jubodc",
+   "joogie",
+   "voice-lamp",
+   "artistic-noise",
+   "ihope"
+  ],
+  "skills": {}
  }
 }
